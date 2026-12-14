@@ -1,0 +1,2235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia Diário BDM • Proposta Clube de Membros (theoborges.com)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            /* Verde Esmeralda alinhado à identidade visual do theoborges.com */
+            clubEmerald: '#059669',
+            clubEmeraldDark: '#047857',
+            clubEmeraldDeep: '#065F46',
+            clubEmeraldBright: '#10B981',
+            clubEmeraldLight: '#34D399',
+            clubEmeraldSoft: '#ECFDF5',
+            clubNavy: '#0F172A',
+            clubSlate: '#1E293B',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .slide-panel { display: none; }
+    .slide-panel.active {
+      display: block;
+      animation: fadeIn 180ms ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slide-scroll::-webkit-scrollbar { width: 6px; }
+    .slide-scroll::-webkit-scrollbar-track { background: transparent; }
+    .slide-scroll::-webkit-scrollbar-thumb {
+      background-color: #CBD5E1;
+      border-radius: 9999px;
+    }
+
+    /* Bandeiras vetoriais discretas exclusivamente ao lado das ligas */
+    .flag-svg {
+      display: inline-block;
+      width: 15px;
+      height: 10px;
+      border-radius: 2px;
+      vertical-align: -1px;
+      box-shadow: 0 0 0 1px rgba(100, 116, 139, 0.3);
+      flex-shrink: 0;
+    }
+    .league-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ============================================================
+       SISTEMA DE TEMAS REAIS DOS PDFs (ALINHADO AO THEOBORGES.COM)
+       1. data-pdf-theme="light"  -> Tema Nativo Site (Claro: Branco & Verde Esmeralda)
+       2. data-pdf-theme="dark"   -> Tema Nativo Site (Escuro: Slate-Navy & Verde Esmeralda)
+       3. data-pdf-theme="daily"  -> Alternativa Cores por Dia (Sábado: Terracota & Turquesa)
+       ============================================================ */
+    .pdf-sheet {
+      border-radius: 1rem;
+      border-width: 1px;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+
+    /* --- TEMA 1: NATIVO SITE CLARO (BRANCO & VERDE ESMERALDA THEOBORGES.COM) --- */
+    [data-pdf-theme="light"] .pdf-sheet {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      border-color: #CBD5E1;
+      box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.10);
+    }
+    [data-pdf-theme="light"] .pdf-divider { border-color: #E2E8F0; }
+    [data-pdf-theme="light"] .pdf-eyebrow { color: #047857; }
+    [data-pdf-theme="light"] .pdf-title { color: #0F172A; }
+    [data-pdf-theme="light"] .pdf-muted { color: #475569; }
+    [data-pdf-theme="light"] .pdf-subtle { color: #64748B; }
+    [data-pdf-theme="light"] .pdf-card {
+      background-color: #F8FAFC;
+      border-color: #E2E8F0;
+    }
+    [data-pdf-theme="light"] .pdf-btn-video {
+      background-color: #ECFDF5;
+      border-color: #6EE7B7;
+      color: #047857;
+    }
+    [data-pdf-theme="light"] .pdf-btn-video:hover { background-color: #D1FAE5; }
+    [data-pdf-theme="light"] .pdf-sec-01 {
+      background-color: #ECFDF5;
+      border-left-color: #059669;
+      color: #0F172A;
+    }
+    [data-pdf-theme="light"] .pdf-sec-01-count { color: #047857; }
+    [data-pdf-theme="light"] .pdf-sec-02 {
+      background-color: #FFFBEB;
+      border-left-color: #D97706;
+      color: #0F172A;
+    }
+    [data-pdf-theme="light"] .pdf-sec-02-count { color: #B45309; }
+    [data-pdf-theme="light"] .pdf-sec-03 {
+      background-color: #F5F3FF;
+      border-left-color: #7C3AED;
+      color: #0F172A;
+    }
+    [data-pdf-theme="light"] .pdf-sec-03-count { color: #6D28D9; }
+    [data-pdf-theme="light"] .pdf-sec-04 {
+      background-color: #FEF2F2;
+      border-left-color: #DC2626;
+      color: #0F172A;
+    }
+    [data-pdf-theme="light"] .pdf-sec-04-count { color: #B91C1C; }
+    [data-pdf-theme="light"] .pdf-sec-05 {
+      background-color: #ECFDF5;
+      border-left-color: #059669;
+      color: #0F172A;
+    }
+    [data-pdf-theme="light"] .pdf-sec-05-count { color: #047857; }
+
+    [data-pdf-theme="light"] .pdf-ts {
+      background-color: #EFF6FF;
+      border-color: #BFDBFE;
+      color: #1D4ED8;
+    }
+    [data-pdf-theme="light"] .pdf-ts:hover { background-color: #DBEAFE; }
+    [data-pdf-theme="light"] .pdf-tag-sup {
+      background-color: #D1FAE5;
+      border-color: #6EE7B7;
+      color: #065F46;
+    }
+    [data-pdf-theme="light"] .pdf-tag-gols {
+      background-color: #ECFDF5;
+      border-color: #6EE7B7;
+      color: #047857;
+    }
+    [data-pdf-theme="light"] .pdf-tag-live {
+      background-color: #FEF3C7;
+      border-color: #FCD34D;
+      color: #92400E;
+    }
+    [data-pdf-theme="light"] .pdf-tag-radar {
+      background-color: #EDE9FE;
+      border-color: #C4B5FD;
+      color: #5B21B6;
+    }
+    [data-pdf-theme="light"] .pdf-tag-alert {
+      background-color: #FEE2E2;
+      border-color: #FCA5A5;
+      color: #991B1B;
+    }
+    [data-pdf-theme="light"] .pdf-tag-avoid {
+      background-color: #F1F5F9;
+      border-color: #CBD5E1;
+      color: #334155;
+    }
+    [data-pdf-theme="light"] .pdf-accent-label { color: #047857; }
+    [data-pdf-theme="light"] .pdf-live-label { color: #B45309; }
+    [data-pdf-theme="light"] .pdf-radar-label { color: #6D28D9; }
+    [data-pdf-theme="light"] .pdf-thermo-off { background-color: #E2E8F0; }
+    [data-pdf-theme="light"] .pdf-thermo-on { background-color: #059669; }
+    [data-pdf-theme="light"] .pdf-thermo-text-on { color: #047857; }
+    [data-pdf-theme="light"] .pdf-table-head {
+      background-color: #F1F5F9;
+      color: #0F172A;
+    }
+    [data-pdf-theme="light"] .pdf-table-row-alt { background-color: #F8FAFC; }
+
+    /* Pills fiéis do Placar Analítico no Pós-Jogo (Modo Claro) */
+    [data-pdf-theme="light"] .pdf-pill-ok {
+      background-color: #ECFDF5;
+      border-color: #6EE7B7;
+      color: #065F46;
+    }
+    [data-pdf-theme="light"] .pdf-pill-protect {
+      background-color: #FFFBEB;
+      border-color: #FCD34D;
+      color: #92400E;
+    }
+    [data-pdf-theme="light"] .pdf-pill-filter {
+      background-color: #EFF6FF;
+      border-color: #BFDBFE;
+      color: #1E40AF;
+    }
+    [data-pdf-theme="light"] .pdf-pill-neutral {
+      background-color: #F1F5F9;
+      border-color: #CBD5E1;
+      color: #475569;
+    }
+    [data-pdf-theme="light"] .pdf-bar-track { background-color: #E2E8F0; }
+
+    /* --- TEMA 2: NATIVO SITE ESCURO (SLATE-NAVY & VERDE ESMERALDA THEOBORGES.COM) --- */
+    [data-pdf-theme="dark"] .pdf-sheet {
+      background-color: #0F172A;
+      color: #F1F5F9;
+      border-color: #273549;
+      box-shadow: 0 12px 32px -12px rgba(2, 6, 23, 0.5);
+    }
+    [data-pdf-theme="dark"] .pdf-divider { border-color: #243247; }
+    [data-pdf-theme="dark"] .pdf-eyebrow { color: #34D399; }
+    [data-pdf-theme="dark"] .pdf-title { color: #FFFFFF; }
+    [data-pdf-theme="dark"] .pdf-muted { color: #CBD5E1; }
+    [data-pdf-theme="dark"] .pdf-subtle { color: #94A3B8; }
+    [data-pdf-theme="dark"] .pdf-card {
+      background-color: #162133;
+      border-color: #26354C;
+    }
+    [data-pdf-theme="dark"] .pdf-btn-video {
+      background-color: #0D2923;
+      border-color: #10B98166;
+      color: #34D399;
+    }
+    [data-pdf-theme="dark"] .pdf-btn-video:hover { background-color: #11382F; }
+    [data-pdf-theme="dark"] .pdf-sec-01 {
+      background-color: #0E2621;
+      border-left-color: #10B981;
+      color: #FFFFFF;
+    }
+    [data-pdf-theme="dark"] .pdf-sec-01-count { color: #34D399; }
+    [data-pdf-theme="dark"] .pdf-sec-02 {
+      background-color: #261E14;
+      border-left-color: #F59E0B;
+      color: #FFFFFF;
+    }
+    [data-pdf-theme="dark"] .pdf-sec-02-count { color: #FBBF24; }
+    [data-pdf-theme="dark"] .pdf-sec-03 {
+      background-color: #1E1A30;
+      border-left-color: #A78BFA;
+      color: #FFFFFF;
+    }
+    [data-pdf-theme="dark"] .pdf-sec-03-count { color: #C4B5FD; }
+    [data-pdf-theme="dark"] .pdf-sec-04 {
+      background-color: #29171B;
+      border-left-color: #F87171;
+      color: #FFFFFF;
+    }
+    [data-pdf-theme="dark"] .pdf-sec-04-count { color: #FCA5A5; }
+    [data-pdf-theme="dark"] .pdf-sec-05 {
+      background-color: #0E2621;
+      border-left-color: #10B981;
+      color: #FFFFFF;
+    }
+    [data-pdf-theme="dark"] .pdf-sec-05-count { color: #34D399; }
+
+    [data-pdf-theme="dark"] .pdf-ts {
+      background-color: #172554;
+      border-color: #1D4ED8;
+      color: #93C5FD;
+    }
+    [data-pdf-theme="dark"] .pdf-ts:hover { background-color: #1E3A8A; }
+    [data-pdf-theme="dark"] .pdf-tag-sup {
+      background-color: #0D2D25;
+      border-color: #10B98166;
+      color: #34D399;
+    }
+    [data-pdf-theme="dark"] .pdf-tag-gols {
+      background-color: #0C2A24;
+      border-color: #34D39966;
+      color: #6EE7B7;
+    }
+    [data-pdf-theme="dark"] .pdf-tag-live {
+      background-color: #2B2110;
+      border-color: #F59E0B66;
+      color: #FCD34D;
+    }
+    [data-pdf-theme="dark"] .pdf-tag-radar {
+      background-color: #231B3A;
+      border-color: #A78BFA66;
+      color: #DDD6FE;
+    }
+    [data-pdf-theme="dark"] .pdf-tag-alert {
+      background-color: #33161B;
+      border-color: #F8717166;
+      color: #FCA5A5;
+    }
+    [data-pdf-theme="dark"] .pdf-tag-avoid {
+      background-color: #1E293B;
+      border-color: #475569;
+      color: #CBD5E1;
+    }
+    [data-pdf-theme="dark"] .pdf-accent-label { color: #34D399; }
+    [data-pdf-theme="dark"] .pdf-live-label { color: #FBBF24; }
+    [data-pdf-theme="dark"] .pdf-radar-label { color: #C4B5FD; }
+    [data-pdf-theme="dark"] .pdf-thermo-off { background-color: #243247; }
+    [data-pdf-theme="dark"] .pdf-thermo-on { background-color: #10B981; }
+    [data-pdf-theme="dark"] .pdf-thermo-text-on { color: #34D399; }
+    [data-pdf-theme="dark"] .pdf-table-head {
+      background-color: #162133;
+      color: #34D399;
+    }
+    [data-pdf-theme="dark"] .pdf-table-row-alt { background-color: #131D2E; }
+
+    /* Pills fiéis do Placar Analítico no Pós-Jogo (Modo Escuro) */
+    [data-pdf-theme="dark"] .pdf-pill-ok {
+      background-color: #0D2D25;
+      border-color: #10B98166;
+      color: #34D399;
+    }
+    [data-pdf-theme="dark"] .pdf-pill-protect {
+      background-color: #2B2110;
+      border-color: #F59E0B66;
+      color: #FCD34D;
+    }
+    [data-pdf-theme="dark"] .pdf-pill-filter {
+      background-color: #172554;
+      border-color: #3B82F666;
+      color: #93C5FD;
+    }
+    [data-pdf-theme="dark"] .pdf-pill-neutral {
+      background-color: #1E293B;
+      border-color: #475569;
+      color: #CBD5E1;
+    }
+    [data-pdf-theme="dark"] .pdf-bar-track { background-color: #243247; }
+
+    /* --- TEMA 3: ALTERNATIVA CORES POR DIA (SÁBADO: TERRACOTA & TURQUESA) --- */
+    [data-pdf-theme="daily"] .pdf-sheet {
+      background-color: #0D1419;
+      color: #F1F5F9;
+      border-color: #22313D;
+      box-shadow: 0 12px 32px -12px rgba(2, 6, 23, 0.5);
+    }
+    [data-pdf-theme="daily"] .pdf-divider { border-color: #22313D; }
+    [data-pdf-theme="daily"] .pdf-eyebrow { color: #D97742; }
+    [data-pdf-theme="daily"] .pdf-title { color: #FFFFFF; }
+    [data-pdf-theme="daily"] .pdf-muted { color: #CBD5E1; }
+    [data-pdf-theme="daily"] .pdf-subtle { color: #94A3B8; }
+    [data-pdf-theme="daily"] .pdf-card {
+      background-color: #141E26;
+      border-color: #22313D;
+    }
+    [data-pdf-theme="daily"] .pdf-btn-video {
+      background-color: #141E26;
+      border-color: #2AA19888;
+      color: #2AA198;
+    }
+    [data-pdf-theme="daily"] .pdf-btn-video:hover { background-color: #1B2A34; }
+    [data-pdf-theme="daily"] .pdf-sec-01 {
+      background-color: #1F1814;
+      border-left-color: #D97742;
+      color: #FFFFFF;
+    }
+    [data-pdf-theme="daily"] .pdf-sec-01-count { color: #F4A261; }
+    [data-pdf-theme="daily"] .pdf-sec-02 {
+      background-color: #102124;
+      border-left-color: #2AA198;
+      color: #FFFFFF;
+    }
+    [data-pdf-theme="daily"] .pdf-sec-02-count { color: #2AA198; }
+    [data-pdf-theme="daily"] .pdf-sec-03 {
+      background-color: #1A1728;
+      border-left-color: #A78BFA;
+      color: #FFFFFF;
+    }
+    [data-pdf-theme="daily"] .pdf-sec-03-count { color: #C4B5FD; }
+    [data-pdf-theme="daily"] .pdf-sec-04 {
+      background-color: #251B13;
+      border-left-color: #F59E0B;
+      color: #FFFFFF;
+    }
+    [data-pdf-theme="daily"] .pdf-sec-04-count { color: #FBBF24; }
+    [data-pdf-theme="daily"] .pdf-sec-05 {
+      background-color: #102124;
+      border-left-color: #2AA198;
+      color: #FFFFFF;
+    }
+    [data-pdf-theme="daily"] .pdf-sec-05-count { color: #2AA198; }
+
+    [data-pdf-theme="daily"] .pdf-ts {
+      background-color: #0C253A;
+      border-color: #0369A1;
+      color: #7DD3FC;
+    }
+    [data-pdf-theme="daily"] .pdf-ts:hover { background-color: #0E3452; }
+    [data-pdf-theme="daily"] .pdf-tag-sup {
+      background-color: #102A2B;
+      border-color: #2AA19866;
+      color: #2AA198;
+    }
+    [data-pdf-theme="daily"] .pdf-tag-gols {
+      background-color: #2B1D15;
+      border-color: #D9774266;
+      color: #F4A261;
+    }
+    [data-pdf-theme="daily"] .pdf-tag-live {
+      background-color: #2B2110;
+      border-color: #F59E0B66;
+      color: #FCD34D;
+    }
+    [data-pdf-theme="daily"] .pdf-tag-radar {
+      background-color: #231B3A;
+      border-color: #A78BFA66;
+      color: #DDD6FE;
+    }
+    [data-pdf-theme="daily"] .pdf-tag-alert {
+      background-color: #33161B;
+      border-color: #F8717166;
+      color: #FCA5A5;
+    }
+    [data-pdf-theme="daily"] .pdf-tag-avoid {
+      background-color: #1E293B;
+      border-color: #475569;
+      color: #CBD5E1;
+    }
+    [data-pdf-theme="daily"] .pdf-accent-label { color: #2AA198; }
+    [data-pdf-theme="daily"] .pdf-live-label { color: #FBBF24; }
+    [data-pdf-theme="daily"] .pdf-radar-label { color: #C4B5FD; }
+    [data-pdf-theme="daily"] .pdf-thermo-off { background-color: #22313D; }
+    [data-pdf-theme="daily"] .pdf-thermo-on { background-color: #2AA198; }
+    [data-pdf-theme="daily"] .pdf-thermo-text-on { color: #2AA198; }
+    [data-pdf-theme="daily"] .pdf-table-head {
+      background-color: #141E26;
+      color: #2AA198;
+    }
+    [data-pdf-theme="daily"] .pdf-table-row-alt { background-color: #111A20; }
+
+    [data-pdf-theme="daily"] .pdf-pill-ok {
+      background-color: #102A2B;
+      border-color: #2AA19866;
+      color: #2AA198;
+    }
+    [data-pdf-theme="daily"] .pdf-pill-protect {
+      background-color: #2B2110;
+      border-color: #F59E0B66;
+      color: #FCD34D;
+    }
+    [data-pdf-theme="daily"] .pdf-pill-filter {
+      background-color: #0C253A;
+      border-color: #0369A188;
+      color: #7DD3FC;
+    }
+    [data-pdf-theme="daily"] .pdf-pill-neutral {
+      background-color: #1E293B;
+      border-color: #475569;
+      color: #CBD5E1;
+    }
+    [data-pdf-theme="daily"] .pdf-bar-track { background-color: #22313D; }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-100 selection:text-emerald-900" data-pdf-theme="light">
+
+  <!-- Barra Superior Minimalista -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#E2E8F0]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#059669] shrink-0"></span>
+        <span class="text-sm font-semibold text-[#0F172A] truncate">Guia Diário BDM • theoborges.com</span>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Botão de Download Rápido dos PDFs Teste -->
+        <button
+          type="button"
+          onclick="openDownloadModal()"
+          class="px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[#047857] bg-[#ECFDF5] hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+          <span class="hidden sm:inline">Baixar PDFs (12/12)</span>
+          <span class="sm:hidden">PDFs</span>
+        </button>
+
+        <span id="slideCounter" class="text-xs sm:text-sm font-medium text-[#475569]">Slide 1 de 9</span>
+
+        <div class="relative">
+          <button
+            id="indexBtn"
+            type="button"
+            class="px-3 py-1.5 text-xs sm:text-sm font-medium text-[#0F172A] bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] rounded-lg transition-colors"
+            aria-expanded="false"
+            aria-controls="indexMenu"
+          >
+            Índice
+          </button>
+          <div
+            id="indexMenu"
+            class="hidden absolute right-0 mt-2 w-72 sm:w-80 bg-white border border-[#E2E8F0] rounded-xl shadow-lg py-2 z-40"
+          >
+            <div class="px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#475569] border-b border-slate-100">
+              Ir para o slide
+            </div>
+            <div id="indexList" class="max-h-80 overflow-y-auto py-1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="w-full h-1 bg-slate-100">
+      <div id="progressBar" class="h-full bg-[#059669] transition-all duration-200" style="width: 11.11%;"></div>
+    </div>
+  </header>
+
+  <!-- Área Principal do Slide -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col">
+    <div class="bg-white border border-[#E2E8F0] rounded-2xl shadow-sm flex-1 flex flex-col overflow-hidden">
+      <div id="slideViewport" class="slide-scroll flex-1 overflow-y-auto p-5 sm:p-8 md:p-10">
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 1 — CAPA -->
+        <!-- ========================================================= -->
+        <section class="slide-panel active" data-title="1. Capa — Guia Diário do BDM">
+          <div class="max-w-3xl mx-auto py-4 sm:py-8">
+            <p class="text-xs font-semibold tracking-widest uppercase text-[#047857] mb-3">
+              PROPOSTA DE PRODUTO DIÁRIO • IDENTIDADE NATIVA THEOBORGES.COM
+            </p>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#0F172A] leading-tight mb-4">
+              Guia de Apoio Diário do BDM
+            </h1>
+            <p class="text-base sm:text-lg text-[#475569] leading-relaxed mb-8">
+              O resumo tático do seu vídeo diário em um PDF limpo de 2 páginas — desenhado com a <strong class="text-[#0F172A]">identidade visual nativa do site</strong> (Modo Claro e Modo Escuro), revisão pós-jogo analítica e modelos reais de 12/12 prontos para baixar e testar.
+            </p>
+
+            <!-- 3 Pilares -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+              <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                <div class="w-8 h-8 rounded-lg bg-[#ECFDF5] text-[#047857] border border-emerald-200 flex items-center justify-center mb-3">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </div>
+                <h2 class="text-sm font-bold text-[#0F172A] mb-1">Leitura em 90 segundos</h2>
+                <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                  Cenários pré-jogo, gatilhos ao vivo, radar de protagonistas e cortes claros em apenas 2 páginas.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                <div class="w-8 h-8 rounded-lg bg-[#ECFDF5] text-[#047857] border border-emerald-200 flex items-center justify-center mb-3">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/></svg>
+                </div>
+                <h2 class="text-sm font-bold text-[#0F172A] mb-1">Visual Nativo do Site</h2>
+                <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                  Alinhado ao <strong class="text-[#0F172A]">theoborges.com</strong> em Branco &amp; Verde Esmeralda (Claro) e Slate-Navy &amp; Esmeralda (Escuro).
+                </p>
+              </div>
+
+              <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                <div class="w-8 h-8 rounded-lg bg-[#ECFDF5] text-[#047857] border border-emerald-200 flex items-center justify-center mb-3">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+                </div>
+                <h2 class="text-sm font-bold text-[#0F172A] mb-1">100% Filosofia do Canal</h2>
+                <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                  Zero bilhete pronto, zero odd inventada, zero valor em reais e timestamps clicáveis pro YouTube.
+                </p>
+              </div>
+            </div>
+
+            <!-- Rodapé Capa + CTAs -->
+            <div class="pt-6 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p class="text-xs text-[#475569] leading-relaxed">
+                Preparado para avaliação de <strong class="text-[#0F172A]">Theo Borges</strong> • Desenvolvido por <strong class="text-[#0F172A]">Miguel Mexas</strong><br />
+                Protótipo real baseado no BDM de Sábado (12/12/2026) — Pré-Jogo + Pós-Jogo Analítico
+              </p>
+              <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  onclick="openDownloadModal()"
+                  class="px-4 py-2.5 bg-white hover:bg-slate-50 text-[#0F172A] border border-[#E2E8F0] text-sm font-semibold rounded-xl transition-colors"
+                >
+                  ⬇ Baixar PDF Teste (12/12)
+                </button>
+                <button
+                  type="button"
+                  onclick="goToSlide(1)"
+                  class="px-5 py-2.5 bg-[#059669] hover:bg-[#047857] text-white text-sm font-semibold rounded-xl transition-colors"
+                >
+                  Começar apresentação →
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 2 — CONTEXTO E OPORTUNIDADE -->
+        <!-- ========================================================= -->
+        <section class="slide-panel" data-title="2. O Problema e a Oportunidade">
+          <div class="max-w-4xl mx-auto">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#047857] mb-2">01 • Contexto</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] mb-2">
+              A ponte entre os 30 minutos de vídeo e a hora de operar
+            </h2>
+            <p class="text-sm sm:text-base text-[#475569] mb-8">
+              Como entregar a leitura do BDM mastigada para quem tem rotina corrida, sem substituir o vídeo nem poluir o site.
+            </p>
+
+            <div class="space-y-4">
+              <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col sm:flex-row gap-4 items-start">
+                <div class="w-9 h-9 rounded-lg bg-white border border-[#E2E8F0] text-[#047857] font-bold text-sm flex items-center justify-center shrink-0">
+                  01
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-[#0F172A] mb-1">A dor do inscrito e do membro</h3>
+                  <p class="text-sm text-[#475569] leading-relaxed">
+                    Na correria do trabalho, muita gente não consegue ver 30–35 minutos de vídeo toda manhã — ou assiste cedo e, na janela das 14h, já esqueceu qual era o gatilho exato de cada partida.
+                  </p>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col sm:flex-row gap-4 items-start">
+                <div class="w-9 h-9 rounded-lg bg-white border border-[#E2E8F0] text-[#047857] font-bold text-sm flex items-center justify-center shrink-0">
+                  02
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-[#0F172A] mb-1">O elo natural entre vídeo e site</h3>
+                  <p class="text-sm text-[#475569] leading-relaxed">
+                    O <strong class="text-[#0F172A]">theoborges.com</strong> já entrega a base estatística e o calendário dos jogos. O Guia em PDF entra como o <strong class="text-[#0F172A]">"Resumo Falado do Dia"</strong>, conectando os números ao seu raciocínio tático, desfalques e alertas.
+                  </p>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-xl bg-[#ECFDF5] border border-emerald-200 flex flex-col sm:flex-row gap-4 items-start">
+                <div class="w-9 h-9 rounded-lg bg-[#059669] text-white font-bold text-sm flex items-center justify-center shrink-0">
+                  03
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-[#0F172A] mb-1">Mais praticidade no site e força para o Clube</h3>
+                  <p class="text-sm text-[#475569] leading-relaxed">
+                    Sendo exclusivo na área de membros e usando a <strong class="text-[#0F172A]">mesma identidade visual do site</strong>, parece uma funcionalidade nativa do Clube — criando um motivo diário real para mais inscritos entrarem.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 3 — OPERAÇÃO DIÁRIA E INTEGRAÇÃO -->
+        <!-- ========================================================= -->
+        <section class="slide-panel" data-title="3. Rotina Diária e Integração">
+          <div class="max-w-4xl mx-auto">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#047857] mb-2">02 • Operação Sem Atrito</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] mb-2">
+              Rotina simples e encaixe nativo no theoborges.com
+            </h2>
+            <p class="text-sm sm:text-base text-[#475569] mb-6">
+              Você continua gravando exatamente do mesmo jeito. Em poucos minutos após o vídeo ir ao ar, o PDF de 2 páginas já fica pronto para o membro.
+            </p>
+
+            <!-- 4 passos -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-7">
+              <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#047857] mb-1.5">Passo 1</span>
+                <h3 class="text-sm font-bold text-[#0F172A] mb-1">Vídeo do BDM no ar</h3>
+                <p class="text-xs text-[#475569] leading-relaxed">Você grava e publica normalmente no YouTube.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#047857] mb-1.5">Passo 2</span>
+                <h3 class="text-sm font-bold text-[#0F172A] mb-1">Extração fiel + dados</h3>
+                <p class="text-xs text-[#475569] leading-relaxed">Cruza sua fala, estatísticas, horários BRT e transmissões no Brasil.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#047857] mb-1.5">Passo 3</span>
+                <h3 class="text-sm font-bold text-[#0F172A] mb-1">PDF de 2 páginas</h3>
+                <p class="text-xs text-[#475569] leading-relaxed">Gerado no Tema Nativo do site (Claro e/ou Escuro) com links clicáveis.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-[#ECFDF5] border border-emerald-200">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#047857] mb-1.5">Passo 4</span>
+                <h3 class="text-sm font-bold text-[#0F172A] mb-1">Exclusivo no Clube</h3>
+                <p class="text-xs text-[#475569] leading-relaxed">Abriu o dia no site, já encontra o Guia Pré-Jogo e o Pós-Jogo prontos.</p>
+              </div>
+            </div>
+
+            <!-- Simulação de Painel do Site -->
+            <div class="rounded-xl border border-[#E2E8F0] bg-white overflow-hidden">
+              <div class="px-4 py-2.5 bg-[#0F172A] text-white flex items-center justify-between text-xs">
+                <span class="font-semibold flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+                  theoborges.com • Jogos de Hoje (Sábado, 12/12)
+                </span>
+                <span class="text-[11px] text-slate-400">Simulação no Clube</span>
+              </div>
+
+              <div class="p-4 space-y-3">
+                <div class="p-3.5 rounded-lg bg-[#ECFDF5] border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div class="text-xs font-bold text-[#047857] uppercase tracking-wide">Guia BDM do Dia Disponível • Grade Sólida (4/5)</div>
+                    <div class="text-xs text-[#475569] mt-0.5">3 cenários pré-jogo, 3 condicionais ao vivo, 2 destaques no radar e 2 favoritos em alerta.</div>
+                  </div>
+                  <div class="flex flex-wrap gap-2 shrink-0">
+                    <a
+                      href="https://drive.google.com/uc?export=download&id=1G_VS8A1OZhBboXAMLVN4nKvjuas0sDjY"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="px-3 py-1.5 bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold rounded-lg transition-colors"
+                    >
+                      ⬇ Baixar PDF Claro
+                    </a>
+                    <a
+                      href="https://drive.google.com/uc?export=download&id=1AzmXyDAas2RPqu4dMvQ-imrBHfglPHFC"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="px-3 py-1.5 bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition-colors"
+                    >
+                      ⬇ Baixar PDF Escuro
+                    </a>
+                  </div>
+                </div>
+
+                <div class="divide-y divide-slate-100 border border-[#E2E8F0] rounded-lg text-xs sm:text-sm">
+                  <div class="p-3 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-mono text-xs text-[#475569]">14:00</span>
+                      <span class="font-semibold text-[#0F172A]">Palmeiras × Mamelodi Sundowns</span>
+                      <span class="league-chip text-[11px] text-[#64748B]"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Copa Intercontinental" role="img"><rect width="18" height="12" fill="#0F172A"/><circle cx="9" cy="6" r="4.3" fill="none" stroke="#34D399" stroke-width="1"/><ellipse cx="9" cy="6" rx="2.1" ry="4.3" fill="none" stroke="#34D399" stroke-width="0.8"/><line x1="4.7" y1="6" x2="13.3" y2="6" stroke="#34D399" stroke-width="0.8"/></svg> Intercontinental</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-semibold">AO VIVO</span>
+                      <a href="https://youtu.be/9d3tpudNHmo?t=1420" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-semibold transition-colors">▶ 23:40</a>
+                    </div>
+                  </div>
+                  <div class="p-3 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-mono text-xs text-[#475569]">14:30</span>
+                      <span class="font-semibold text-[#0F172A]">Málaga × Barcelona</span>
+                      <span class="league-chip text-[11px] text-[#64748B]"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Espanha" role="img"><rect width="18" height="3" y="0" fill="#AA151B"/><rect width="18" height="6" y="3" fill="#F1BF00"/><rect width="18" height="3" y="9" fill="#AA151B"/><rect x="4" y="4.5" width="2.2" height="3" rx="0.4" fill="#AA151B" opacity="0.85"/></svg> La Liga</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded bg-emerald-50 text-[#047857] border border-emerald-200 text-[11px] font-semibold">SUPERIORIDADE</span>
+                      <a href="https://youtu.be/9d3tpudNHmo?t=1213" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-semibold transition-colors">▶ 20:13</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="mt-4 text-xs text-[#475569] bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg px-3.5 py-2.5">
+              <strong class="text-[#0F172A]">Fase 1 (Imediata):</strong> apenas o botão de download do PDF do Dia sem alterar o código do site.
+              <span class="mx-1.5 text-slate-300">|</span>
+              <strong class="text-[#0F172A]">Fase 2 (Opcional):</strong> acender a tag + minuto do BDM direto na linha de cada jogo do calendário.
+            </p>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 4 — O TRABALHO FINAL: GUIA DIÁRIO (PÁGINA 1 DE 2) -->
+        <!-- ========================================================= -->
+        <section class="slide-panel" data-title="4. Guia Final — Página 1 de 2">
+          <div class="max-w-4xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-3">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-[#047857] mb-1">03 • Trabalho Final — Página 1 de 2</p>
+                <h2 class="text-xl sm:text-2xl font-bold text-[#0F172A]">
+                  Guia de Apoio BDM (12/12/2026) — Página 1
+                </h2>
+                <p class="text-xs sm:text-sm text-[#475569] mt-0.5">
+                  Prévia limpa com bandeiras junto às ligas, horários BRT, transmissões e links do vídeo — ou abra o <strong>PDF original real</strong> ao lado:
+                </p>
+              </div>
+              <!-- Toggle Visual Interativo / Notas / PDF Real -->
+              <div class="inline-flex rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-1 shrink-0 self-start">
+                <button
+                  id="btnViewClean"
+                  type="button"
+                  onclick="setGuiaViewMode('clean')"
+                  class="px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-[#0F172A] shadow-sm transition-colors"
+                >
+                  Interativo
+                </button>
+                <button
+                  id="btnViewNotes"
+                  type="button"
+                  onclick="setGuiaViewMode('notes')"
+                  class="px-2.5 py-1 text-xs font-semibold rounded-md text-[#475569] hover:text-[#0F172A] transition-colors"
+                >
+                  Notas
+                </button>
+                <button
+                  id="btnViewRealPdf"
+                  type="button"
+                  onclick="setGuiaViewMode('realpdf')"
+                  class="px-2.5 py-1 text-xs font-semibold rounded-md text-[#475569] hover:text-[#0F172A] transition-colors"
+                >
+                  📄 PDF Original
+                </button>
+              </div>
+            </div>
+
+            <!-- Barra de Tema + Download Direto -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 p-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#475569] px-1">Tema:</span>
+                <button type="button" data-theme-btn="light" onclick="setPdfTheme('light')" class="theme-switch-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                  ☀ Nativo Claro
+                </button>
+                <button type="button" data-theme-btn="dark" onclick="setPdfTheme('dark')" class="theme-switch-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                  🌙 Nativo Escuro
+                </button>
+                <button type="button" data-theme-btn="daily" onclick="setPdfTheme('daily')" class="theme-switch-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                  🎨 Cores por Dia
+                </button>
+              </div>
+              <a
+                href="https://drive.google.com/uc?export=download&id=1G_VS8A1OZhBboXAMLVN4nKvjuas0sDjY"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="guia-download-link px-3 py-1.5 rounded-lg bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5 shrink-0"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+                <span class="guia-download-label">Baixar PDF Claro (12/12)</span>
+              </a>
+            </div>
+
+            <!-- Legenda Notas Explicativas -->
+            <div id="anatomyLegend" class="hidden mb-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+              <div class="p-2.5 rounded-lg bg-[#ECFDF5] border border-emerald-200 text-[#0F172A]">
+                <span class="font-bold text-[#047857]">(1) Termômetro limpo:</span> acende só o nível do dia (4/5), sem arco-íris visual.
+              </div>
+              <div class="p-2.5 rounded-lg bg-[#ECFDF5] border border-emerald-200 text-[#0F172A]">
+                <span class="font-bold text-[#047857]">(2) Tags nativas:</span> Cenário de Gols, Superioridade, Ao Vivo e Radar.
+              </div>
+              <div class="p-2.5 rounded-lg bg-[#ECFDF5] border border-emerald-200 text-[#0F172A]">
+                <span class="font-bold text-[#047857]">(3) Linha única:</span> horário BRT + liga com bandeira + TV + minuto clicável.
+              </div>
+              <div class="p-2.5 rounded-lg bg-[#ECFDF5] border border-emerald-200 text-[#0F172A]">
+                <span class="font-bold text-[#047857]">(4) Seções 01 a 03:</span> Pré-jogo, Ao Vivo e Radar concentrados na Pág. 1.
+              </div>
+            </div>
+
+            <!-- VIEWER DO PDF REAL (EXIBIDO QUANDO CLICA EM "📄 PDF ORIGINAL") -->
+            <div id="guiaRealPdfWrap" class="hidden rounded-2xl border border-[#CBD5E1] bg-slate-100 overflow-hidden">
+              <div class="px-4 py-2.5 bg-white border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-semibold text-[#0F172A]" id="guiaRealPdfTitle">Visualizando PDF Original: Guia_BDM_Tema_Clube_Claro_12-12-2026.pdf</span>
+                <a id="guiaRealPdfOpenTab" href="https://drive.google.com/file/d/1G_VS8A1OZhBboXAMLVN4nKvjuas0sDjY/view" target="_blank" rel="noopener noreferrer" class="text-[#047857] font-semibold hover:underline">Abrir em nova aba ↗</a>
+              </div>
+              <iframe id="guiaRealPdfFrame" src="" class="w-full h-[640px] border-0 bg-white" title="PDF Original Guia BDM 12/12"></iframe>
+            </div>
+
+            <!-- FOLHA INTERATIVA FIEL AO PDF (PÁGINA 1 DE 2) -->
+            <div id="guiaInteractivePage1" class="pdf-sheet p-4 sm:p-6 space-y-4 text-xs sm:text-[13px]">
+              <!-- Cabeçalho PDF -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b pdf-divider">
+                <div>
+                  <div class="text-[11px] font-bold tracking-wider uppercase pdf-eyebrow">
+                    SÁBADO • BDM 12/12/2026 <span class="opacity-40 mx-1">|</span> CLUBE DE MEMBROS • THEOBORGES.COM
+                  </div>
+                  <div class="text-base sm:text-lg font-extrabold pdf-title mt-0.5">
+                    Guia de Apoio BDM — Intercontinental e Clássico Inglês
+                  </div>
+                  <div class="text-[11px] pdf-subtle mt-0.5">
+                    Resumo tático do dia · Horários de Brasília (BRT) · Apoio à decisão (zero bilhete pronto / zero odd inventada)
+                  </div>
+                </div>
+                <a
+                  href="https://youtu.be/9d3tpudNHmo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors pdf-btn-video shrink-0"
+                >
+                  ▶ Assistir ao BDM 12/12
+                </a>
+              </div>
+
+              <!-- Termômetro da Grade -->
+              <div class="p-3.5 rounded-xl border pdf-card">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider pdf-muted">
+                    Termômetro da Grade <span class="anatomy-badge hidden ml-1 px-1.5 py-0.5 rounded bg-[#059669] text-white text-[10px]">1</span>
+                  </span>
+                  <span class="text-xs font-bold pdf-thermo-text-on">Grade Sólida • 4/5</span>
+                </div>
+                <div class="grid grid-cols-5 gap-1.5 mb-2">
+                  <div class="h-1.5 rounded pdf-thermo-off"></div>
+                  <div class="h-1.5 rounded pdf-thermo-off"></div>
+                  <div class="h-1.5 rounded pdf-thermo-off"></div>
+                  <div class="h-1.5 rounded pdf-thermo-on"></div>
+                  <div class="h-1.5 rounded pdf-thermo-off"></div>
+                </div>
+                <div class="grid grid-cols-5 gap-1.5 text-[10px] text-center uppercase font-semibold pdf-subtle mb-2">
+                  <span>Crítica</span>
+                  <span>Cautelosa</span>
+                  <span>Equilibrada</span>
+                  <span class="font-bold pdf-thermo-text-on">• Sólida</span>
+                  <span>Destaque</span>
+                </div>
+                <p class="text-xs pdf-muted leading-relaxed">
+                  Grade sólida com 3 boas leituras pré-jogo (Dortmund, Galatasaray e Barcelona) e 3 confrontos grandes condicionados ao vivo. Exige confirmar escalações 1h antes (PSG e City) e evitar favoritos em alerta (Liverpool e Sporting).
+                </p>
+              </div>
+
+              <!-- 01. CENÁRIOS PRINCIPAIS (PRÉ-JOGO) -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between px-3 py-1.5 rounded-lg border-l-4 pdf-sec-01">
+                  <span class="text-xs font-extrabold uppercase tracking-wide">01 • Cenários Principais (Pré-Jogo) <span class="anatomy-badge hidden ml-1 px-1.5 py-0.5 rounded bg-[#059669] text-white text-[10px]">4</span></span>
+                  <span class="text-[11px] font-semibold pdf-sec-01-count">3 jogos</span>
+                </div>
+
+                <!-- Dortmund x Augsburg -->
+                <div class="p-3 rounded-xl border pdf-card space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold pdf-title">Borussia Dortmund × Augsburg</span>
+                      <span class="text-[11px] pdf-subtle inline-flex flex-wrap items-center gap-1">11:30 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Alemanha" role="img"><rect width="18" height="4" y="0" fill="#111111"/><rect width="18" height="4" y="4" fill="#DD0000"/><rect width="18" height="4" y="8" fill="#FFCE00"/></svg> Bundesliga</span> · SportyNet / OneFootball / Xsports</span>
+                      <a href="https://youtu.be/9d3tpudNHmo?t=104" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 01:44</a>
+                      <span class="anatomy-badge hidden px-1.5 py-0.5 rounded bg-[#059669] text-white text-[10px] font-bold">3</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-gols">Cenário de Gols</span>
+                      <span class="anatomy-badge hidden px-1.5 py-0.5 rounded bg-[#059669] text-white text-[10px] font-bold">2</span>
+                    </div>
+                  </div>
+                  <p class="text-xs pdf-muted"><strong class="pdf-accent-label">Cenário:</strong> Ritmo aberto para gols e ambos criarem (Augsburg: média 2,42 gols/jogo; Dortmund: 6/10 vitórias no H2H aberto).</p>
+                  <p class="text-xs pdf-subtle"><strong class="pdf-muted">Atenção:</strong> Volume ofensivo do Augsburg expõe as duas defesas e favorece transições rápidas desde cedo (citado também aos 05:23).</p>
+                </div>
+
+                <!-- Eyüpspor x Galatasaray -->
+                <div class="p-3 rounded-xl border pdf-card space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold pdf-title">Eyüpspor × Galatasaray</span>
+                      <span class="text-[11px] pdf-subtle inline-flex flex-wrap items-center gap-1">13:00 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Turquia" role="img"><rect width="18" height="12" fill="#E30A17"/><circle cx="7.2" cy="6" r="3" fill="#FFFFFF"/><circle cx="8.1" cy="6" r="2.4" fill="#E30A17"/><polygon points="11.2,4.6 11.6,5.7 12.7,5.7 11.8,6.3 12.1,7.4 11.2,6.7 10.3,7.4 10.6,6.3 9.7,5.7 10.8,5.7" fill="#FFFFFF"/></svg> Süper Lig</span> · ESPN / Disney+</span>
+                      <a href="https://youtu.be/9d3tpudNHmo?t=658" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 10:58</a>
+                    </div>
+                    <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Superioridade</span>
+                  </div>
+                  <p class="text-xs pdf-muted"><strong class="pdf-accent-label">Cenário:</strong> Superioridade forte já no 1ºT e margem de 2+ gols (Galatasaray: 11J invicto, 8V no 1ºT e 3/3 H2H por 2+ gols vs. lanterna 0V no 1ºT).</p>
+                  <p class="text-xs pdf-subtle"><strong class="pdf-muted">Atenção:</strong> Cuidar apenas da liquidez menor da liga turca na Exchange antes de dimensionar exposição.</p>
+                </div>
+
+                <!-- Málaga x Barcelona -->
+                <div class="p-3 rounded-xl border pdf-card space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold pdf-title">Málaga × Barcelona</span>
+                      <span class="text-[11px] pdf-subtle inline-flex flex-wrap items-center gap-1">14:30 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Espanha" role="img"><rect width="18" height="3" y="0" fill="#AA151B"/><rect width="18" height="6" y="3" fill="#F1BF00"/><rect width="18" height="3" y="9" fill="#AA151B"/><rect x="4" y="4.5" width="2.2" height="3" rx="0.4" fill="#AA151B" opacity="0.85"/></svg> La Liga</span> · CazéTV</span>
+                      <a href="https://youtu.be/9d3tpudNHmo?t=1213" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 20:13</a>
+                    </div>
+                    <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Superioridade</span>
+                  </div>
+                  <p class="text-xs pdf-muted"><strong class="pdf-accent-label">Cenário:</strong> Domínio desde o 1ºT para construir margem (Barça: 9V seguidas, 12 vitórias no 1ºT e marcou 1º em 7/10; Málaga: 0V em casa).</p>
+                  <p class="text-xs pdf-subtle"><strong class="pdf-muted">Atenção:</strong> Linha defensiva alta do Barça costuma ceder contra-ataques e chance de gol ao mandante (ressalva aos 05:23).</p>
+                </div>
+              </div>
+
+              <!-- 02. CONDICIONAIS AO VIVO -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between px-3 py-1.5 rounded-lg border-l-4 pdf-sec-02">
+                  <span class="text-xs font-extrabold uppercase tracking-wide">02 • Condicionais Ao Vivo</span>
+                  <span class="text-[11px] font-semibold pdf-sec-02-count">3 jogos</span>
+                </div>
+
+                <!-- PSG x Paris FC -->
+                <div class="p-3 rounded-xl border pdf-card space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold pdf-title">PSG × Paris FC</span>
+                      <span class="text-[11px] pdf-subtle inline-flex flex-wrap items-center gap-1">13:15 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="França" role="img"><rect width="6" height="12" x="0" fill="#002395"/><rect width="6" height="12" x="6" fill="#FFFFFF"/><rect width="6" height="12" x="12" fill="#ED2939"/></svg> Ligue 1</span> · CazéTV / Xsports</span>
+                      <a href="https://youtu.be/9d3tpudNHmo?t=792" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 13:12</a>
+                    </div>
+                    <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-live">Ao Vivo</span>
+                  </div>
+                  <p class="text-xs pdf-subtle"><strong class="pdf-muted">Contexto:</strong> PSG cresce muito no 2ºT (16J invicto) contra Paris FC que cai no fim, mas joga a final Intercontinental no dia 16/12.</p>
+                  <p class="text-xs pdf-muted"><strong class="pdf-live-label">Plano ao vivo:</strong> Confirmar titulares às 12:15 para buscar pressão do PSG no 2ºT — ficar de fora se poupar a equipe.</p>
+                </div>
+
+                <!-- Palmeiras x Mamelodi -->
+                <div class="p-3 rounded-xl border pdf-card space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold pdf-title">Palmeiras × Mamelodi Sundowns</span>
+                      <span class="text-[11px] pdf-subtle inline-flex flex-wrap items-center gap-1">14:00 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Copa Intercontinental" role="img"><rect width="18" height="12" fill="#0F172A"/><circle cx="9" cy="6" r="4.3" fill="none" stroke="#34D399" stroke-width="1"/><ellipse cx="9" cy="6" rx="2.1" ry="4.3" fill="none" stroke="#34D399" stroke-width="0.8"/><line x1="4.7" y1="6" x2="13.3" y2="6" stroke="#34D399" stroke-width="0.8"/></svg> Intercontinental</span> · Globo / SporTV / CazéTV</span>
+                      <a href="https://youtu.be/9d3tpudNHmo?t=1420" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 23:40</a>
+                    </div>
+                    <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-live">Ao Vivo</span>
+                  </div>
+                  <p class="text-xs pdf-subtle"><strong class="pdf-muted">Contexto:</strong> Palmeiras com desgaste físico (no 1x0 tende a administrar); Mamelodi joga adiantado e cede espaço nas costas.</p>
+                  <p class="text-xs pdf-muted"><strong class="pdf-live-label">Plano ao vivo:</strong> Aguardar o Palmeiras abrir o placar ou margem que force exposição rival — evitar se o 0x0 travar lento.</p>
+                </div>
+
+                <!-- Man City x Chelsea -->
+                <div class="p-3 rounded-xl border pdf-card space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold pdf-title">Manchester City × Chelsea</span>
+                      <span class="text-[11px] pdf-subtle inline-flex flex-wrap items-center gap-1">14:30 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Inglaterra" role="img"><rect width="18" height="12" fill="#FFFFFF"/><rect x="7.6" y="0" width="2.8" height="12" fill="#CE1124"/><rect x="0" y="4.6" width="18" height="2.8" fill="#CE1124"/></svg> Premier League</span> · ESPN / Disney+</span>
+                      <a href="https://youtu.be/9d3tpudNHmo?t=977" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 16:17</a>
+                    </div>
+                    <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-live">Ao Vivo</span>
+                  </div>
+                  <p class="text-xs pdf-subtle"><strong class="pdf-muted">Contexto:</strong> "Clássico dos desacreditados": City 14J invicto no H2H, recorte de 8/10 para gols e Chelsea sofrendo gol em 79% (João Pedro fora).</p>
+                  <p class="text-xs pdf-muted"><strong class="pdf-live-label">Plano ao vivo:</strong> Proibido agir no 0x0; checar Estêvão às 13:30 e buscar gols só após o 1º gol destravar o clássico.</p>
+                </div>
+              </div>
+
+              <!-- 03. RADAR TÁTICO (EMPILHADO EM LARGURA TOTAL, FIEL AO PDF REAL) -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between px-3 py-1.5 rounded-lg border-l-4 pdf-sec-03">
+                  <span class="text-xs font-extrabold uppercase tracking-wide">03 • Radar Tático: Bolas Paradas &amp; Protagonistas</span>
+                  <span class="text-[11px] font-semibold pdf-sec-03-count">2 destaques</span>
+                </div>
+
+                <div class="p-3 rounded-xl border pdf-card space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold pdf-title">Málaga × Barcelona</span>
+                      <span class="text-[11px] pdf-subtle inline-flex flex-wrap items-center gap-1">14:30 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Espanha" role="img"><rect width="18" height="3" y="0" fill="#AA151B"/><rect width="18" height="6" y="3" fill="#F1BF00"/><rect width="18" height="3" y="9" fill="#AA151B"/><rect x="4" y="4.5" width="2.2" height="3" rx="0.4" fill="#AA151B" opacity="0.85"/></svg> La Liga</span> · CazéTV</span>
+                      <a href="https://youtu.be/9d3tpudNHmo?t=1250" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 20:50</a>
+                    </div>
+                    <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-radar">Radar &amp; Bola Parada</span>
+                  </div>
+                  <p class="text-xs pdf-muted"><strong class="pdf-radar-label">Raphinha (Bolas paradas &amp; finalizações):</strong> Sem Lamine Yamal, centraliza faltas, escanteios e chutes de média distância — confirmar titularidade às 13:30.</p>
+                </div>
+
+                <div class="p-3 rounded-xl border pdf-card space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold pdf-title">Manchester City × Chelsea</span>
+                      <span class="text-[11px] pdf-subtle inline-flex flex-wrap items-center gap-1">14:30 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Inglaterra" role="img"><rect width="18" height="12" fill="#FFFFFF"/><rect x="7.6" y="0" width="2.8" height="12" fill="#CE1124"/><rect x="0" y="4.6" width="18" height="2.8" fill="#CE1124"/></svg> Premier League</span> · ESPN / Disney+</span>
+                      <a href="https://youtu.be/9d3tpudNHmo?t=1154" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 19:14</a>
+                    </div>
+                    <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-radar">Radar &amp; Bola Parada</span>
+                  </div>
+                  <p class="text-xs pdf-muted"><strong class="pdf-radar-label">Haaland (1,73 chutes no alvo/jogo) &amp; Estêvão:</strong> Haaland finaliza no alvo quase 3x mais que Cherki; no Chelsea sem João Pedro, checar se Estêvão inicia às 13:30.</p>
+                </div>
+              </div>
+
+              <!-- Rodapé Página 1 -->
+              <div class="pt-2.5 border-t pdf-divider flex flex-wrap items-center justify-between gap-2 text-[10px] pdf-subtle">
+                <span class="pdf-footer-label">Guia de Apoio BDM · Clube de Membros (theoborges.com) · Sábado, 12/12/2026 · Tema Nativo Site (Claro · Branco &amp; Verde)</span>
+                <span class="font-semibold">Página 1 de 2</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 5 — O TRABALHO FINAL: GUIA DIÁRIO (PÁGINA 2 DE 2) -->
+        <!-- ========================================================= -->
+        <section class="slide-panel" data-title="5. Guia Final — Página 2 de 2">
+          <div class="max-w-4xl mx-auto">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#047857] mb-1">04 • Trabalho Final — Página 2 de 2</p>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#0F172A] mb-1">
+              Guia de Apoio BDM (12/12/2026) — Página 2
+            </h2>
+            <p class="text-xs sm:text-sm text-[#475569] mb-4">
+              Favoritos em alerta, triagem rápida de abertura (bandeiras junto às ligas), matriz "Se... Então..." e checklist pré-rodada.
+            </p>
+
+            <!-- Barra de Tema + Download Direto -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 p-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#475569] px-1">Tema:</span>
+                <button type="button" data-theme-btn="light" onclick="setPdfTheme('light')" class="theme-switch-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                  ☀ Nativo Claro
+                </button>
+                <button type="button" data-theme-btn="dark" onclick="setPdfTheme('dark')" class="theme-switch-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                  🌙 Nativo Escuro
+                </button>
+                <button type="button" data-theme-btn="daily" onclick="setPdfTheme('daily')" class="theme-switch-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                  🎨 Cores por Dia
+                </button>
+              </div>
+              <a
+                href="https://drive.google.com/uc?export=download&id=1G_VS8A1OZhBboXAMLVN4nKvjuas0sDjY"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="guia-download-link px-3 py-1.5 rounded-lg bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5 shrink-0"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+                <span class="guia-download-label">Baixar PDF Claro (12/12)</span>
+              </a>
+            </div>
+
+            <!-- FOLHA FIEL AO PDF (PÁGINA 2 DE 2) -->
+            <div class="pdf-sheet p-4 sm:p-6 space-y-5 text-xs sm:text-[13px]">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b pdf-divider text-[11px]">
+                <span class="font-bold pdf-title">Guia de Apoio BDM • Sábado, 12/12/2026</span>
+                <span class="font-semibold pdf-eyebrow">Clube de Membros • theoborges.com</span>
+              </div>
+
+              <!-- 04. FAVORITOS EM ALERTA & TRIAGEM -->
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between px-3 py-1.5 rounded-lg border-l-4 pdf-sec-04">
+                  <span class="text-xs font-extrabold uppercase tracking-wide">04 • Favoritos em Alerta &amp; Triagem da Grade</span>
+                  <span class="text-[11px] font-semibold pdf-sec-04-count">2 cortes</span>
+                </div>
+
+                <div class="p-3.5 rounded-xl border pdf-card space-y-3">
+                  <div>
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="font-bold pdf-title">Liverpool × Leeds United</span>
+                        <span class="text-[11px] pdf-subtle inline-flex flex-wrap items-center gap-1">12:00 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Inglaterra" role="img"><rect width="18" height="12" fill="#FFFFFF"/><rect x="7.6" y="0" width="2.8" height="12" fill="#CE1124"/><rect x="0" y="4.6" width="18" height="2.8" fill="#CE1124"/></svg> Premier League</span> · ESPN / Disney+</span>
+                        <a href="https://youtu.be/9d3tpudNHmo?t=369" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 06:09</a>
+                      </div>
+                      <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-alert">Favorito em Alerta</span>
+                    </div>
+                    <p class="text-xs pdf-muted"><strong>Alerta:</strong> Peso da camisa sem valor: Liverpool soma 2D seguidas e 0 viradas em Anfield; Leeds é 5º e invicto há 2 visitas.</p>
+                  </div>
+
+                  <div class="pt-3 border-t pdf-divider">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="font-bold pdf-title">Gil Vicente × Sporting</span>
+                        <span class="text-[11px] pdf-subtle inline-flex flex-wrap items-center gap-1">17:30 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Portugal" role="img"><rect width="7.2" height="12" x="0" fill="#006600"/><rect width="10.8" height="12" x="7.2" fill="#FF0000"/><circle cx="7.2" cy="6" r="2.2" fill="#FFCC00"/><circle cx="7.2" cy="6" r="1.3" fill="#DA291C"/></svg> Liga Portugal</span> · ESPN 4 / Disney+</span>
+                        <a href="https://youtu.be/9d3tpudNHmo?t=1351" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 22:31</a>
+                      </div>
+                      <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-avoid">Complementar / Evitar</span>
+                    </div>
+                    <p class="text-xs pdf-muted"><strong>Evitar:</strong> Sporting empatou quase todas as visitas recentes; Gil Vicente é 5º e só perdeu em casa por 1x0 para o Porto.</p>
+                  </div>
+
+                  <p class="text-[11px] pdf-subtle pt-2.5 border-t pdf-divider leading-relaxed">
+                    <strong class="pdf-muted">Triagem rápida de abertura (01:23):</strong>
+                    Como × Bologna (<span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Itália" role="img"><rect width="6" height="12" x="0" fill="#009246"/><rect width="6" height="12" x="6" fill="#FFFFFF"/><rect width="6" height="12" x="12" fill="#CE2B37"/></svg> Serie A</span>) e Al Nassr × Al Shabab (<span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Arábia Saudita" role="img"><rect width="18" height="12" fill="#006C35"/><rect x="4" y="4" width="10" height="1.4" rx="0.5" fill="#FFFFFF" opacity="0.9"/><rect x="4.5" y="7.2" width="9" height="1" rx="0.4" fill="#FFFFFF"/></svg> Saudi Pro League</span>) também ficaram fora do filtro principal.
+                  </p>
+                </div>
+              </div>
+
+              <!-- 05. RESUMO SE... ENTÃO... & CHECKLIST -->
+              <div class="space-y-3">
+                <div class="flex items-center justify-between px-3 py-1.5 rounded-lg border-l-4 pdf-sec-05">
+                  <span class="text-xs font-extrabold uppercase tracking-wide">05 • Resumo "Se... Então..." &amp; Checklist Pré-Rodada</span>
+                  <span class="text-[11px] font-semibold pdf-sec-05-count">Execução</span>
+                </div>
+
+                <!-- Tabela Se... Então... (sem poluição de bandeiras nos times) -->
+                <div class="overflow-x-auto rounded-xl border pdf-divider">
+                  <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr class="border-b pdf-divider pdf-table-head">
+                        <th class="p-2.5 font-bold">Partida</th>
+                        <th class="p-2.5 font-bold">Quando agir (Gatilho ao vivo)</th>
+                        <th class="p-2.5 font-bold">Quando ficar de fora (Descarte)</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y pdf-divider pdf-muted">
+                      <tr>
+                        <td class="p-2.5 font-semibold pdf-title whitespace-nowrap">13:15 · PSG × Paris FC</td>
+                        <td class="p-2.5">Titulares confirmados às 12:15 + pressão crescente no 2ºT.</td>
+                        <td class="p-2.5">Ficar de fora se poupar titulares visando a final do dia 16.</td>
+                      </tr>
+                      <tr class="pdf-table-row-alt">
+                        <td class="p-2.5 font-semibold pdf-title whitespace-nowrap">14:00 · Palmeiras × Mamelodi Sundowns</td>
+                        <td class="p-2.5">Palmeiras abrir o placar ou margem explorando contra-ataque.</td>
+                        <td class="p-2.5">Evitar se o 0x0 seguir travado e em ritmo lento.</td>
+                      </tr>
+                      <tr>
+                        <td class="p-2.5 font-semibold pdf-title whitespace-nowrap">14:30 · Manchester City × Chelsea</td>
+                        <td class="p-2.5">Checar escalação (13:30) e aguardar 1º gol abrir o ritmo.</td>
+                        <td class="p-2.5">Não forçar entrada pelo peso da camisa no 0x0 truncado.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Checklist Interativo -->
+                <div class="p-3.5 rounded-xl border pdf-card space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                    <span class="text-[11px] font-bold uppercase tracking-wider pdf-title">Checklist Pré-Rodada &amp; Integração Clube</span>
+                    <a href="https://theoborges.com" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold underline pdf-eyebrow">Abrir calendário em theoborges.com ↗</a>
+                  </div>
+                  <label class="flex items-start gap-2.5 cursor-pointer text-xs pdf-muted select-none">
+                    <input type="checkbox" class="mt-0.5 rounded border-slate-400 text-[#059669] focus:ring-[#059669]" />
+                    <span>Confirmar escalações 1h antes: PSG × Paris FC (12:15) e Barcelona / Man. City × Chelsea (13:30).</span>
+                  </label>
+                  <label class="flex items-start gap-2.5 cursor-pointer text-xs pdf-muted select-none">
+                    <input type="checkbox" class="mt-0.5 rounded border-slate-400 text-[#059669] focus:ring-[#059669]" />
+                    <span>Marcar favoritos e tags no calendário do Clube (theoborges.com) e priorizar telas na janela das 14:00–14:30.</span>
+                  </label>
+                  <label class="flex items-start gap-2.5 cursor-pointer text-xs pdf-muted select-none">
+                    <input type="checkbox" class="mt-0.5 rounded border-slate-400 text-[#059669] focus:ring-[#059669]" />
+                    <span>Manter disciplina: ficar fora da vitória seca em Liverpool e Sporting e não operar no 0x0 travado dos condicionais.</span>
+                  </label>
+                </div>
+
+                <!-- Aviso 18+ -->
+                <p class="text-[11px] pdf-subtle">
+                  <strong>18+</strong> · Material exclusivamente analítico e educacional integrado ao Clube de Membros (theoborges.com). Sem bilhetes prontos, odds inventadas ou recomendações financeiras.
+                </p>
+              </div>
+
+              <!-- Rodapé Página 2 -->
+              <div class="pt-2.5 border-t pdf-divider flex flex-wrap items-center justify-between gap-2 text-[10px] pdf-subtle">
+                <span class="pdf-footer-label">Guia de Apoio BDM · Clube de Membros (theoborges.com) · Sábado, 12/12/2026 · Tema Nativo Site (Claro · Branco &amp; Verde)</span>
+                <span class="font-semibold">Página 2 de 2</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 6 — REVISÃO PÓS-JOGO ANALÍTICA (FIEL AO PDF ORIGINAL) -->
+        <!-- ========================================================= -->
+        <section class="slide-panel" data-title="6. Pós-Jogo Analítico (2 Páginas)">
+          <div class="max-w-4xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-3">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-[#047857] mb-1">05 • Fechamento do Ciclo (PDF Real de 2 Páginas)</p>
+                <h2 class="text-xl sm:text-2xl font-bold text-[#0F172A]">
+                  Revisão Pós-Jogo BDM — Auditoria de Cenários (12/12)
+                </h2>
+                <p class="text-xs sm:text-sm text-[#475569] mt-0.5">
+                  Fiel ao PDF real de Pós-Jogo (com faixa de placar analítico horizontal, gatilhos exigidos e opção de abrir o PDF original).
+                </p>
+              </div>
+              <!-- Switcher Página 1 / Página 2 / PDF Real -->
+              <div class="inline-flex rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-1 shrink-0 self-start">
+                <button id="btnPosPage1" type="button" onclick="setPosView(1)" class="px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-[#0F172A] shadow-sm transition-colors">
+                  Pág. 1/2
+                </button>
+                <button id="btnPosPage2" type="button" onclick="setPosView(2)" class="px-2.5 py-1 text-xs font-semibold rounded-md text-[#475569] hover:text-[#0F172A] transition-colors">
+                  Pág. 2/2
+                </button>
+                <button id="btnPosRealPdf" type="button" onclick="setPosView('realpdf')" class="px-2.5 py-1 text-xs font-semibold rounded-md text-[#475569] hover:text-[#0F172A] transition-colors">
+                  📄 PDF Original
+                </button>
+              </div>
+            </div>
+
+            <!-- Barra de Tema + Download Direto Pós-Jogo -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 p-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#475569] px-1">Tema:</span>
+                <button type="button" data-theme-btn="light" onclick="setPdfTheme('light')" class="theme-switch-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                  ☀ Nativo Claro
+                </button>
+                <button type="button" data-theme-btn="dark" onclick="setPdfTheme('dark')" class="theme-switch-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                  🌙 Nativo Escuro
+                </button>
+                <button type="button" data-theme-btn="daily" onclick="setPdfTheme('daily')" class="theme-switch-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                  🎨 Cores por Dia
+                </button>
+              </div>
+              <a
+                href="https://drive.google.com/uc?export=download&id=1wdv25cUkpEs99ChW--LTOHxLUzqyaJ2S"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="pos-download-link px-3 py-1.5 rounded-lg bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5 shrink-0"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+                <span class="pos-download-label">Baixar Pós-Jogo Claro</span>
+              </a>
+            </div>
+
+            <!-- VIEWER DO PDF REAL PÓS-JOGO -->
+            <div id="posRealPdfWrap" class="hidden rounded-2xl border border-[#CBD5E1] bg-slate-100 overflow-hidden">
+              <div class="px-4 py-2.5 bg-white border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-semibold text-[#0F172A]" id="posRealPdfTitle">Visualizando PDF Original: Pos_Jogo_BDM_Tema_Clube_Claro_12-12-2026.pdf</span>
+                <a id="posRealPdfOpenTab" href="https://drive.google.com/file/d/1wdv25cUkpEs99ChW--LTOHxLUzqyaJ2S/view" target="_blank" rel="noopener noreferrer" class="text-[#047857] font-semibold hover:underline">Abrir em nova aba ↗</a>
+              </div>
+              <iframe id="posRealPdfFrame" src="" class="w-full h-[640px] border-0 bg-white" title="PDF Original Pós-Jogo BDM 12/12"></iframe>
+            </div>
+
+            <!-- PÁGINA 1 DO PÓS-JOGO (FIEL AO PDF REAL) -->
+            <div id="posPage1" class="pdf-sheet p-4 sm:p-6 space-y-4 text-xs sm:text-[13px]">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b pdf-divider">
+                <div>
+                  <div class="text-[11px] font-bold tracking-wider uppercase pdf-eyebrow">
+                    PÓS-JOGO ANALÍTICO • SÁBADO 12/12/2026 <span class="opacity-40 mx-1">|</span> CLUBE DE MEMBROS • THEOBORGES.COM
+                  </div>
+                  <div class="text-base sm:text-lg font-extrabold pdf-title mt-0.5">
+                    Revisão Pós-Jogo BDM — Auditoria de Cenários (12/12)
+                  </div>
+                  <div class="text-[11px] pdf-subtle mt-0.5">
+                    Avaliação do comportamento real em campo, proteção de capital nos gatilhos e calibração contínua (sem linguagem de aposta).
+                  </div>
+                </div>
+                <a href="https://youtu.be/9d3tpudNHmo" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg border text-xs font-semibold pdf-btn-video shrink-0">
+                  ▶ Rever BDM 12/12 original
+                </a>
+              </div>
+
+              <!-- BALANÇO DO TERMÔMETRO & PLACAR ANALÍTICO (FIEL AO PDF REAL: FAIXA HORIZONTAL DE PÍLULAS + BARRA DE PROPORÇÃO) -->
+              <div class="p-3.5 rounded-xl border pdf-card space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider pdf-muted">Balanço do Termômetro &amp; Placar Analítico</span>
+                  <span class="text-xs font-bold pdf-thermo-text-on">Grade Sólida (4/5) Confirmada em Campo</span>
+                </div>
+
+                <!-- Faixa horizontal fiel de 4 pílulas inline -->
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-md border text-[11px] font-bold tracking-wide uppercase pdf-pill-ok">
+                    Confirmados: 5
+                  </span>
+                  <span class="px-2.5 py-1 rounded-md border text-[11px] font-bold tracking-wide uppercase pdf-pill-protect">
+                    Sem Gatilho (Proteção): 1
+                  </span>
+                  <span class="px-2.5 py-1 rounded-md border text-[11px] font-bold tracking-wide uppercase pdf-pill-filter">
+                    Filtros Certeiros: 2
+                  </span>
+                  <span class="px-2.5 py-1 rounded-md border text-[11px] font-bold tracking-wide uppercase pdf-pill-neutral">
+                    Desvios / Variância: 0
+                  </span>
+                </div>
+
+                <!-- Barra proporcional limpa dos 8 eventos auditados (5 confirmados + 2 filtros + 1 proteção) -->
+                <div class="w-full h-1.5 rounded-full overflow-hidden flex gap-0.5 pdf-bar-track">
+                  <div class="h-full bg-[#059669]" style="width: 62.5%;" title="5 Cenários Confirmados"></div>
+                  <div class="h-full bg-[#D97706]" style="width: 12.5%;" title="1 Sem Gatilho (Proteção)"></div>
+                  <div class="h-full bg-[#2563EB]" style="width: 25%;" title="2 Filtros Certeiros"></div>
+                </div>
+
+                <p class="text-xs pdf-muted leading-relaxed">
+                  A rodada validou integralmente o planejamento: superioridades claras resolvidas desde o 1ºT (Galatasaray e Barcelona), gatilhos ao vivo destravados no tempo certo (Palmeiras e City) e capital protegido na rotação do PSG e nos tropeços de Liverpool e Sporting.
+                </p>
+              </div>
+
+              <!-- 01. Auditoria Pré-Jogo -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between px-3 py-1.5 rounded-lg border-l-4 pdf-sec-01">
+                  <span class="text-xs font-extrabold uppercase tracking-wide">01 • Auditoria: Cenários Principais (Pré-Jogo)</span>
+                  <span class="text-[11px] font-semibold pdf-sec-01-count">3 jogos</span>
+                </div>
+
+                <div class="p-3 rounded-xl border pdf-card space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold pdf-title">Borussia Dortmund × Augsburg</span>
+                      <span class="text-[11px] font-semibold pdf-accent-label">Placar: 3 × 1 (1 × 1 no 1ºT)</span>
+                      <span class="text-[11px] pdf-subtle inline-flex items-center gap-1">· <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Alemanha" role="img"><rect width="18" height="4" y="0" fill="#111111"/><rect width="18" height="4" y="4" fill="#DD0000"/><rect width="18" height="4" y="8" fill="#FFCE00"/></svg> Bundesliga</span></span>
+                      <a href="https://youtu.be/9d3tpudNHmo?t=104" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 01:44</a>
+                    </div>
+                    <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Cenário Confirmado</span>
+                  </div>
+                  <p class="text-xs pdf-subtle"><strong class="pdf-muted">Leitura BDM:</strong> Jogo franco puxado pelo volume ofensivo do Augsburg (média 2,42 gols) com chances para os dois lados.</p>
+                  <p class="text-xs pdf-muted"><strong class="pdf-accent-label">Em campo:</strong> Partida aberta desde o início: ambas as equipes marcaram ainda no 1ºT e o Dortmund ampliou nos espaços de transição.</p>
+                </div>
+
+                <div class="p-3 rounded-xl border pdf-card space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold pdf-title">Eyüpspor × Galatasaray</span>
+                      <span class="text-[11px] font-semibold pdf-accent-label">Placar: 0 × 2 (0 × 1 no 1ºT)</span>
+                      <span class="text-[11px] pdf-subtle inline-flex items-center gap-1">· <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Turquia" role="img"><rect width="18" height="12" fill="#E30A17"/><circle cx="7.2" cy="6" r="3" fill="#FFFFFF"/><circle cx="8.1" cy="6" r="2.4" fill="#E30A17"/><polygon points="11.2,4.6 11.6,5.7 12.7,5.7 11.8,6.3 12.1,7.4 11.2,6.7 10.3,7.4 10.6,6.3 9.7,5.7 10.8,5.7" fill="#FFFFFF"/></svg> Süper Lig</span></span>
+                      <a href="https://youtu.be/9d3tpudNHmo?t=658" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 10:58</a>
+                    </div>
+                    <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Cenário Confirmado</span>
+                  </div>
+                  <p class="text-xs pdf-subtle"><strong class="pdf-muted">Leitura BDM:</strong> Imposição técnica do líder já no 1º tempo e capacidade de abrir 2+ gols sobre o lanterna.</p>
+                  <p class="text-xs pdf-muted"><strong class="pdf-accent-label">Em campo:</strong> Galatasaray dominou as ações desde os primeiros minutos, venceu o 1ºT e confirmou a margem de 2 gols sem correr riscos.</p>
+                </div>
+
+                <div class="p-3 rounded-xl border pdf-card space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold pdf-title">Málaga × Barcelona</span>
+                      <span class="text-[11px] font-semibold pdf-accent-label">Placar: 1 × 3 (0 × 2 no 1ºT)</span>
+                      <span class="text-[11px] pdf-subtle inline-flex items-center gap-1">· <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Espanha" role="img"><rect width="18" height="3" y="0" fill="#AA151B"/><rect width="18" height="6" y="3" fill="#F1BF00"/><rect width="18" height="3" y="9" fill="#AA151B"/><rect x="4" y="4.5" width="2.2" height="3" rx="0.4" fill="#AA151B" opacity="0.85"/></svg> La Liga</span></span>
+                      <a href="https://youtu.be/9d3tpudNHmo?t=1213" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 20:13</a>
+                    </div>
+                    <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Cenário Confirmado</span>
+                  </div>
+                  <p class="text-xs pdf-subtle"><strong class="pdf-muted">Leitura BDM:</strong> Vitória catalã construída já no 1ºT com margem ofensiva, observando a ressalva da linha defensiva alta.</p>
+                  <p class="text-xs pdf-muted"><strong class="pdf-accent-label">Em campo:</strong> Roteiro exato: Barça abriu 2x0 ainda no 1ºT e fechou em 3x1, com o Málaga descontando justamente em bola nas costas.</p>
+                </div>
+              </div>
+
+              <!-- 02. Auditoria Condicionais ao Vivo (COM "GATILHO EXIGIDO" + "DESFECHO AO VIVO", FIEL AO PDF) -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between px-3 py-1.5 rounded-lg border-l-4 pdf-sec-02">
+                  <span class="text-xs font-extrabold uppercase tracking-wide">02 • Auditoria: Condicionais Ao Vivo</span>
+                  <span class="text-[11px] font-semibold pdf-sec-02-count">3 jogos</span>
+                </div>
+
+                <div class="p-3 rounded-xl border pdf-card space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold pdf-title">PSG × Paris FC</span>
+                      <span class="text-[11px] font-semibold pdf-live-label">Placar: 1 × 1 (XI Misto)</span>
+                      <span class="text-[11px] pdf-subtle inline-flex items-center gap-1">· <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="França" role="img"><rect width="6" height="12" x="0" fill="#002395"/><rect width="6" height="12" x="6" fill="#FFFFFF"/><rect width="6" height="12" x="12" fill="#ED2939"/></svg> Ligue 1</span></span>
+                      <a href="https://youtu.be/9d3tpudNHmo?t=792" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 13:12</a>
+                    </div>
+                    <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-avoid">Gatilho Não Abriu</span>
+                  </div>
+                  <p class="text-xs pdf-subtle"><strong class="pdf-muted">Gatilho exigido:</strong> Escalação titular confirmada às 12:15 para validar superioridade física e técnica no 2º tempo.</p>
+                  <p class="text-xs pdf-muted"><strong class="pdf-live-label">Desfecho ao vivo:</strong> PSG preservou peças principais visando o dia 16/12 e empatou sem intensidade; o filtro de XI protegeu o capital fora do jogo.</p>
+                </div>
+
+                <div class="p-3 rounded-xl border pdf-card space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold pdf-title">Palmeiras × Mamelodi Sundowns</span>
+                      <span class="text-[11px] font-semibold pdf-accent-label">Placar: 2 × 0 (0 × 0 no 1ºT)</span>
+                      <span class="text-[11px] pdf-subtle inline-flex items-center gap-1">· <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Copa Intercontinental" role="img"><rect width="18" height="12" fill="#0F172A"/><circle cx="9" cy="6" r="4.3" fill="none" stroke="#34D399" stroke-width="1"/><ellipse cx="9" cy="6" rx="2.1" ry="4.3" fill="none" stroke="#34D399" stroke-width="0.8"/><line x1="4.7" y1="6" x2="13.3" y2="6" stroke="#34D399" stroke-width="0.8"/></svg> Intercontinental</span></span>
+                      <a href="https://youtu.be/9d3tpudNHmo?t=1420" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 23:40</a>
+                    </div>
+                    <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Cenário Confirmado</span>
+                  </div>
+                  <p class="text-xs pdf-subtle"><strong class="pdf-muted">Gatilho exigido:</strong> Não entrar no início estudado; aguardar quebra do 0x0 forçar exposição da linha alta sul-africana.</p>
+                  <p class="text-xs pdf-muted"><strong class="pdf-accent-label">Desfecho ao vivo:</strong> 1ºT amarrado conforme previsto; após o 1x0 do Palmeiras no 2ºT, o Mamelodi se expôs e cedeu o contra-ataque do 2x0.</p>
+                </div>
+
+                <div class="p-3 rounded-xl border pdf-card space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold pdf-title">Manchester City × Chelsea</span>
+                      <span class="text-[11px] font-semibold pdf-accent-label">Placar: 2 × 1 (1 × 0 no 1ºT)</span>
+                      <span class="text-[11px] pdf-subtle inline-flex items-center gap-1">· <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Inglaterra" role="img"><rect width="18" height="12" fill="#FFFFFF"/><rect x="7.6" y="0" width="2.8" height="12" fill="#CE1124"/><rect x="0" y="4.6" width="18" height="2.8" fill="#CE1124"/></svg> Premier League</span></span>
+                      <a href="https://youtu.be/9d3tpudNHmo?t=977" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 16:17</a>
+                    </div>
+                    <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Cenário Confirmado</span>
+                  </div>
+                  <p class="text-xs pdf-subtle"><strong class="pdf-muted">Gatilho exigido:</strong> Aguardar o 1º gol destravar o clássico tenso antes de buscar o cenário de gols.</p>
+                  <p class="text-xs pdf-muted"><strong class="pdf-accent-label">Desfecho ao vivo:</strong> Primeiros 25 minutos truncados; após a abertura do placar, as defesas cederam transições francas confirmando a leitura.</p>
+                </div>
+              </div>
+
+              <!-- 03. Auditoria Radar (EMPILHADO EM LARGURA TOTAL, FIEL AO PDF REAL) -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between px-3 py-1.5 rounded-lg border-l-4 pdf-sec-03">
+                  <span class="text-xs font-extrabold uppercase tracking-wide">03 • Auditoria: Radar Tático &amp; Bolas Paradas</span>
+                  <span class="text-[11px] font-semibold pdf-sec-03-count">2 destaques</span>
+                </div>
+
+                <div class="p-3 rounded-xl border pdf-card space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold pdf-title">Málaga × Barcelona</span>
+                      <span class="text-[11px] pdf-subtle inline-flex items-center gap-1">14:30 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Espanha" role="img"><rect width="18" height="3" y="0" fill="#AA151B"/><rect width="18" height="6" y="3" fill="#F1BF00"/><rect width="18" height="3" y="9" fill="#AA151B"/><rect x="4" y="4.5" width="2.2" height="3" rx="0.4" fill="#AA151B" opacity="0.85"/></svg> La Liga</span></span>
+                      <a href="https://youtu.be/9d3tpudNHmo?t=1250" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 20:50</a>
+                    </div>
+                    <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Cenário Confirmado</span>
+                  </div>
+                  <p class="text-xs pdf-muted"><strong class="pdf-radar-label">Raphinha (Bolas paradas &amp; finalizações):</strong> Titular confirmado: liderou as finalizações do Barça (4 chutes, 2 no alvo) e cobrou os escanteios ofensivos.</p>
+                </div>
+
+                <div class="p-3 rounded-xl border pdf-card space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold pdf-title">Manchester City × Chelsea</span>
+                      <span class="text-[11px] pdf-subtle inline-flex items-center gap-1">14:30 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Inglaterra" role="img"><rect width="18" height="12" fill="#FFFFFF"/><rect x="7.6" y="0" width="2.8" height="12" fill="#CE1124"/><rect x="0" y="4.6" width="18" height="2.8" fill="#CE1124"/></svg> Premier League</span></span>
+                      <a href="https://youtu.be/9d3tpudNHmo?t=1154" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 19:14</a>
+                    </div>
+                    <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Cenário Confirmado</span>
+                  </div>
+                  <p class="text-xs pdf-muted"><strong class="pdf-radar-label">Haaland (1,73 chutes no alvo/jogo) &amp; Estêvão:</strong> Haaland manteve média alta (2 finalizações certas e participação direta); Estêvão acionado nas transições rápidas.</p>
+                </div>
+              </div>
+
+              <div class="pt-2.5 border-t pdf-divider flex flex-wrap items-center justify-between gap-2 text-[10px] pdf-subtle">
+                <span class="pdf-footer-label">Guia de Apoio BDM · Clube de Membros (theoborges.com) · Sábado, 12/12/2026 · Tema Nativo Site (Claro · Branco &amp; Verde)</span>
+                <span class="font-semibold">Página 1 de 2</span>
+              </div>
+            </div>
+
+            <!-- PÁGINA 2 DO PÓS-JOGO -->
+            <div id="posPage2" class="hidden pdf-sheet p-4 sm:p-6 space-y-5 text-xs sm:text-[13px]">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b pdf-divider text-[11px]">
+                <span class="font-bold pdf-title">Guia de Apoio BDM • Sábado, 12/12/2026</span>
+                <span class="font-semibold pdf-eyebrow">Clube de Membros • theoborges.com</span>
+              </div>
+
+              <!-- 04. Auditoria dos Cortes -->
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between px-3 py-1.5 rounded-lg border-l-4 pdf-sec-04">
+                  <span class="text-xs font-extrabold uppercase tracking-wide">04 • Auditoria dos Cortes (Favoritos em Alerta)</span>
+                  <span class="text-[11px] font-semibold pdf-sec-04-count">2 cortes</span>
+                </div>
+
+                <div class="p-3.5 rounded-xl border pdf-card space-y-3">
+                  <div>
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="font-bold pdf-title">Liverpool × Leeds United</span>
+                        <span class="text-[11px] font-semibold pdf-accent-label">Placar: 1 × 1</span>
+                        <span class="text-[11px] pdf-subtle inline-flex items-center gap-1">· <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Inglaterra" role="img"><rect width="18" height="12" fill="#FFFFFF"/><rect x="7.6" y="0" width="2.8" height="12" fill="#CE1124"/><rect x="0" y="4.6" width="18" height="2.8" fill="#CE1124"/></svg> Premier League</span></span>
+                        <a href="https://youtu.be/9d3tpudNHmo?t=369" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 06:09</a>
+                      </div>
+                      <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Filtro Certeiro</span>
+                    </div>
+                    <p class="text-xs pdf-muted"><strong>Desfecho:</strong> Liverpool voltou a sofrer com transição em Anfield e ficou no empate — armadilha clara de preço esmagado evitada.</p>
+                  </div>
+
+                  <div class="pt-3 border-t pdf-divider">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="font-bold pdf-title">Gil Vicente × Sporting</span>
+                        <span class="text-[11px] font-semibold pdf-accent-label">Placar: 0 × 0</span>
+                        <span class="text-[11px] pdf-subtle inline-flex items-center gap-1">· <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Portugal" role="img"><rect width="7.2" height="12" x="0" fill="#006600"/><rect width="10.8" height="12" x="7.2" fill="#FF0000"/><circle cx="7.2" cy="6" r="2.2" fill="#FFCC00"/><circle cx="7.2" cy="6" r="1.3" fill="#DA291C"/></svg> Liga Portugal</span></span>
+                        <a href="https://youtu.be/9d3tpudNHmo?t=1351" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 22:31</a>
+                      </div>
+                      <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Filtro Certeiro</span>
+                    </div>
+                    <p class="text-xs pdf-muted"><strong>Desfecho:</strong> Jogo amarrado contra bloco sólido do Gil Vicente; Sporting acumulou mais um empate fora sem justificar favoritismo seco.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 05. Diagnóstico & Calibração -->
+              <div class="space-y-3">
+                <div class="flex items-center justify-between px-3 py-1.5 rounded-lg border-l-4 pdf-sec-05">
+                  <span class="text-xs font-extrabold uppercase tracking-wide">05 • Diagnóstico da Rodada &amp; Calibração Contínua</span>
+                  <span class="text-[11px] font-semibold pdf-sec-05-count">Aprendizado</span>
+                </div>
+
+                <div class="p-3.5 rounded-xl border pdf-card space-y-2">
+                  <div class="text-[11px] font-bold uppercase tracking-wider pdf-title">Diagnóstico Analítico da Rodada (Campo vs. Planejamento)</div>
+                  <p class="text-xs pdf-muted"><strong class="pdf-accent-label">Leituras Validadas:</strong> Recorte de 1ºT em Barça e Galatasaray funcionou sem sustos, e aguardar o 1º gol em City × Chelsea evitou exposição no início truncado.</p>
+                  <p class="text-xs pdf-muted"><strong class="pdf-accent-label">Proteção de Capital:</strong> Travar PSG até o XI das 12:15 (time misto antes da final do dia 16) e cortar Liverpool/Sporting poupou 3 armadilhas clássicas de camisa.</p>
+                </div>
+
+                <div class="p-3.5 rounded-xl border pdf-card space-y-2">
+                  <div class="text-[11px] font-bold uppercase tracking-wider pdf-eyebrow">Memória de Aprendizado &amp; Calibração para os Próximos BDMs</div>
+                  <ul class="list-disc pl-4 space-y-1.5 text-xs pdf-muted">
+                    <li>Manter bloqueio obrigatório de confirmação de XI 1h antes sempre que um favorito tiver decisão continental em até 4 dias.</li>
+                    <li>Em favoritos com desgaste de fim de época (padrão Palmeiras), priorizar mercado de gols apenas após o 1x0 forçar a saída do azarão.</li>
+                    <li>Seguir cruzando linha defensiva alta de super-favoritos (padrão Barça) com potencial de gol do mandante para evitar mercados de clean sheet.</li>
+                  </ul>
+                </div>
+
+                <p class="text-[11px] pdf-subtle">
+                  <strong>18+</strong> · Material exclusivamente analítico e educacional integrado ao Clube de Membros (theoborges.com). Sem bilhetes prontos, odds inventadas ou recomendações financeiras.
+                </p>
+              </div>
+
+              <div class="pt-2.5 border-t pdf-divider flex flex-wrap items-center justify-between gap-2 text-[10px] pdf-subtle">
+                <span class="pdf-footer-label">Guia de Apoio BDM · Clube de Membros (theoborges.com) · Sábado, 12/12/2026 · Tema Nativo Site (Claro · Branco &amp; Verde)</span>
+                <span class="font-semibold">Página 2 de 2</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 7 — DIREÇÃO VISUAL: TEMA NATIVO DO SITE VS. CORES POR DIA -->
+        <!-- ========================================================= -->
+        <section class="slide-panel" data-title="7. Identidade Visual do Site">
+          <div class="max-w-4xl mx-auto">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#047857] mb-2">06 • Identidade Visual</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] mb-2">
+              Visual 100% conectado ao theoborges.com (e opções flexíveis)
+            </h2>
+            <p class="text-sm text-[#475569] mb-6">
+              A proposta principal adota a <strong class="text-[#0F172A]">paleta nativa do site (Verde Esmeralda + Slate-Navy/Branco)</strong> — para o PDF parecer uma extensão oficial da plataforma — com alternativa opcional de cores por dia caso prefira diferenciar as edições.
+            </p>
+
+            <!-- Comparativo Principal: Claro vs Escuro Nativo do Site -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+              <!-- Card Nativo Claro -->
+              <div class="rounded-2xl border-2 border-[#059669] bg-white p-5 space-y-3 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#047857] border border-emerald-200 text-[11px] font-bold">PRINCIPAL • MODO CLARO</span>
+                  <span class="text-xs font-semibold text-[#475569]">Branco &amp; Verde Esmeralda</span>
+                </div>
+                <h3 class="text-base font-bold text-[#0F172A]">Tema Nativo Site — Claro</h3>
+                <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                  Fundo branco limpo, títulos em grafite escuro e destaques no verde esmeralda do Clube. Ideal para leitura diurna rápida, impressão ou consulta paralela às tabelas do site.
+                </p>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <span class="w-4 h-4 rounded-full bg-white border border-slate-300"></span>
+                  <span class="w-4 h-4 rounded-full bg-[#059669]"></span>
+                  <span class="w-4 h-4 rounded-full bg-[#0F172A]"></span>
+                  <div class="ml-auto flex items-center gap-3">
+                    <button type="button" onclick="setPdfTheme('light'); goToSlide(3)" class="text-xs font-semibold text-[#047857] hover:underline">Prévia</button>
+                    <a href="https://drive.google.com/uc?export=download&id=1G_VS8A1OZhBboXAMLVN4nKvjuas0sDjY" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold">⬇ PDF Claro</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card Nativo Escuro -->
+              <div class="rounded-2xl border border-[#334155] bg-[#0F172A] text-white p-5 space-y-3 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#0D2D25] text-[#34D399] border border-[#10B981]/40 text-[11px] font-bold">PRINCIPAL • MODO ESCURO</span>
+                  <span class="text-xs font-semibold text-slate-400">Slate-Navy &amp; Verde Esmeralda</span>
+                </div>
+                <h3 class="text-base font-bold text-white">Tema Nativo Site — Escuro</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Fundo Slate-Navy confortável para telas e segunda tela de trade ao vivo, mantendo o mesmo verde esmeralda institucional do Clube sem cansar a vista durante os jogos.
+                </p>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <span class="w-4 h-4 rounded-full bg-[#0F172A] border border-slate-600"></span>
+                  <span class="w-4 h-4 rounded-full bg-[#10B981]"></span>
+                  <span class="w-4 h-4 rounded-full bg-[#F59E0B]"></span>
+                  <div class="ml-auto flex items-center gap-3">
+                    <button type="button" onclick="setPdfTheme('dark'); goToSlide(3)" class="text-xs font-semibold text-[#34D399] hover:underline">Prévia</button>
+                    <a href="https://drive.google.com/uc?export=download&id=1AzmXyDAas2RPqu4dMvQ-imrBHfglPHFC" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-[#10B981] hover:bg-[#059669] text-slate-950 text-xs font-bold">⬇ PDF Escuro</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bloco Opcional: Cores por Dia da Semana -->
+            <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 sm:p-5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#475569]">Alternativa Opcional (também pronta)</span>
+                  <h3 class="text-sm font-bold text-[#0F172A]">Rotação sutil de cores por dia da semana (Seg a Dom + Especial 5/5)</h3>
+                </div>
+                <a href="https://drive.google.com/uc?export=download&id=1ueFjh3BVShBAMBj6JfteCzV-QCqWwOmM" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#047857] hover:underline">
+                  ⬇ Baixar catálogo das 8 variantes (PDF)
+                </a>
+              </div>
+
+              <div id="daySelector" class="flex flex-wrap gap-1.5 mb-3"></div>
+
+              <div class="rounded-xl bg-[#0D1419] text-slate-100 p-3.5 border border-[#22313D] flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div id="themeDayLabel" class="text-[11px] font-bold uppercase tracking-wider">SÁBADO • BDM 12/12/2026</div>
+                  <div class="text-xs text-slate-300 mt-0.5" id="themeNameBadge">Tema: Laranja Terracota &amp; Turquesa</div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-28">
+                    <div id="themeScoreText" class="text-[10px] font-bold text-right mb-1">Grade Sólida • 4/5</div>
+                    <div id="themeThermoBar" class="grid grid-cols-5 gap-1"></div>
+                  </div>
+                  <button type="button" onclick="setPdfTheme('daily'); goToSlide(3)" class="px-2.5 py-1.5 rounded-lg bg-[#141E26] hover:bg-slate-800 border border-slate-700 text-[11px] font-semibold text-white">
+                    Ver no Guia
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 8 — TRANSPARÊNCIA DE BASTIDORES & COMPLIANCE -->
+        <!-- ========================================================= -->
+        <section class="slide-panel" data-title="8. Bastidores e Compliance">
+          <div class="max-w-4xl mx-auto">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#047857] mb-2">07 • Transparência &amp; Compliance</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] mb-2">
+              Evolução editorial — 100% adaptado ao Trade e ao theoborges.com
+            </h2>
+            <p class="text-sm text-[#475569] mb-6">
+              O motor nasceu como um organizador pessoal de apostas após ver o BDM e foi inteiramente reconstruído para respeitar a metodologia e a segurança jurídica do Clube.
+            </p>
+
+            <div class="overflow-x-auto rounded-xl border border-[#E2E8F0] mb-5">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-[#F8FAFC] border-b border-[#E2E8F0]">
+                    <th class="p-3 font-bold text-[#0F172A]">Dimensão</th>
+                    <th class="p-3 font-semibold text-[#475569]">Versão Inicial — Uso Pessoal</th>
+                    <th class="p-3 font-bold text-[#047857] bg-[#ECFDF5]">Versão Final — Clube Theo Borges</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#E2E8F0]">
+                  <tr>
+                    <td class="p-3 font-semibold text-[#0F172A]">Formato das leituras</td>
+                    <td class="p-3 text-[#475569]">Combinadas prontas e linhas cravadas (HA -1,5 / Over 2,5)</td>
+                    <td class="p-3 text-[#0F172A] bg-[#ECFDF5]/60 font-medium">Cenários individuais por Tag Nativa + ângulo tático (1ºT, 2ºT, margem)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-[#0F172A]">Cotações (Odds)</td>
+                    <td class="p-3 text-[#475569]">Odds estimadas de mercado (ODD 1,55*)</td>
+                    <td class="p-3 text-[#0F172A] bg-[#ECFDF5]/60 font-medium">Zero odd inventada (só cita ressalva se falada no vídeo)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-[#0F172A]">Valores financeiros</td>
+                    <td class="p-3 text-[#475569]">Aposta Base (R$ 10) e Retorno Potencial (R$ 37,20)</td>
+                    <td class="p-3 text-[#0F172A] bg-[#ECFDF5]/60 font-medium">Zero valores em R$ — foco em gestão de risco e proteção de capital</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-[#0F172A]">Tom e auditoria</td>
+                    <td class="p-3 text-[#475569]">Selo "Muita Chance" e resultado Green / Red</td>
+                    <td class="p-3 text-[#0F172A] bg-[#ECFDF5]/60 font-medium">Matriz "Quando Agir vs. Ficar de Fora" e auditoria de "Cenário Confirmado"</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-[#0F172A]">Identidade visual</td>
+                    <td class="p-3 text-[#475569]">Layout próprio de bilhete pessoal</td>
+                    <td class="p-3 text-[#0F172A] bg-[#ECFDF5]/60 font-medium">Tema Nativo do site (Claro Branco &amp; Esmeralda + Escuro Slate-Navy &amp; Esmeralda)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs sm:text-sm text-[#475569]">
+              <strong class="text-[#0F172A]">Fidelidade total ao que você fala:</strong> o sistema nunca inventa opinião — ele apenas organiza os seus dados, ressalvas e alertas com segurança regulatória para viver oficialmente dentro do site.
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 9 — PRÓXIMO PASSO + CENTRAL DE DOWNLOADS (12/12) -->
+        <!-- ========================================================= -->
+        <section class="slide-panel" data-title="9. Próximo Passo e Downloads">
+          <div class="max-w-4xl mx-auto">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#047857] mb-2">08 • Próximo Passo &amp; Arquivos Teste</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] mb-2">
+              Como validar na prática com zero trabalho para você
+            </h2>
+            <p class="text-sm sm:text-base text-[#475569] mb-6">
+              Baixe os modelos reais de sábado (12/12) abaixo para avaliar o acabamento no celular ou no computador e escolher o tema que melhor conversa com o site.
+            </p>
+
+            <!-- Central de Downloads dos Modelos Teste (12/12) -->
+            <div class="rounded-2xl border border-emerald-200 bg-[#ECFDF5] p-4 sm:p-5 mb-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-[#047857]">Anexos Reais • Edição Teste Sábado (12/12/2026)</p>
+                  <h3 class="text-base font-bold text-[#0F172A]">Baixe os modelos em PDF para avaliar</h3>
+                </div>
+                <span class="text-[11px] font-medium text-[#047857] bg-white px-2.5 py-1 rounded-full border border-emerald-200">PDF Vetorial • 2 páginas</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <a href="https://drive.google.com/uc?export=download&id=1G_VS8A1OZhBboXAMLVN4nKvjuas0sDjY" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white hover:bg-emerald-50/70 border border-emerald-200 flex items-center justify-between gap-2 transition-colors">
+                  <div>
+                    <div class="text-xs font-bold text-[#0F172A]">☀ Guia BDM 12/12 — Nativo Claro</div>
+                    <div class="text-[11px] text-[#475569]">Branco &amp; Verde Clube • Pré-Jogo</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-[#059669] text-white text-[11px] font-bold shrink-0">⬇ Baixar</span>
+                </a>
+
+                <a href="https://drive.google.com/uc?export=download&id=1AzmXyDAas2RPqu4dMvQ-imrBHfglPHFC" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white hover:bg-emerald-50/70 border border-emerald-200 flex items-center justify-between gap-2 transition-colors">
+                  <div>
+                    <div class="text-xs font-bold text-[#0F172A]">🌙 Guia BDM 12/12 — Nativo Escuro</div>
+                    <div class="text-[11px] text-[#475569]">Slate-Navy &amp; Verde Clube • Pré-Jogo</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-[#0F172A] text-white text-[11px] font-bold shrink-0">⬇ Baixar</span>
+                </a>
+
+                <a href="https://drive.google.com/uc?export=download&id=1wdv25cUkpEs99ChW--LTOHxLUzqyaJ2S" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white hover:bg-emerald-50/70 border border-emerald-200 flex items-center justify-between gap-2 transition-colors">
+                  <div>
+                    <div class="text-xs font-bold text-[#0F172A]">☀ Pós-Jogo 12/12 — Nativo Claro</div>
+                    <div class="text-[11px] text-[#475569]">Auditoria de Cenários &amp; Calibração</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-[#059669] text-white text-[11px] font-bold shrink-0">⬇ Baixar</span>
+                </a>
+
+                <a href="https://drive.google.com/uc?export=download&id=1bxkzPH6FaxIGVWledQtziqGHNYT87KLs" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white hover:bg-emerald-50/70 border border-emerald-200 flex items-center justify-between gap-2 transition-colors">
+                  <div>
+                    <div class="text-xs font-bold text-[#0F172A]">🌙 Pós-Jogo 12/12 — Nativo Escuro</div>
+                    <div class="text-[11px] text-[#475569]">Auditoria de Cenários &amp; Calibração</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-[#0F172A] text-white text-[11px] font-bold shrink-0">⬇ Baixar</span>
+                </a>
+              </div>
+
+              <div class="mt-2.5 pt-2.5 border-t border-emerald-200/70 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#475569]">
+                <span class="font-semibold text-[#0F172A]">Temas alternativos:</span>
+                <a href="https://drive.google.com/uc?export=download&id=1bR0QW5e4odGvzYQLsM3cdTCfir-LXTT1" target="_blank" rel="noopener noreferrer" class="text-[#047857] font-semibold hover:underline">⬇ Guia Cores por Dia (Sábado)</a>
+                <a href="https://drive.google.com/uc?export=download&id=1_I5WqVXv3Z_ecNIfJjYyabs-2y-oGoeZ" target="_blank" rel="noopener noreferrer" class="text-[#047857] font-semibold hover:underline">⬇ Pós-Jogo Cores por Dia</a>
+                <a href="https://drive.google.com/uc?export=download&id=1ueFjh3BVShBAMBj6JfteCzV-QCqWwOmM" target="_blank" rel="noopener noreferrer" class="text-[#047857] font-semibold hover:underline">⬇ Variantes Seg–Dom (8 págs)</a>
+              </div>
+            </div>
+
+            <!-- 3 Passos do Piloto -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
+              <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                <div class="w-7 h-7 rounded-lg bg-[#059669] text-white text-xs font-bold flex items-center justify-center mb-2">1</div>
+                <h3 class="text-sm font-bold text-[#0F172A] mb-1">Piloto em 3 a 5 BDMs</h3>
+                <p class="text-xs text-[#475569] leading-relaxed">
+                  Gero e te envio o PDF pronto em minutos após o vídeo ir ao ar para você validar a fidelidade.
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                <div class="w-7 h-7 rounded-lg bg-[#059669] text-white text-xs font-bold flex items-center justify-center mb-2">2</div>
+                <h3 class="text-sm font-bold text-[#0F172A] mb-1">Teste no Clube de Membros</h3>
+                <p class="text-xs text-[#475569] leading-relaxed">
+                  Você disponibiliza o Guia junto aos jogos do dia no site e mede o retorno real dos membros.
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                <div class="w-7 h-7 rounded-lg bg-[#059669] text-white text-xs font-bold flex items-center justify-center mb-2">3</div>
+                <h3 class="text-sm font-bold text-[#0F172A] mb-1">Evolução no Projeto</h3>
+                <p class="text-xs text-[#475569] leading-relaxed">
+                  Confirmando o valor pra comunidade, alinhamos a rotina diária (Pré-Jogo + Pós-Jogo).
+                </p>
+              </div>
+            </div>
+
+            <!-- Cartão de Contato -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-[#047857]">Contato</p>
+                <p class="text-base font-bold text-[#0F172A] mt-0.5">Desenvolvido por Miguel Mexas</p>
+                <p class="text-sm text-[#475569] mt-0.5">miguelmexas@gmail.com</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  id="copyEmailBtn"
+                  type="button"
+                  onclick="copyEmail()"
+                  class="px-4 py-2 bg-[#059669] hover:bg-[#047857] text-white text-xs sm:text-sm font-semibold rounded-xl transition-colors"
+                >
+                  Copiar e-mail
+                </button>
+                <button
+                  type="button"
+                  onclick="goToSlide(3)"
+                  class="px-3.5 py-2 bg-white hover:bg-slate-50 text-[#0F172A] border border-[#E2E8F0] text-xs sm:text-sm font-semibold rounded-xl transition-colors"
+                >
+                  ↺ Rever Guia
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Rodapé Fixo de Navegação -->
+  <footer class="sticky bottom-0 z-20 bg-white/95 backdrop-blur border-t border-[#E2E8F0]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <button
+        id="prevBtn"
+        type="button"
+        onclick="changeSlide(-1)"
+        class="px-4 py-2 text-sm font-semibold text-[#0F172A] bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] rounded-xl disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+      >
+        ← Anterior
+      </button>
+
+      <div class="hidden sm:flex items-center gap-1.5" id="dotNav"></div>
+
+      <button
+        id="nextBtn"
+        type="button"
+        onclick="changeSlide(1)"
+        class="px-4 py-2 text-sm font-semibold text-white bg-[#059669] hover:bg-[#047857] rounded-xl disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+      >
+        Próximo →
+      </button>
+    </div>
+  </footer>
+
+  <!-- Modal Global de Downloads dos PDFs Teste (12/12) -->
+  <div id="downloadModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeDownloadModal(event)">
+    <div class="bg-white border border-[#E2E8F0] rounded-2xl shadow-xl max-w-lg w-full p-5 sm:p-6 space-y-4" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#047857]">Modelos Reais • Sábado 12/12/2026</p>
+          <h3 class="text-lg font-bold text-[#0F172A]">Baixar PDFs do Guia BDM</h3>
+        </div>
+        <button type="button" onclick="closeDownloadModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors" aria-label="Fechar">
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-[#475569]">Tema Nativo do Site (Recomendado)</div>
+
+        <div class="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold text-[#0F172A]">☀ Guia BDM 12/12 — Modo Claro</div>
+            <div class="text-[11px] text-[#475569]">Branco &amp; Verde Esmeralda • 2 páginas</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <a href="https://drive.google.com/file/d/1G_VS8A1OZhBboXAMLVN4nKvjuas0sDjY/view" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-[#E2E8F0] text-[11px] font-semibold text-[#0F172A]">Abrir</a>
+            <a href="https://drive.google.com/uc?export=download&id=1G_VS8A1OZhBboXAMLVN4nKvjuas0sDjY" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-[#059669] hover:bg-[#047857] text-white text-[11px] font-bold">⬇ Baixar</a>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold text-[#0F172A]">🌙 Guia BDM 12/12 — Modo Escuro</div>
+            <div class="text-[11px] text-[#475569]">Slate-Navy &amp; Verde Esmeralda • 2 páginas</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <a href="https://drive.google.com/file/d/1AzmXyDAas2RPqu4dMvQ-imrBHfglPHFC/view" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-[#E2E8F0] text-[11px] font-semibold text-[#0F172A]">Abrir</a>
+            <a href="https://drive.google.com/uc?export=download&id=1AzmXyDAas2RPqu4dMvQ-imrBHfglPHFC" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-[#0F172A] hover:bg-slate-800 text-white text-[11px] font-bold">⬇ Baixar</a>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold text-[#0F172A]">☀ Pós-Jogo Analítico 12/12 — Claro</div>
+            <div class="text-[11px] text-[#475569]">Auditoria de Cenários • 2 páginas</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <a href="https://drive.google.com/file/d/1wdv25cUkpEs99ChW--LTOHxLUzqyaJ2S/view" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-[#E2E8F0] text-[11px] font-semibold text-[#0F172A]">Abrir</a>
+            <a href="https://drive.google.com/uc?export=download&id=1wdv25cUkpEs99ChW--LTOHxLUzqyaJ2S" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-[#059669] hover:bg-[#047857] text-white text-[11px] font-bold">⬇ Baixar</a>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold text-[#0F172A]">🌙 Pós-Jogo Analítico 12/12 — Escuro</div>
+            <div class="text-[11px] text-[#475569]">Auditoria de Cenários • 2 páginas</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <a href="https://drive.google.com/file/d/1bxkzPH6FaxIGVWledQtziqGHNYT87KLs/view" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-[#E2E8F0] text-[11px] font-semibold text-[#0F172A]">Abrir</a>
+            <a href="https://drive.google.com/uc?export=download&id=1bxkzPH6FaxIGVWledQtziqGHNYT87KLs" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-[#0F172A] hover:bg-slate-800 text-white text-[11px] font-bold">⬇ Baixar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-[#E2E8F0] space-y-1.5">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-[#475569]">Alternativa (Cores por Dia da Semana)</div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <a href="https://drive.google.com/uc?export=download&id=1bR0QW5e4odGvzYQLsM3cdTCfir-LXTT1" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] font-semibold text-[#0F172A]">⬇ Guia Sábado</a>
+          <a href="https://drive.google.com/uc?export=download&id=1_I5WqVXv3Z_ecNIfJjYyabs-2y-oGoeZ" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] font-semibold text-[#0F172A]">⬇ Pós-Jogo Sábado</a>
+          <a href="https://drive.google.com/uc?export=download&id=1ueFjh3BVShBAMBj6JfteCzV-QCqWwOmM" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] font-semibold text-[#0F172A]">⬇ Variantes Seg–Dom (8 págs)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide-panel'));
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+    let currentPdfTheme = 'light';
+    let currentGuiaMode = 'clean';
+    let currentPosMode = 1;
+
+    // Mapeamento dos PDFs reais de 12/12/2026
+    const PDF_FILES = {
+      guia: {
+        light: {
+          id: '1G_VS8A1OZhBboXAMLVN4nKvjuas0sDjY',
+          name: 'Guia_BDM_Tema_Clube_Claro_12-12-2026.pdf',
+          btnLabel: 'Baixar PDF Claro (12/12)',
+        },
+        dark: {
+          id: '1AzmXyDAas2RPqu4dMvQ-imrBHfglPHFC',
+          name: 'Guia_BDM_Tema_Clube_Escuro_12-12-2026.pdf',
+          btnLabel: 'Baixar PDF Escuro (12/12)',
+        },
+        daily: {
+          id: '1bR0QW5e4odGvzYQLsM3cdTCfir-LXTT1',
+          name: 'Guia_BDM_Clean_12-12-2026.pdf',
+          btnLabel: 'Baixar PDF Sábado (12/12)',
+        },
+      },
+      pos: {
+        light: {
+          id: '1wdv25cUkpEs99ChW--LTOHxLUzqyaJ2S',
+          name: 'Pos_Jogo_BDM_Tema_Clube_Claro_12-12-2026.pdf',
+          btnLabel: 'Baixar Pós-Jogo Claro',
+        },
+        dark: {
+          id: '1bxkzPH6FaxIGVWledQtziqGHNYT87KLs',
+          name: 'Pos_Jogo_BDM_Tema_Clube_Escuro_12-12-2026.pdf',
+          btnLabel: 'Baixar Pós-Jogo Escuro',
+        },
+        daily: {
+          id: '1_I5WqVXv3Z_ecNIfJjYyabs-2y-oGoeZ',
+          name: 'Pos_Jogo_BDM_Clean_12-12-2026.pdf',
+          btnLabel: 'Baixar Pós-Jogo Sábado',
+        },
+      },
+    };
+
+    const slideCounter = document.getElementById('slideCounter');
+    const progressBar = document.getElementById('progressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const indexBtn = document.getElementById('indexBtn');
+    const indexMenu = document.getElementById('indexMenu');
+    const indexList = document.getElementById('indexList');
+    const dotNav = document.getElementById('dotNav');
+    const slideViewport = document.getElementById('slideViewport');
+
+    function buildNavigation() {
+      indexList.innerHTML = '';
+      dotNav.innerHTML = '';
+
+      slides.forEach((slide, idx) => {
+        const title = slide.getAttribute('data-title') || `Slide ${idx + 1}`;
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'w-full text-left px-3.5 py-2 text-xs sm:text-sm text-[#0F172A] hover:bg-[#F8FAFC] transition-colors flex items-center justify-between';
+        item.innerHTML = `<span class="truncate">${title}</span>`;
+        item.onclick = () => {
+          goToSlide(idx);
+          toggleIndexMenu(false);
+        };
+        indexList.appendChild(item);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Ir para o slide ${idx + 1}`);
+        dot.className = 'w-2 h-2 rounded-full transition-all';
+        dot.onclick = () => goToSlide(idx);
+        dotNav.appendChild(dot);
+      });
+    }
+
+    function renderSlide() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+      slideCounter.textContent = `Slide ${currentSlide + 1} de ${totalSlides}`;
+      progressBar.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+
+      Array.from(dotNav.children).forEach((dot, i) => {
+        dot.className = i === currentSlide
+          ? 'w-5 h-2 rounded-full bg-[#059669] transition-all'
+          : 'w-2 h-2 rounded-full bg-slate-300 hover:bg-slate-400 transition-all';
+      });
+
+      Array.from(indexList.children).forEach((btn, i) => {
+        if (i === currentSlide) {
+          btn.classList.add('bg-[#ECFDF5]', 'text-[#047857]', 'font-semibold');
+        } else {
+          btn.classList.remove('bg-[#ECFDF5]', 'text-[#047857]', 'font-semibold');
+        }
+      });
+
+      slideViewport.scrollTop = 0;
+    }
+
+    function changeSlide(delta) {
+      const next = currentSlide + delta;
+      if (next >= 0 && next < totalSlides) {
+        currentSlide = next;
+        renderSlide();
+      }
+    }
+
+    function goToSlide(index) {
+      if (index >= 0 && index < totalSlides) {
+        currentSlide = index;
+        renderSlide();
+      }
+    }
+
+    function toggleIndexMenu(forceState) {
+      const isOpen = typeof forceState === 'boolean' ? forceState : indexMenu.classList.contains('hidden');
+      indexMenu.classList.toggle('hidden', !isOpen);
+      indexBtn.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    indexBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleIndexMenu();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!indexMenu.contains(e.target) && e.target !== indexBtn) {
+        toggleIndexMenu(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const modalOpen = !document.getElementById('downloadModal').classList.contains('hidden');
+      if (e.key === 'Escape') {
+        toggleIndexMenu(false);
+        closeDownloadModal();
+        return;
+      }
+      if (modalOpen) return;
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    function openDownloadModal() {
+      document.getElementById('downloadModal').classList.remove('hidden');
+    }
+    function closeDownloadModal() {
+      document.getElementById('downloadModal').classList.add('hidden');
+    }
+
+    const footerLabels = {
+      light: 'Guia de Apoio BDM · Clube de Membros (theoborges.com) · Sábado, 12/12/2026 · Tema Nativo Site (Claro · Branco & Verde)',
+      dark: 'Guia de Apoio BDM · Clube de Membros (theoborges.com) · Sábado, 12/12/2026 · Tema Nativo Site (Escuro · Slate-Navy & Verde Clube)',
+      daily: 'Guia de Apoio BDM · Clube de Membros (theoborges.com) · Sábado, 12/12/2026 · Tema: Laranja Terracota & Turquesa',
+    };
+
+    function syncDownloadAndRealPdf() {
+      const g = PDF_FILES.guia[currentPdfTheme] || PDF_FILES.guia.light;
+      const p = PDF_FILES.pos[currentPdfTheme] || PDF_FILES.pos.light;
+
+      document.querySelectorAll('.guia-download-link').forEach((a) => {
+        a.href = `https://drive.google.com/uc?export=download&id=${g.id}`;
+      });
+      document.querySelectorAll('.guia-download-label').forEach((span) => {
+        span.textContent = g.btnLabel;
+      });
+
+      document.querySelectorAll('.pos-download-link').forEach((a) => {
+        a.href = `https://drive.google.com/uc?export=download&id=${p.id}`;
+      });
+      document.querySelectorAll('.pos-download-label').forEach((span) => {
+        span.textContent = p.btnLabel;
+      });
+
+      const gTitle = document.getElementById('guiaRealPdfTitle');
+      const gOpen = document.getElementById('guiaRealPdfOpenTab');
+      const gFrame = document.getElementById('guiaRealPdfFrame');
+      if (gTitle) gTitle.textContent = `Visualizando PDF Original: ${g.name}`;
+      if (gOpen) gOpen.href = `https://drive.google.com/file/d/${g.id}/view`;
+      if (currentGuiaMode === 'realpdf' && gFrame) {
+        const targetSrc = `https://drive.google.com/file/d/${g.id}/preview`;
+        if (gFrame.src !== targetSrc) gFrame.src = targetSrc;
+      }
+
+      const pTitle = document.getElementById('posRealPdfTitle');
+      const pOpen = document.getElementById('posRealPdfOpenTab');
+      const pFrame = document.getElementById('posRealPdfFrame');
+      if (pTitle) pTitle.textContent = `Visualizando PDF Original: ${p.name}`;
+      if (pOpen) pOpen.href = `https://drive.google.com/file/d/${p.id}/view`;
+      if (currentPosMode === 'realpdf' && pFrame) {
+        const targetSrc = `https://drive.google.com/file/d/${p.id}/preview`;
+        if (pFrame.src !== targetSrc) pFrame.src = targetSrc;
+      }
+    }
+
+    function setPdfTheme(theme) {
+      currentPdfTheme = theme;
+      document.body.setAttribute('data-pdf-theme', theme);
+      document.querySelectorAll('.theme-switch-btn').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-theme-btn') === theme;
+        btn.className = isCurrent
+          ? 'theme-switch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#059669] text-white shadow-sm transition-colors'
+          : 'theme-switch-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-100 text-[#475569] border border-[#E2E8F0] transition-colors';
+      });
+      document.querySelectorAll('.pdf-footer-label').forEach((el) => {
+        el.textContent = footerLabels[theme] || footerLabels.light;
+      });
+      syncDownloadAndRealPdf();
+    }
+
+    function setGuiaViewMode(mode) {
+      currentGuiaMode = mode;
+      const legend = document.getElementById('anatomyLegend');
+      const badges = document.querySelectorAll('.anatomy-badge');
+      const sheet = document.getElementById('guiaInteractivePage1');
+      const realWrap = document.getElementById('guiaRealPdfWrap');
+
+      const btns = {
+        clean: document.getElementById('btnViewClean'),
+        notes: document.getElementById('btnViewNotes'),
+        realpdf: document.getElementById('btnViewRealPdf'),
+      };
+
+      Object.keys(btns).forEach((k) => {
+        btns[k].className = k === mode
+          ? 'px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-[#0F172A] shadow-sm transition-colors'
+          : 'px-2.5 py-1 text-xs font-semibold rounded-md text-[#475569] hover:text-[#0F172A] transition-colors';
+      });
+
+      if (mode === 'realpdf') {
+        sheet.classList.add('hidden');
+        legend.classList.add('hidden');
+        realWrap.classList.remove('hidden');
+        syncDownloadAndRealPdf();
+      } else {
+        realWrap.classList.add('hidden');
+        sheet.classList.remove('hidden');
+        const showNotes = mode === 'notes';
+        legend.classList.toggle('hidden', !showNotes);
+        badges.forEach((b) => b.classList.toggle('hidden', !showNotes));
+      }
+    }
+
+    function setPosView(mode) {
+      currentPosMode = mode;
+      const p1 = document.getElementById('posPage1');
+      const p2 = document.getElementById('posPage2');
+      const realWrap = document.getElementById('posRealPdfWrap');
+
+      const btns = {
+        1: document.getElementById('btnPosPage1'),
+        2: document.getElementById('btnPosPage2'),
+        realpdf: document.getElementById('btnPosRealPdf'),
+      };
+
+      Object.keys(btns).forEach((k) => {
+        const active = String(k) === String(mode);
+        btns[k].className = active
+          ? 'px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-[#0F172A] shadow-sm transition-colors'
+          : 'px-2.5 py-1 text-xs font-semibold rounded-md text-[#475569] hover:text-[#0F172A] transition-colors';
+      });
+
+      p1.classList.toggle('hidden', mode !== 1);
+      p2.classList.toggle('hidden', mode !== 2);
+      realWrap.classList.toggle('hidden', mode !== 'realpdf');
+      if (mode === 'realpdf') syncDownloadAndRealPdf();
+    }
+
+    const dayThemes = [
+      { key: 'Seg', label: 'SEGUNDA • BDM 07/12/2026', name: 'Roxo Ametista & Índigo', primary: '#8B5CF6', secondary: '#818CF8', score: 'Grade Equilibrada • 3/5', level: 3 },
+      { key: 'Ter', label: 'TERÇA • BDM 08/12/2026', name: 'Azul Cobalto & Ciano', primary: '#3B82F6', secondary: '#22D3EE', score: 'Grade Sólida • 4/5', level: 4 },
+      { key: 'Qua', label: 'QUARTA • BDM 09/12/2026', name: 'Vermelho Carmesim & Rubi', primary: '#E11D48', secondary: '#FB7185', score: 'Grade Sólida • 4/5', level: 4 },
+      { key: 'Qui', label: 'QUINTA • BDM 10/12/2026', name: 'Dourado Âmbar & Grafite', primary: '#D97706', secondary: '#94A3B8', score: 'Grade Equilibrada • 3/5', level: 3 },
+      { key: 'Sex', label: 'SEXTA • BDM 11/12/2026', name: 'Verde Esmeralda & Petróleo', primary: '#10B981', secondary: '#2DD4BF', score: 'Grade Sólida • 4/5', level: 4 },
+      { key: 'Sáb', label: 'SÁBADO • BDM 12/12/2026', name: 'Laranja Terracota & Turquesa', primary: '#D97742', secondary: '#2AA198', score: 'Grade Sólida • 4/5', level: 4 },
+      { key: 'Dom', label: 'DOMINGO • BDM 13/12/2026', name: 'Vinho Borgonha & Prata-Aço', primary: '#BE123C', secondary: '#94A3B8', score: 'Grade Sólida • 4/5', level: 4 },
+      { key: 'Especial 5/5', label: 'EDIÇÃO ESPECIAL 5/5 • BDM', name: 'Ouro Metálico & Ônix', primary: '#D4AF37', secondary: '#F5D061', score: 'Grade Destaque • 5/5', level: 5 },
+    ];
+    let activeThemeIndex = 5;
+
+    function renderDayThemes() {
+      const container = document.getElementById('daySelector');
+      container.innerHTML = '';
+      dayThemes.forEach((t, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = t.key;
+        btn.className = idx === activeThemeIndex
+          ? 'px-3 py-1 rounded-lg text-xs font-bold bg-[#0F172A] text-white transition-colors'
+          : 'px-3 py-1 rounded-lg text-xs font-semibold bg-white hover:bg-slate-100 text-[#475569] border border-[#E2E8F0] transition-colors';
+        btn.onclick = () => {
+          activeThemeIndex = idx;
+          renderDayThemes();
+        };
+        container.appendChild(btn);
+      });
+
+      const current = dayThemes[activeThemeIndex];
+      document.getElementById('themeDayLabel').textContent = current.label;
+      document.getElementById('themeDayLabel').style.color = current.primary;
+      document.getElementById('themeNameBadge').textContent = `Tema: ${current.name}`;
+      document.getElementById('themeScoreText').textContent = current.score;
+      document.getElementById('themeScoreText').style.color = current.secondary;
+
+      const bar = document.getElementById('themeThermoBar');
+      bar.innerHTML = '';
+      for (let i = 1; i <= 5; i++) {
+        const seg = document.createElement('div');
+        seg.className = 'h-1.5 rounded';
+        seg.style.backgroundColor = i === current.level ? current.secondary : 'rgba(148,163,184,0.3)';
+        bar.appendChild(seg);
+      }
+    }
+
+    function copyEmail() {
+      const email = 'miguelmexas@gmail.com';
+      const btn = document.getElementById('copyEmailBtn');
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        btn.textContent = 'Copiado!';
+        setTimeout(() => { btn.textContent = 'Copiar e-mail'; }, 2000);
+      } catch (err) {
+        btn.textContent = email;
+      } finally {
+        document.body.removeChild(tempInput);
+      }
+    }
+
+    buildNavigation();
+    renderSlide();
+    setPdfTheme('light');
+    setGuiaViewMode('clean');
+    setPosView(1);
+    renderDayThemes();
+  </script>
+</body>
+</html>
