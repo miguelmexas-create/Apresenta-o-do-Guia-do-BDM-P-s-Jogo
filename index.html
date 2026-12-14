@@ -16,9 +16,13 @@
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
-            clubGreen: '#16A34A',
-            clubGreenDark: '#15803D',
-            clubGreenSoft: '#F0FDF4',
+            /* Verde Petróleo / Clube exato extraído do PDF e theoborges.com */
+            clubGreen: '#35746E',
+            clubGreenDark: '#285C57',
+            clubGreenDeep: '#1E4642',
+            clubGreenLight: '#4EA39A',
+            clubGreenSoft: '#F2FDFA',
+            clubGreenBorder: '#AEF3E4',
             clubNavy: '#0F172A',
             clubSlate: '#1E293B',
           }
@@ -43,102 +47,109 @@
       border-radius: 9999px;
     }
 
-    /* Bandeiras vetoriais nítidas em qualquer sistema operacional */
+    /* Bandeiras vetoriais discretas exclusivamente ao lado das ligas */
     .flag-svg {
       display: inline-block;
-      width: 17px;
-      height: 11.5px;
+      width: 15px;
+      height: 10px;
       border-radius: 2px;
-      vertical-align: -1.5px;
-      box-shadow: 0 0 0 1px rgba(100, 116, 139, 0.35);
+      vertical-align: -1px;
+      box-shadow: 0 0 0 1px rgba(100, 116, 139, 0.3);
       flex-shrink: 0;
+    }
+    .league-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     /* ============================================================
-       SISTEMA DE TEMAS REAIS DOS PDFs
-       1. data-pdf-theme="light"  -> Tema Nativo Site (Claro: Branco & Verde)
+       SISTEMA DE TEMAS REAIS DOS PDFs (ALINHADO AO THEOBORGES.COM)
+       1. data-pdf-theme="light"  -> Tema Nativo Site (Claro: Branco & Verde Clube)
        2. data-pdf-theme="dark"   -> Tema Nativo Site (Escuro: Slate-Navy & Verde Clube)
        3. data-pdf-theme="daily"  -> Alternativa Cores por Dia (Sábado: Terracota & Turquesa)
        ============================================================ */
     .pdf-sheet {
       border-radius: 1rem;
       border-width: 1px;
+      border-top-width: 5px;
       transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
     }
 
-    /* --- TEMA 1: NATIVO SITE CLARO (BRANCO & VERDE) --- */
+    /* --- TEMA 1: NATIVO SITE CLARO (EXATO DO PDF: #F8FAFC, CARDS #FFFFFF, VERDE #35746E) --- */
     [data-pdf-theme="light"] .pdf-sheet {
-      background-color: #FFFFFF;
-      color: #0F172A;
-      border-color: #CBD5E1;
-      box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+      background-color: #F8FAFC;
+      color: #101729;
+      border-color: #E3E8EF;
+      border-top-color: #35746E;
+      box-shadow: 0 10px 30px -12px rgba(16, 23, 41, 0.10);
     }
-    [data-pdf-theme="light"] .pdf-divider { border-color: #E2E8F0; }
-    [data-pdf-theme="light"] .pdf-eyebrow { color: #15803D; }
-    [data-pdf-theme="light"] .pdf-title { color: #0F172A; }
-    [data-pdf-theme="light"] .pdf-muted { color: #475569; }
+    [data-pdf-theme="light"] .pdf-divider { border-color: #E3E8EF; }
+    [data-pdf-theme="light"] .pdf-eyebrow { color: #35746E; }
+    [data-pdf-theme="light"] .pdf-title { color: #101729; }
+    [data-pdf-theme="light"] .pdf-muted { color: #495567; }
     [data-pdf-theme="light"] .pdf-subtle { color: #64748B; }
     [data-pdf-theme="light"] .pdf-card {
-      background-color: #F8FAFC;
-      border-color: #E2E8F0;
+      background-color: #FFFFFF;
+      border-color: #E3E8EF;
     }
     [data-pdf-theme="light"] .pdf-btn-video {
-      background-color: #F0FDF4;
-      border-color: #86EFAC;
-      color: #15803D;
+      background-color: #35746E;
+      border-color: #35746E;
+      color: #FFFFFF;
     }
-    [data-pdf-theme="light"] .pdf-btn-video:hover { background-color: #DCFCE7; }
+    [data-pdf-theme="light"] .pdf-btn-video:hover { background-color: #285C57; border-color: #285C57; }
     [data-pdf-theme="light"] .pdf-sec-01 {
-      background-color: #F0FDF4;
-      border-left-color: #16A34A;
-      color: #0F172A;
+      background-color: #F2FDFA;
+      border-left-color: #35746E;
+      color: #101729;
     }
-    [data-pdf-theme="light"] .pdf-sec-01-count { color: #15803D; }
+    [data-pdf-theme="light"] .pdf-sec-01-count { color: #35746E; }
     [data-pdf-theme="light"] .pdf-sec-02 {
-      background-color: #FFFBEB;
+      background-color: #FEFBED;
       border-left-color: #D97706;
-      color: #0F172A;
+      color: #101729;
     }
-    [data-pdf-theme="light"] .pdf-sec-02-count { color: #B45309; }
+    [data-pdf-theme="light"] .pdf-sec-02-count { color: #A85823; }
     [data-pdf-theme="light"] .pdf-sec-03 {
       background-color: #F5F3FF;
       border-left-color: #7C3AED;
-      color: #0F172A;
+      color: #101729;
     }
     [data-pdf-theme="light"] .pdf-sec-03-count { color: #6D28D9; }
     [data-pdf-theme="light"] .pdf-sec-04 {
-      background-color: #FEF2F2;
-      border-left-color: #DC2626;
-      color: #0F172A;
+      background-color: #FDF1F2;
+      border-left-color: #AF2A3F;
+      color: #101729;
     }
-    [data-pdf-theme="light"] .pdf-sec-04-count { color: #B91C1C; }
+    [data-pdf-theme="light"] .pdf-sec-04-count { color: #AF2A3F; }
     [data-pdf-theme="light"] .pdf-sec-05 {
-      background-color: #F0FDF4;
-      border-left-color: #16A34A;
-      color: #0F172A;
+      background-color: #F2FDFA;
+      border-left-color: #35746E;
+      color: #101729;
     }
-    [data-pdf-theme="light"] .pdf-sec-05-count { color: #15803D; }
+    [data-pdf-theme="light"] .pdf-sec-05-count { color: #35746E; }
 
     [data-pdf-theme="light"] .pdf-ts {
-      background-color: #EFF6FF;
-      border-color: #BFDBFE;
-      color: #1D4ED8;
+      background-color: #F2F9FE;
+      border-color: #C2E5FB;
+      color: #2B699D;
     }
-    [data-pdf-theme="light"] .pdf-ts:hover { background-color: #DBEAFE; }
+    [data-pdf-theme="light"] .pdf-ts:hover { background-color: #E1F2FD; }
     [data-pdf-theme="light"] .pdf-tag-sup {
-      background-color: #DCFCE7;
-      border-color: #86EFAC;
-      color: #166534;
+      background-color: #F2FDFA;
+      border-color: #AEF3E4;
+      color: #35746E;
     }
     [data-pdf-theme="light"] .pdf-tag-gols {
-      background-color: #ECFDF5;
-      border-color: #6EE7B7;
-      color: #047857;
+      background-color: #F2FDFA;
+      border-color: #AEF3E4;
+      color: #35746E;
     }
     [data-pdf-theme="light"] .pdf-tag-live {
-      background-color: #FEF3C7;
-      border-color: #FCD34D;
-      color: #92400E;
+      background-color: #FEFBED;
+      border-color: #FAE696;
+      color: #A85823;
     }
     [data-pdf-theme="light"] .pdf-tag-radar {
       background-color: #EDE9FE;
@@ -146,46 +157,59 @@
       color: #5B21B6;
     }
     [data-pdf-theme="light"] .pdf-tag-alert {
-      background-color: #FEE2E2;
-      border-color: #FCA5A5;
-      color: #991B1B;
+      background-color: #FDF1F2;
+      border-color: #F1A8B0;
+      color: #AF2A3F;
     }
     [data-pdf-theme="light"] .pdf-tag-avoid {
-      background-color: #F1F5F9;
-      border-color: #CBD5E1;
-      color: #334155;
+      background-color: #F2F9FE;
+      border-color: #C2E5FB;
+      color: #2B699D;
     }
-    [data-pdf-theme="light"] .pdf-accent-label { color: #15803D; }
-    [data-pdf-theme="light"] .pdf-live-label { color: #B45309; }
+    [data-pdf-theme="light"] .pdf-accent-label { color: #35746E; }
+    [data-pdf-theme="light"] .pdf-live-label { color: #A85823; }
     [data-pdf-theme="light"] .pdf-radar-label { color: #6D28D9; }
-    [data-pdf-theme="light"] .pdf-thermo-off { background-color: #E2E8F0; }
-    [data-pdf-theme="light"] .pdf-thermo-on { background-color: #16A34A; }
-    [data-pdf-theme="light"] .pdf-thermo-text-on { color: #15803D; }
+    [data-pdf-theme="light"] .pdf-thermo-off { background-color: #E3E8EF; }
+    [data-pdf-theme="light"] .pdf-thermo-on { background-color: #35746E; }
+    [data-pdf-theme="light"] .pdf-thermo-text-on { color: #35746E; }
     [data-pdf-theme="light"] .pdf-table-head {
       background-color: #F1F5F9;
-      color: #0F172A;
+      color: #101729;
     }
     [data-pdf-theme="light"] .pdf-table-row-alt { background-color: #F8FAFC; }
-    [data-pdf-theme="light"] .pdf-stat-box {
-      background-color: #F0FDF4;
-      border-color: #BBF7D0;
-      color: #166534;
+
+    /* 4 Pills EXATAS do Balanço do Termômetro no Pós-Jogo (amostradas do print real) */
+    [data-pdf-theme="light"] .pdf-pill-ok {
+      background-color: #F2FDFA;
+      border-color: #AEF3E4;
+      color: #35746E;
     }
-    [data-pdf-theme="light"] .pdf-stat-neutral {
-      background-color: #F8FAFC;
-      border-color: #E2E8F0;
-      color: #334155;
+    [data-pdf-theme="light"] .pdf-pill-protect {
+      background-color: #F2F9FE;
+      border-color: #C2E5FB;
+      color: #2B699D;
+    }
+    [data-pdf-theme="light"] .pdf-pill-filter {
+      background-color: #FEFBED;
+      border-color: #FAE696;
+      color: #A85823;
+    }
+    [data-pdf-theme="light"] .pdf-pill-desvio {
+      background-color: #FDF1F2;
+      border-color: #F1A8B0;
+      color: #AF2A3F;
     }
 
-    /* --- TEMA 2: NATIVO SITE ESCURO (SLATE-NAVY & VERDE CLUBE) --- */
+    /* --- TEMA 2: NATIVO SITE ESCURO (SLATE-NAVY & VERDE CLUBE #35746E / #52B0A6) --- */
     [data-pdf-theme="dark"] .pdf-sheet {
       background-color: #0F172A;
       color: #F1F5F9;
       border-color: #273549;
+      border-top-color: #35746E;
       box-shadow: 0 12px 32px -12px rgba(2, 6, 23, 0.5);
     }
     [data-pdf-theme="dark"] .pdf-divider { border-color: #243247; }
-    [data-pdf-theme="dark"] .pdf-eyebrow { color: #4ADE80; }
+    [data-pdf-theme="dark"] .pdf-eyebrow { color: #52B0A6; }
     [data-pdf-theme="dark"] .pdf-title { color: #FFFFFF; }
     [data-pdf-theme="dark"] .pdf-muted { color: #CBD5E1; }
     [data-pdf-theme="dark"] .pdf-subtle { color: #94A3B8; }
@@ -194,17 +218,17 @@
       border-color: #26354C;
     }
     [data-pdf-theme="dark"] .pdf-btn-video {
-      background-color: #122922;
-      border-color: #22C55E66;
-      color: #4ADE80;
-    }
-    [data-pdf-theme="dark"] .pdf-btn-video:hover { background-color: #16372C; }
-    [data-pdf-theme="dark"] .pdf-sec-01 {
-      background-color: #132520;
-      border-left-color: #22C55E;
+      background-color: #35746E;
+      border-color: #35746E;
       color: #FFFFFF;
     }
-    [data-pdf-theme="dark"] .pdf-sec-01-count { color: #4ADE80; }
+    [data-pdf-theme="dark"] .pdf-btn-video:hover { background-color: #285C57; border-color: #285C57; }
+    [data-pdf-theme="dark"] .pdf-sec-01 {
+      background-color: #112729;
+      border-left-color: #4EA39A;
+      color: #FFFFFF;
+    }
+    [data-pdf-theme="dark"] .pdf-sec-01-count { color: #52B0A6; }
     [data-pdf-theme="dark"] .pdf-sec-02 {
       background-color: #261E14;
       border-left-color: #F59E0B;
@@ -224,31 +248,31 @@
     }
     [data-pdf-theme="dark"] .pdf-sec-04-count { color: #FCA5A5; }
     [data-pdf-theme="dark"] .pdf-sec-05 {
-      background-color: #132520;
-      border-left-color: #22C55E;
+      background-color: #112729;
+      border-left-color: #4EA39A;
       color: #FFFFFF;
     }
-    [data-pdf-theme="dark"] .pdf-sec-05-count { color: #4ADE80; }
+    [data-pdf-theme="dark"] .pdf-sec-05-count { color: #52B0A6; }
 
     [data-pdf-theme="dark"] .pdf-ts {
-      background-color: #172554;
-      border-color: #1D4ED8;
+      background-color: #15263F;
+      border-color: #2B699D;
       color: #93C5FD;
     }
-    [data-pdf-theme="dark"] .pdf-ts:hover { background-color: #1E3A8A; }
+    [data-pdf-theme="dark"] .pdf-ts:hover { background-color: #1B3354; }
     [data-pdf-theme="dark"] .pdf-tag-sup {
-      background-color: #122C20;
-      border-color: #22C55E66;
-      color: #4ADE80;
+      background-color: #112B2C;
+      border-color: #35746E;
+      color: #62C2B8;
     }
     [data-pdf-theme="dark"] .pdf-tag-gols {
-      background-color: #112A24;
-      border-color: #34D39966;
-      color: #6EE7B7;
+      background-color: #112B2C;
+      border-color: #35746E;
+      color: #62C2B8;
     }
     [data-pdf-theme="dark"] .pdf-tag-live {
       background-color: #2B2110;
-      border-color: #F59E0B66;
+      border-color: #D9770688;
       color: #FCD34D;
     }
     [data-pdf-theme="dark"] .pdf-tag-radar {
@@ -258,34 +282,46 @@
     }
     [data-pdf-theme="dark"] .pdf-tag-alert {
       background-color: #33161B;
-      border-color: #F8717166;
+      border-color: #F1A8B066;
       color: #FCA5A5;
     }
     [data-pdf-theme="dark"] .pdf-tag-avoid {
-      background-color: #1E293B;
-      border-color: #475569;
-      color: #CBD5E1;
+      background-color: #15263F;
+      border-color: #2B699D88;
+      color: #93C5FD;
     }
-    [data-pdf-theme="dark"] .pdf-accent-label { color: #4ADE80; }
+    [data-pdf-theme="dark"] .pdf-accent-label { color: #52B0A6; }
     [data-pdf-theme="dark"] .pdf-live-label { color: #FBBF24; }
     [data-pdf-theme="dark"] .pdf-radar-label { color: #C4B5FD; }
     [data-pdf-theme="dark"] .pdf-thermo-off { background-color: #243247; }
-    [data-pdf-theme="dark"] .pdf-thermo-on { background-color: #22C55E; }
-    [data-pdf-theme="dark"] .pdf-thermo-text-on { color: #4ADE80; }
+    [data-pdf-theme="dark"] .pdf-thermo-on { background-color: #4EA39A; }
+    [data-pdf-theme="dark"] .pdf-thermo-text-on { color: #52B0A6; }
     [data-pdf-theme="dark"] .pdf-table-head {
       background-color: #162133;
-      color: #4ADE80;
+      color: #52B0A6;
     }
     [data-pdf-theme="dark"] .pdf-table-row-alt { background-color: #131D2E; }
-    [data-pdf-theme="dark"] .pdf-stat-box {
-      background-color: #122922;
-      border-color: #22C55E55;
-      color: #4ADE80;
+
+    /* 4 Pills do Balanço do Termômetro no Pós-Jogo (Modo Escuro — mesmas 4 famílias de cor) */
+    [data-pdf-theme="dark"] .pdf-pill-ok {
+      background-color: #112B2C;
+      border-color: #35746E;
+      color: #62C2B8;
     }
-    [data-pdf-theme="dark"] .pdf-stat-neutral {
-      background-color: #162133;
-      border-color: #26354C;
-      color: #CBD5E1;
+    [data-pdf-theme="dark"] .pdf-pill-protect {
+      background-color: #142740;
+      border-color: #2B699D;
+      color: #7CC4FA;
+    }
+    [data-pdf-theme="dark"] .pdf-pill-filter {
+      background-color: #2C2211;
+      border-color: #A85823;
+      color: #FCD34D;
+    }
+    [data-pdf-theme="dark"] .pdf-pill-desvio {
+      background-color: #33171D;
+      border-color: #AF2A3F;
+      color: #FDA4AF;
     }
 
     /* --- TEMA 3: ALTERNATIVA CORES POR DIA (SÁBADO: TERRACOTA & TURQUESA) --- */
@@ -388,25 +424,37 @@
       color: #2AA198;
     }
     [data-pdf-theme="daily"] .pdf-table-row-alt { background-color: #111A20; }
-    [data-pdf-theme="daily"] .pdf-stat-box {
+
+    [data-pdf-theme="daily"] .pdf-sheet { border-top-color: #D97742; }
+    [data-pdf-theme="daily"] .pdf-pill-ok {
       background-color: #102A2B;
-      border-color: #2AA19855;
+      border-color: #2AA19888;
       color: #2AA198;
     }
-    [data-pdf-theme="daily"] .pdf-stat-neutral {
-      background-color: #141E26;
-      border-color: #22313D;
-      color: #CBD5E1;
+    [data-pdf-theme="daily"] .pdf-pill-protect {
+      background-color: #0C253A;
+      border-color: #2B699D;
+      color: #7DD3FC;
+    }
+    [data-pdf-theme="daily"] .pdf-pill-filter {
+      background-color: #2B2110;
+      border-color: #A85823;
+      color: #FCD34D;
+    }
+    [data-pdf-theme="daily"] .pdf-pill-desvio {
+      background-color: #33171D;
+      border-color: #AF2A3F;
+      color: #FDA4AF;
     }
   </style>
 </head>
-<body class="bg-[#F8FAFC] text-[#0F172A] font-sans antialiased min-h-screen flex flex-col selection:bg-green-100 selection:text-green-900" data-pdf-theme="light">
+<body class="bg-[#F8FAFC] text-[#0F172A] font-sans antialiased min-h-screen flex flex-col selection:bg-[#D6F9F1] selection:text-[#1E4642]" data-pdf-theme="light">
 
   <!-- Barra Superior Minimalista -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#E2E8F0]">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
-        <span class="w-2.5 h-2.5 rounded-full bg-[#16A34A] shrink-0"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#35746E] shrink-0"></span>
         <span class="text-sm font-semibold text-[#0F172A] truncate">Guia Diário BDM • theoborges.com</span>
       </div>
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -414,7 +462,7 @@
         <button
           type="button"
           onclick="openDownloadModal()"
-          class="px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[#15803D] bg-[#F0FDF4] hover:bg-green-100 border border-green-200 rounded-lg transition-colors flex items-center gap-1.5"
+          class="px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[#35746E] bg-[#F2FDFA] hover:bg-[#E2F9F3] border border-[#AEF3E4] rounded-lg transition-colors flex items-center gap-1.5"
         >
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
           <span class="hidden sm:inline">Baixar PDFs (12/12)</span>
@@ -446,7 +494,7 @@
       </div>
     </div>
     <div class="w-full h-1 bg-slate-100">
-      <div id="progressBar" class="h-full bg-[#16A34A] transition-all duration-200" style="width: 11.11%;"></div>
+      <div id="progressBar" class="h-full bg-[#35746E] transition-all duration-200" style="width: 11.11%;"></div>
     </div>
   </header>
 
@@ -460,7 +508,7 @@
         <!-- ========================================================= -->
         <section class="slide-panel active" data-title="1. Capa — Guia Diário do BDM">
           <div class="max-w-3xl mx-auto py-4 sm:py-8">
-            <p class="text-xs font-semibold tracking-widest uppercase text-[#15803D] mb-3">
+            <p class="text-xs font-semibold tracking-widest uppercase text-[#35746E] mb-3">
               PROPOSTA DE PRODUTO DIÁRIO • IDENTIDADE NATIVA THEOBORGES.COM
             </p>
             <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#0F172A] leading-tight mb-4">
@@ -473,7 +521,7 @@
             <!-- 3 Pilares -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
               <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
-                <div class="w-8 h-8 rounded-lg bg-[#F0FDF4] text-[#15803D] border border-green-200 flex items-center justify-center mb-3">
+                <div class="w-8 h-8 rounded-lg bg-[#F2FDFA] text-[#35746E] border border-[#AEF3E4] flex items-center justify-center mb-3">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
                 </div>
                 <h2 class="text-sm font-bold text-[#0F172A] mb-1">Leitura em 90 segundos</h2>
@@ -483,17 +531,17 @@
               </div>
 
               <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
-                <div class="w-8 h-8 rounded-lg bg-[#F0FDF4] text-[#15803D] border border-green-200 flex items-center justify-center mb-3">
+                <div class="w-8 h-8 rounded-lg bg-[#F2FDFA] text-[#35746E] border border-[#AEF3E4] flex items-center justify-center mb-3">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/></svg>
                 </div>
                 <h2 class="text-sm font-bold text-[#0F172A] mb-1">Visual Nativo do Site</h2>
                 <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                  Alinhado ao <strong class="text-[#0F172A]">theoborges.com</strong> em Branco &amp; Verde (Claro) e Slate-Navy &amp; Verde Clube (Escuro).
+                  Alinhado ao <strong class="text-[#0F172A]">theoborges.com</strong> em Branco &amp; Verde Clube (Claro) e Slate-Navy &amp; Verde Clube (Escuro).
                 </p>
               </div>
 
               <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
-                <div class="w-8 h-8 rounded-lg bg-[#F0FDF4] text-[#15803D] border border-green-200 flex items-center justify-center mb-3">
+                <div class="w-8 h-8 rounded-lg bg-[#F2FDFA] text-[#35746E] border border-[#AEF3E4] flex items-center justify-center mb-3">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
                 </div>
                 <h2 class="text-sm font-bold text-[#0F172A] mb-1">100% Filosofia do Canal</h2>
@@ -520,7 +568,7 @@
                 <button
                   type="button"
                   onclick="goToSlide(1)"
-                  class="px-5 py-2.5 bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-semibold rounded-xl transition-colors"
+                  class="px-5 py-2.5 bg-[#35746E] hover:bg-[#285C57] text-white text-sm font-semibold rounded-xl transition-colors"
                 >
                   Começar apresentação →
                 </button>
@@ -534,7 +582,7 @@
         <!-- ========================================================= -->
         <section class="slide-panel" data-title="2. O Problema e a Oportunidade">
           <div class="max-w-4xl mx-auto">
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#15803D] mb-2">01 • Contexto</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#35746E] mb-2">01 • Contexto</p>
             <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] mb-2">
               A ponte entre os 30 minutos de vídeo e a hora de operar
             </h2>
@@ -544,7 +592,7 @@
 
             <div class="space-y-4">
               <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col sm:flex-row gap-4 items-start">
-                <div class="w-9 h-9 rounded-lg bg-white border border-[#E2E8F0] text-[#15803D] font-bold text-sm flex items-center justify-center shrink-0">
+                <div class="w-9 h-9 rounded-lg bg-white border border-[#E2E8F0] text-[#35746E] font-bold text-sm flex items-center justify-center shrink-0">
                   01
                 </div>
                 <div>
@@ -556,7 +604,7 @@
               </div>
 
               <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col sm:flex-row gap-4 items-start">
-                <div class="w-9 h-9 rounded-lg bg-white border border-[#E2E8F0] text-[#15803D] font-bold text-sm flex items-center justify-center shrink-0">
+                <div class="w-9 h-9 rounded-lg bg-white border border-[#E2E8F0] text-[#35746E] font-bold text-sm flex items-center justify-center shrink-0">
                   02
                 </div>
                 <div>
@@ -567,8 +615,8 @@
                 </div>
               </div>
 
-              <div class="p-5 rounded-xl bg-[#F0FDF4] border border-green-200 flex flex-col sm:flex-row gap-4 items-start">
-                <div class="w-9 h-9 rounded-lg bg-[#16A34A] text-white font-bold text-sm flex items-center justify-center shrink-0">
+              <div class="p-5 rounded-xl bg-[#F2FDFA] border border-[#AEF3E4] flex flex-col sm:flex-row gap-4 items-start">
+                <div class="w-9 h-9 rounded-lg bg-[#35746E] text-white font-bold text-sm flex items-center justify-center shrink-0">
                   03
                 </div>
                 <div>
@@ -587,7 +635,7 @@
         <!-- ========================================================= -->
         <section class="slide-panel" data-title="3. Rotina Diária e Integração">
           <div class="max-w-4xl mx-auto">
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#15803D] mb-2">02 • Operação Sem Atrito</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#35746E] mb-2">02 • Operação Sem Atrito</p>
             <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] mb-2">
               Rotina simples e encaixe nativo no theoborges.com
             </h2>
@@ -598,22 +646,22 @@
             <!-- 4 passos -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-7">
               <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
-                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#15803D] mb-1.5">Passo 1</span>
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#35746E] mb-1.5">Passo 1</span>
                 <h3 class="text-sm font-bold text-[#0F172A] mb-1">Vídeo do BDM no ar</h3>
                 <p class="text-xs text-[#475569] leading-relaxed">Você grava e publica normalmente no YouTube.</p>
               </div>
               <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
-                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#15803D] mb-1.5">Passo 2</span>
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#35746E] mb-1.5">Passo 2</span>
                 <h3 class="text-sm font-bold text-[#0F172A] mb-1">Extração fiel + dados</h3>
                 <p class="text-xs text-[#475569] leading-relaxed">Cruza sua fala, estatísticas, horários BRT e transmissões no Brasil.</p>
               </div>
               <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
-                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#15803D] mb-1.5">Passo 3</span>
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#35746E] mb-1.5">Passo 3</span>
                 <h3 class="text-sm font-bold text-[#0F172A] mb-1">PDF de 2 páginas</h3>
                 <p class="text-xs text-[#475569] leading-relaxed">Gerado no Tema Nativo do site (Claro e/ou Escuro) com links clicáveis.</p>
               </div>
-              <div class="p-4 rounded-xl bg-[#F0FDF4] border border-green-200">
-                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#15803D] mb-1.5">Passo 4</span>
+              <div class="p-4 rounded-xl bg-[#F2FDFA] border border-[#AEF3E4]">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#35746E] mb-1.5">Passo 4</span>
                 <h3 class="text-sm font-bold text-[#0F172A] mb-1">Exclusivo no Clube</h3>
                 <p class="text-xs text-[#475569] leading-relaxed">Abriu o dia no site, já encontra o Guia Pré-Jogo e o Pós-Jogo prontos.</p>
               </div>
@@ -623,16 +671,16 @@
             <div class="rounded-xl border border-[#E2E8F0] bg-white overflow-hidden">
               <div class="px-4 py-2.5 bg-[#0F172A] text-white flex items-center justify-between text-xs">
                 <span class="font-semibold flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-[#22C55E]"></span>
+                  <span class="w-2 h-2 rounded-full bg-[#4EA39A]"></span>
                   theoborges.com • Jogos de Hoje (Sábado, 12/12)
                 </span>
                 <span class="text-[11px] text-slate-400">Simulação no Clube</span>
               </div>
 
               <div class="p-4 space-y-3">
-                <div class="p-3.5 rounded-lg bg-[#F0FDF4] border border-green-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="p-3.5 rounded-lg bg-[#F2FDFA] border border-[#AEF3E4] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <div class="text-xs font-bold text-[#15803D] uppercase tracking-wide">Guia BDM do Dia Disponível • Grade Sólida (4/5)</div>
+                    <div class="text-xs font-bold text-[#35746E] uppercase tracking-wide">Guia BDM do Dia Disponível • Grade Sólida (4/5)</div>
                     <div class="text-xs text-[#475569] mt-0.5">3 cenários pré-jogo, 3 condicionais ao vivo, 2 destaques no radar e 2 favoritos em alerta.</div>
                   </div>
                   <div class="flex flex-wrap gap-2 shrink-0">
@@ -640,7 +688,7 @@
                       href="https://drive.google.com/uc?export=download&id=1G_VS8A1OZhBboXAMLVN4nKvjuas0sDjY"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="px-3 py-1.5 bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold rounded-lg transition-colors"
+                      class="px-3 py-1.5 bg-[#35746E] hover:bg-[#285C57] text-white text-xs font-semibold rounded-lg transition-colors"
                     >
                       ⬇ Baixar PDF Claro
                     </a>
@@ -657,11 +705,10 @@
 
                 <div class="divide-y divide-slate-100 border border-[#E2E8F0] rounded-lg text-xs sm:text-sm">
                   <div class="p-3 flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                       <span class="font-mono text-xs text-[#475569]">14:00</span>
-                      <svg class="flag-svg" viewBox="0 0 18 12" aria-label="Copa Intercontinental" role="img"><rect width="18" height="12" fill="#0F172A"/><circle cx="9" cy="6" r="4.3" fill="none" stroke="#38BDF8" stroke-width="1"/><ellipse cx="9" cy="6" rx="2.1" ry="4.3" fill="none" stroke="#38BDF8" stroke-width="0.8"/><line x1="4.7" y1="6" x2="13.3" y2="6" stroke="#38BDF8" stroke-width="0.8"/></svg>
                       <span class="font-semibold text-[#0F172A]">Palmeiras × Mamelodi Sundowns</span>
-                      <span class="inline-flex items-center gap-1 ml-0.5"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Brasil" role="img"><rect width="18" height="12" fill="#009C3B"/><polygon points="9,1.5 16.2,6 9,10.5 1.8,6" fill="#FFDF00"/><circle cx="9" cy="6" r="2.4" fill="#002776"/><path d="M6.8,5.6 Q9,4.9 11.2,6.2" stroke="#FFFFFF" stroke-width="0.6" fill="none"/></svg> <svg class="flag-svg" viewBox="0 0 18 12" aria-label="África do Sul" role="img"><rect width="18" height="6" y="0" fill="#E03C31"/><rect width="18" height="6" y="6" fill="#001489"/><polygon points="0,0 7.5,6 0,12" fill="#000000"/><path d="M0,0 L7.8,6 L0,12 M7.5,6 L18,6" stroke="#FFFFFF" stroke-width="3" fill="none"/><path d="M0,0 L7.8,6 L0,12 M7.5,6 L18,6" stroke="#007749" stroke-width="1.9" fill="none"/><polygon points="0,1.6 5.2,6 0,10.4" fill="#000000" stroke="#FFB81C" stroke-width="0.9"/></svg></span>
+                      <span class="league-chip text-[11px] text-[#64748B]"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Copa Intercontinental" role="img"><rect width="18" height="12" fill="#0F172A"/><circle cx="9" cy="6" r="4.3" fill="none" stroke="#52B0A6" stroke-width="1"/><ellipse cx="9" cy="6" rx="2.1" ry="4.3" fill="none" stroke="#52B0A6" stroke-width="0.8"/><line x1="4.7" y1="6" x2="13.3" y2="6" stroke="#52B0A6" stroke-width="0.8"/></svg> Intercontinental</span>
                     </div>
                     <div class="flex items-center gap-2">
                       <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-semibold">AO VIVO</span>
@@ -669,13 +716,13 @@
                     </div>
                   </div>
                   <div class="p-3 flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                       <span class="font-mono text-xs text-[#475569]">14:30</span>
-                      <svg class="flag-svg" viewBox="0 0 18 12" aria-label="Espanha" role="img"><rect width="18" height="3" y="0" fill="#AA151B"/><rect width="18" height="6" y="3" fill="#F1BF00"/><rect width="18" height="3" y="9" fill="#AA151B"/><rect x="4" y="4.5" width="2.2" height="3" rx="0.4" fill="#AA151B" opacity="0.85"/></svg>
                       <span class="font-semibold text-[#0F172A]">Málaga × Barcelona</span>
+                      <span class="league-chip text-[11px] text-[#64748B]"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Espanha" role="img"><rect width="18" height="3" y="0" fill="#AA151B"/><rect width="18" height="6" y="3" fill="#F1BF00"/><rect width="18" height="3" y="9" fill="#AA151B"/><rect x="4" y="4.5" width="2.2" height="3" rx="0.4" fill="#AA151B" opacity="0.85"/></svg> La Liga</span>
                     </div>
                     <div class="flex items-center gap-2">
-                      <span class="px-2 py-0.5 rounded bg-green-50 text-[#15803D] border border-green-200 text-[11px] font-semibold">SUPERIORIDADE</span>
+                      <span class="px-2 py-0.5 rounded bg-[#F2FDFA] text-[#35746E] border border-[#AEF3E4] text-[11px] font-semibold">SUPERIORIDADE</span>
                       <a href="https://youtu.be/9d3tpudNHmo?t=1213" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-semibold transition-colors">▶ 20:13</a>
                     </div>
                   </div>
@@ -698,12 +745,12 @@
           <div class="max-w-4xl mx-auto">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-3">
               <div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-[#15803D] mb-1">03 • Trabalho Final — Página 1 de 2</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-[#35746E] mb-1">03 • Trabalho Final — Página 1 de 2</p>
                 <h2 class="text-xl sm:text-2xl font-bold text-[#0F172A]">
                   Guia de Apoio BDM (12/12/2026) — Página 1
                 </h2>
                 <p class="text-xs sm:text-sm text-[#475569] mt-0.5">
-                  Com bandeiras dos países, horários BRT, transmissões no Brasil e links clicáveis do vídeo. Você também pode abrir ou baixar o <strong>PDF original real</strong> abaixo:
+                  Prévia limpa com bandeiras junto às ligas, horários BRT, transmissões e links do vídeo — ou abra o <strong>PDF original real</strong> ao lado:
                 </p>
               </div>
               <!-- Toggle Visual Interativo / Notas / PDF Real -->
@@ -753,7 +800,7 @@
                 href="https://drive.google.com/uc?export=download&id=1G_VS8A1OZhBboXAMLVN4nKvjuas0sDjY"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="guia-download-link px-3 py-1.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5 shrink-0"
+                class="guia-download-link px-3 py-1.5 rounded-lg bg-[#35746E] hover:bg-[#285C57] text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5 shrink-0"
               >
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
                 <span class="guia-download-label">Baixar PDF Claro (12/12)</span>
@@ -762,17 +809,17 @@
 
             <!-- Legenda Notas Explicativas -->
             <div id="anatomyLegend" class="hidden mb-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-              <div class="p-2.5 rounded-lg bg-[#F0FDF4] border border-green-200 text-[#0F172A]">
-                <span class="font-bold text-[#15803D]">(1) Termômetro limpo:</span> acende só o nível do dia (4/5), sem arco-íris visual.
+              <div class="p-2.5 rounded-lg bg-[#F2FDFA] border border-[#AEF3E4] text-[#0F172A]">
+                <span class="font-bold text-[#35746E]">(1) Termômetro limpo:</span> acende só o nível do dia (4/5), sem arco-íris visual.
               </div>
-              <div class="p-2.5 rounded-lg bg-[#F0FDF4] border border-green-200 text-[#0F172A]">
-                <span class="font-bold text-[#15803D]">(2) Tags nativas:</span> Cenário de Gols, Superioridade, Ao Vivo e Radar.
+              <div class="p-2.5 rounded-lg bg-[#F2FDFA] border border-[#AEF3E4] text-[#0F172A]">
+                <span class="font-bold text-[#35746E]">(2) Tags nativas:</span> Cenário de Gols, Superioridade, Ao Vivo e Radar.
               </div>
-              <div class="p-2.5 rounded-lg bg-[#F0FDF4] border border-green-200 text-[#0F172A]">
-                <span class="font-bold text-[#15803D]">(3) Linha única:</span> horário BRT + bandeira + liga + TV + minuto clicável.
+              <div class="p-2.5 rounded-lg bg-[#F2FDFA] border border-[#AEF3E4] text-[#0F172A]">
+                <span class="font-bold text-[#35746E]">(3) Linha única:</span> horário BRT + liga com bandeira + TV + minuto clicável.
               </div>
-              <div class="p-2.5 rounded-lg bg-[#F0FDF4] border border-green-200 text-[#0F172A]">
-                <span class="font-bold text-[#15803D]">(4) Seções 01 a 03:</span> Pré-jogo, Ao Vivo e Radar concentrados na Pág. 1.
+              <div class="p-2.5 rounded-lg bg-[#F2FDFA] border border-[#AEF3E4] text-[#0F172A]">
+                <span class="font-bold text-[#35746E]">(4) Seções 01 a 03:</span> Pré-jogo, Ao Vivo e Radar concentrados na Pág. 1.
               </div>
             </div>
 
@@ -780,9 +827,7 @@
             <div id="guiaRealPdfWrap" class="hidden rounded-2xl border border-[#CBD5E1] bg-slate-100 overflow-hidden">
               <div class="px-4 py-2.5 bg-white border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span class="font-semibold text-[#0F172A]" id="guiaRealPdfTitle">Visualizando PDF Original: Guia_BDM_Tema_Clube_Claro_12-12-2026.pdf</span>
-                <div class="flex items-center gap-2">
-                  <a id="guiaRealPdfOpenTab" href="https://drive.google.com/file/d/1G_VS8A1OZhBboXAMLVN4nKvjuas0sDjY/view" target="_blank" rel="noopener noreferrer" class="text-[#15803D] font-semibold hover:underline">Abrir em nova aba ↗</a>
-                </div>
+                <a id="guiaRealPdfOpenTab" href="https://drive.google.com/file/d/1G_VS8A1OZhBboXAMLVN4nKvjuas0sDjY/view" target="_blank" rel="noopener noreferrer" class="text-[#35746E] font-semibold hover:underline">Abrir em nova aba ↗</a>
               </div>
               <iframe id="guiaRealPdfFrame" src="" class="w-full h-[640px] border-0 bg-white" title="PDF Original Guia BDM 12/12"></iframe>
             </div>
@@ -816,7 +861,7 @@
               <div class="p-3.5 rounded-xl border pdf-card">
                 <div class="flex items-center justify-between mb-2">
                   <span class="text-[11px] font-bold uppercase tracking-wider pdf-muted">
-                    Termômetro da Grade <span class="anatomy-badge hidden ml-1 px-1.5 py-0.5 rounded bg-green-600 text-white text-[10px]">1</span>
+                    Termômetro da Grade <span class="anatomy-badge hidden ml-1 px-1.5 py-0.5 rounded bg-[#35746E] text-white text-[10px]">1</span>
                   </span>
                   <span class="text-xs font-bold pdf-thermo-text-on">Grade Sólida • 4/5</span>
                 </div>
@@ -842,7 +887,7 @@
               <!-- 01. CENÁRIOS PRINCIPAIS (PRÉ-JOGO) -->
               <div class="space-y-2">
                 <div class="flex items-center justify-between px-3 py-1.5 rounded-lg border-l-4 pdf-sec-01">
-                  <span class="text-xs font-extrabold uppercase tracking-wide">01 • Cenários Principais (Pré-Jogo) <span class="anatomy-badge hidden ml-1 px-1.5 py-0.5 rounded bg-green-600 text-white text-[10px]">4</span></span>
+                  <span class="text-xs font-extrabold uppercase tracking-wide">01 • Cenários Principais (Pré-Jogo) <span class="anatomy-badge hidden ml-1 px-1.5 py-0.5 rounded bg-[#35746E] text-white text-[10px]">4</span></span>
                   <span class="text-[11px] font-semibold pdf-sec-01-count">3 jogos</span>
                 </div>
 
@@ -850,15 +895,14 @@
                 <div class="p-3 rounded-xl border pdf-card space-y-1">
                   <div class="flex flex-wrap items-center justify-between gap-1.5">
                     <div class="flex flex-wrap items-center gap-1.5">
-                      <svg class="flag-svg" viewBox="0 0 18 12" aria-label="Alemanha" role="img"><rect width="18" height="4" y="0" fill="#111111"/><rect width="18" height="4" y="4" fill="#DD0000"/><rect width="18" height="4" y="8" fill="#FFCE00"/></svg>
                       <span class="font-bold pdf-title">Borussia Dortmund × Augsburg</span>
-                      <span class="text-[11px] pdf-subtle">11:30 BRT · Bundesliga (Alemanha) · SportyNet / OneFootball / Xsports</span>
+                      <span class="text-[11px] pdf-subtle inline-flex flex-wrap items-center gap-1">11:30 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Alemanha" role="img"><rect width="18" height="4" y="0" fill="#111111"/><rect width="18" height="4" y="4" fill="#DD0000"/><rect width="18" height="4" y="8" fill="#FFCE00"/></svg> Bundesliga</span> · SportyNet / OneFootball / Xsports</span>
                       <a href="https://youtu.be/9d3tpudNHmo?t=104" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 01:44</a>
-                      <span class="anatomy-badge hidden px-1.5 py-0.5 rounded bg-green-600 text-white text-[10px] font-bold">3</span>
+                      <span class="anatomy-badge hidden px-1.5 py-0.5 rounded bg-[#35746E] text-white text-[10px] font-bold">3</span>
                     </div>
                     <div class="flex items-center gap-1">
                       <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-gols">Cenário de Gols</span>
-                      <span class="anatomy-badge hidden px-1.5 py-0.5 rounded bg-green-600 text-white text-[10px] font-bold">2</span>
+                      <span class="anatomy-badge hidden px-1.5 py-0.5 rounded bg-[#35746E] text-white text-[10px] font-bold">2</span>
                     </div>
                   </div>
                   <p class="text-xs pdf-muted"><strong class="pdf-accent-label">Cenário:</strong> Ritmo aberto para gols e ambos criarem (Augsburg: média 2,42 gols/jogo; Dortmund: 6/10 vitórias no H2H aberto).</p>
@@ -869,9 +913,8 @@
                 <div class="p-3 rounded-xl border pdf-card space-y-1">
                   <div class="flex flex-wrap items-center justify-between gap-1.5">
                     <div class="flex flex-wrap items-center gap-1.5">
-                      <svg class="flag-svg" viewBox="0 0 18 12" aria-label="Turquia" role="img"><rect width="18" height="12" fill="#E30A17"/><circle cx="7.2" cy="6" r="3" fill="#FFFFFF"/><circle cx="8.1" cy="6" r="2.4" fill="#E30A17"/><polygon points="11.2,4.6 11.6,5.7 12.7,5.7 11.8,6.3 12.1,7.4 11.2,6.7 10.3,7.4 10.6,6.3 9.7,5.7 10.8,5.7" fill="#FFFFFF"/></svg>
                       <span class="font-bold pdf-title">Eyüpspor × Galatasaray</span>
-                      <span class="text-[11px] pdf-subtle">13:00 BRT · Süper Lig (Turquia) · ESPN / Disney+</span>
+                      <span class="text-[11px] pdf-subtle inline-flex flex-wrap items-center gap-1">13:00 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Turquia" role="img"><rect width="18" height="12" fill="#E30A17"/><circle cx="7.2" cy="6" r="3" fill="#FFFFFF"/><circle cx="8.1" cy="6" r="2.4" fill="#E30A17"/><polygon points="11.2,4.6 11.6,5.7 12.7,5.7 11.8,6.3 12.1,7.4 11.2,6.7 10.3,7.4 10.6,6.3 9.7,5.7 10.8,5.7" fill="#FFFFFF"/></svg> Süper Lig</span> · ESPN / Disney+</span>
                       <a href="https://youtu.be/9d3tpudNHmo?t=658" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 10:58</a>
                     </div>
                     <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Superioridade</span>
@@ -884,9 +927,8 @@
                 <div class="p-3 rounded-xl border pdf-card space-y-1">
                   <div class="flex flex-wrap items-center justify-between gap-1.5">
                     <div class="flex flex-wrap items-center gap-1.5">
-                      <svg class="flag-svg" viewBox="0 0 18 12" aria-label="Espanha" role="img"><rect width="18" height="3" y="0" fill="#AA151B"/><rect width="18" height="6" y="3" fill="#F1BF00"/><rect width="18" height="3" y="9" fill="#AA151B"/><rect x="4" y="4.5" width="2.2" height="3" rx="0.4" fill="#AA151B" opacity="0.85"/></svg>
                       <span class="font-bold pdf-title">Málaga × Barcelona</span>
-                      <span class="text-[11px] pdf-subtle">14:30 BRT · La Liga (Espanha) · CazéTV</span>
+                      <span class="text-[11px] pdf-subtle inline-flex flex-wrap items-center gap-1">14:30 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Espanha" role="img"><rect width="18" height="3" y="0" fill="#AA151B"/><rect width="18" height="6" y="3" fill="#F1BF00"/><rect width="18" height="3" y="9" fill="#AA151B"/><rect x="4" y="4.5" width="2.2" height="3" rx="0.4" fill="#AA151B" opacity="0.85"/></svg> La Liga</span> · CazéTV</span>
                       <a href="https://youtu.be/9d3tpudNHmo?t=1213" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 20:13</a>
                     </div>
                     <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Superioridade</span>
@@ -907,9 +949,8 @@
                 <div class="p-3 rounded-xl border pdf-card space-y-1">
                   <div class="flex flex-wrap items-center justify-between gap-1.5">
                     <div class="flex flex-wrap items-center gap-1.5">
-                      <svg class="flag-svg" viewBox="0 0 18 12" aria-label="França" role="img"><rect width="6" height="12" x="0" fill="#002395"/><rect width="6" height="12" x="6" fill="#FFFFFF"/><rect width="6" height="12" x="12" fill="#ED2939"/></svg>
                       <span class="font-bold pdf-title">PSG × Paris FC</span>
-                      <span class="text-[11px] pdf-subtle">13:15 BRT · Ligue 1 (França) · CazéTV / Xsports</span>
+                      <span class="text-[11px] pdf-subtle inline-flex flex-wrap items-center gap-1">13:15 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="França" role="img"><rect width="6" height="12" x="0" fill="#002395"/><rect width="6" height="12" x="6" fill="#FFFFFF"/><rect width="6" height="12" x="12" fill="#ED2939"/></svg> Ligue 1</span> · CazéTV / Xsports</span>
                       <a href="https://youtu.be/9d3tpudNHmo?t=792" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 13:12</a>
                     </div>
                     <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-live">Ao Vivo</span>
@@ -922,10 +963,8 @@
                 <div class="p-3 rounded-xl border pdf-card space-y-1">
                   <div class="flex flex-wrap items-center justify-between gap-1.5">
                     <div class="flex flex-wrap items-center gap-1.5">
-                      <svg class="flag-svg" viewBox="0 0 18 12" aria-label="Brasil" role="img"><rect width="18" height="12" fill="#009C3B"/><polygon points="9,1.5 16.2,6 9,10.5 1.8,6" fill="#FFDF00"/><circle cx="9" cy="6" r="2.4" fill="#002776"/><path d="M6.8,5.6 Q9,4.9 11.2,6.2" stroke="#FFFFFF" stroke-width="0.6" fill="none"/></svg>
                       <span class="font-bold pdf-title">Palmeiras × Mamelodi Sundowns</span>
-                      <svg class="flag-svg" viewBox="0 0 18 12" aria-label="África do Sul" role="img"><rect width="18" height="6" y="0" fill="#E03C31"/><rect width="18" height="6" y="6" fill="#001489"/><polygon points="0,0 7.5,6 0,12" fill="#000000"/><path d="M0,0 L7.8,6 L0,12 M7.5,6 L18,6" stroke="#FFFFFF" stroke-width="3" fill="none"/><path d="M0,0 L7.8,6 L0,12 M7.5,6 L18,6" stroke="#007749" stroke-width="1.9" fill="none"/><polygon points="0,1.6 5.2,6 0,10.4" fill="#000000" stroke="#FFB81C" stroke-width="0.9"/></svg>
-                      <span class="text-[11px] pdf-subtle">14:00 BRT · <svg class="flag-svg" viewBox="0 0 18 12" aria-label="Copa Intercontinental" role="img"><rect width="18" height="12" fill="#0F172A"/><circle cx="9" cy="6" r="4.3" fill="none" stroke="#38BDF8" stroke-width="1"/><ellipse cx="9" cy="6" rx="2.1" ry="4.3" fill="none" stroke="#38BDF8" stroke-width="0.8"/><line x1="4.7" y1="6" x2="13.3" y2="6" stroke="#38BDF8" stroke-width="0.8"/></svg> Intercontinental · Globo / SporTV / CazéTV</span>
+                      <span class="text-[11px] pdf-subtle inline-flex flex-wrap items-center gap-1">14:00 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Copa Intercontinental" role="img"><rect width="18" height="12" fill="#0F172A"/><circle cx="9" cy="6" r="4.3" fill="none" stroke="#52B0A6" stroke-width="1"/><ellipse cx="9" cy="6" rx="2.1" ry="4.3" fill="none" stroke="#52B0A6" stroke-width="0.8"/><line x1="4.7" y1="6" x2="13.3" y2="6" stroke="#52B0A6" stroke-width="0.8"/></svg> Intercontinental</span> · Globo / SporTV / CazéTV</span>
                       <a href="https://youtu.be/9d3tpudNHmo?t=1420" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 23:40</a>
                     </div>
                     <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-live">Ao Vivo</span>
@@ -938,9 +977,8 @@
                 <div class="p-3 rounded-xl border pdf-card space-y-1">
                   <div class="flex flex-wrap items-center justify-between gap-1.5">
                     <div class="flex flex-wrap items-center gap-1.5">
-                      <svg class="flag-svg" viewBox="0 0 18 12" aria-label="Inglaterra" role="img"><rect width="18" height="12" fill="#FFFFFF"/><rect x="7.6" y="0" width="2.8" height="12" fill="#CE1124"/><rect x="0" y="4.6" width="18" height="2.8" fill="#CE1124"/></svg>
                       <span class="font-bold pdf-title">Manchester City × Chelsea</span>
-                      <span class="text-[11px] pdf-subtle">14:30 BRT · Premier League (Inglaterra) · ESPN / Disney+</span>
+                      <span class="text-[11px] pdf-subtle inline-flex flex-wrap items-center gap-1">14:30 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Inglaterra" role="img"><rect width="18" height="12" fill="#FFFFFF"/><rect x="7.6" y="0" width="2.8" height="12" fill="#CE1124"/><rect x="0" y="4.6" width="18" height="2.8" fill="#CE1124"/></svg> Premier League</span> · ESPN / Disney+</span>
                       <a href="https://youtu.be/9d3tpudNHmo?t=977" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 16:17</a>
                     </div>
                     <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-live">Ao Vivo</span>
@@ -950,39 +988,35 @@
                 </div>
               </div>
 
-              <!-- 03. RADAR TÁTICO -->
+              <!-- 03. RADAR TÁTICO (EMPILHADO EM LARGURA TOTAL, FIEL AO PDF REAL) -->
               <div class="space-y-2">
                 <div class="flex items-center justify-between px-3 py-1.5 rounded-lg border-l-4 pdf-sec-03">
                   <span class="text-xs font-extrabold uppercase tracking-wide">03 • Radar Tático: Bolas Paradas &amp; Protagonistas</span>
                   <span class="text-[11px] font-semibold pdf-sec-03-count">2 destaques</span>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-                  <div class="p-3 rounded-xl border pdf-card space-y-1">
-                    <div class="flex flex-wrap items-center justify-between gap-1">
-                      <div class="flex flex-wrap items-center gap-1.5">
-                        <svg class="flag-svg" viewBox="0 0 18 12" aria-label="Espanha" role="img"><rect width="18" height="3" y="0" fill="#AA151B"/><rect width="18" height="6" y="3" fill="#F1BF00"/><rect width="18" height="3" y="9" fill="#AA151B"/><rect x="4" y="4.5" width="2.2" height="3" rx="0.4" fill="#AA151B" opacity="0.85"/></svg>
-                        <span class="font-bold pdf-title">Málaga × Barcelona</span>
-                        <span class="text-[11px] pdf-subtle">14:30 BRT · CazéTV</span>
-                        <a href="https://youtu.be/9d3tpudNHmo?t=1250" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 20:50</a>
-                      </div>
-                      <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-radar">Radar &amp; Bola Parada</span>
+                <div class="p-3 rounded-xl border pdf-card space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold pdf-title">Málaga × Barcelona</span>
+                      <span class="text-[11px] pdf-subtle inline-flex flex-wrap items-center gap-1">14:30 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Espanha" role="img"><rect width="18" height="3" y="0" fill="#AA151B"/><rect width="18" height="6" y="3" fill="#F1BF00"/><rect width="18" height="3" y="9" fill="#AA151B"/><rect x="4" y="4.5" width="2.2" height="3" rx="0.4" fill="#AA151B" opacity="0.85"/></svg> La Liga</span> · CazéTV</span>
+                      <a href="https://youtu.be/9d3tpudNHmo?t=1250" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 20:50</a>
                     </div>
-                    <p class="text-xs pdf-muted"><strong class="pdf-radar-label">Raphinha (Bolas paradas &amp; finalizações):</strong> Sem Lamine Yamal, centraliza faltas, escanteios e chutes de média distância — confirmar titularidade às 13:30.</p>
+                    <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-radar">Radar &amp; Bola Parada</span>
                   </div>
+                  <p class="text-xs pdf-muted"><strong class="pdf-radar-label">Raphinha (Bolas paradas &amp; finalizações):</strong> Sem Lamine Yamal, centraliza faltas, escanteios e chutes de média distância — confirmar titularidade às 13:30.</p>
+                </div>
 
-                  <div class="p-3 rounded-xl border pdf-card space-y-1">
-                    <div class="flex flex-wrap items-center justify-between gap-1">
-                      <div class="flex flex-wrap items-center gap-1.5">
-                        <svg class="flag-svg" viewBox="0 0 18 12" aria-label="Inglaterra" role="img"><rect width="18" height="12" fill="#FFFFFF"/><rect x="7.6" y="0" width="2.8" height="12" fill="#CE1124"/><rect x="0" y="4.6" width="18" height="2.8" fill="#CE1124"/></svg>
-                        <span class="font-bold pdf-title">Manchester City × Chelsea</span>
-                        <span class="text-[11px] pdf-subtle">14:30 BRT · ESPN / Disney+</span>
-                        <a href="https://youtu.be/9d3tpudNHmo?t=1154" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 19:14</a>
-                      </div>
-                      <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-radar">Radar &amp; Bola Parada</span>
+                <div class="p-3 rounded-xl border pdf-card space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold pdf-title">Manchester City × Chelsea</span>
+                      <span class="text-[11px] pdf-subtle inline-flex flex-wrap items-center gap-1">14:30 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Inglaterra" role="img"><rect width="18" height="12" fill="#FFFFFF"/><rect x="7.6" y="0" width="2.8" height="12" fill="#CE1124"/><rect x="0" y="4.6" width="18" height="2.8" fill="#CE1124"/></svg> Premier League</span> · ESPN / Disney+</span>
+                      <a href="https://youtu.be/9d3tpudNHmo?t=1154" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 19:14</a>
                     </div>
-                    <p class="text-xs pdf-muted"><strong class="pdf-radar-label">Haaland (1,73 chutes/jogo) &amp; Estêvão:</strong> Haaland finaliza no alvo quase 3x mais que Cherki; no Chelsea sem João Pedro, checar se Estêvão inicia às 13:30.</p>
+                    <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-radar">Radar &amp; Bola Parada</span>
                   </div>
+                  <p class="text-xs pdf-muted"><strong class="pdf-radar-label">Haaland (1,73 chutes no alvo/jogo) &amp; Estêvão:</strong> Haaland finaliza no alvo quase 3x mais que Cherki; no Chelsea sem João Pedro, checar se Estêvão inicia às 13:30.</p>
                 </div>
               </div>
 
@@ -1000,12 +1034,12 @@
         <!-- ========================================================= -->
         <section class="slide-panel" data-title="5. Guia Final — Página 2 de 2">
           <div class="max-w-4xl mx-auto">
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#15803D] mb-1">04 • Trabalho Final — Página 2 de 2</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#35746E] mb-1">04 • Trabalho Final — Página 2 de 2</p>
             <h2 class="text-xl sm:text-2xl font-bold text-[#0F172A] mb-1">
               Guia de Apoio BDM (12/12/2026) — Página 2
             </h2>
             <p class="text-xs sm:text-sm text-[#475569] mb-4">
-              Favoritos em alerta, triagem rápida de abertura (com bandeiras de Itália e Arábia Saudita), matriz "Se... Então..." e checklist pré-rodada.
+              Favoritos em alerta, triagem rápida de abertura (bandeiras junto às ligas), matriz "Se... Então..." e checklist pré-rodada.
             </p>
 
             <!-- Barra de Tema + Download Direto -->
@@ -1026,7 +1060,7 @@
                 href="https://drive.google.com/uc?export=download&id=1G_VS8A1OZhBboXAMLVN4nKvjuas0sDjY"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="guia-download-link px-3 py-1.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5 shrink-0"
+                class="guia-download-link px-3 py-1.5 rounded-lg bg-[#35746E] hover:bg-[#285C57] text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5 shrink-0"
               >
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
                 <span class="guia-download-label">Baixar PDF Claro (12/12)</span>
@@ -1051,9 +1085,8 @@
                   <div>
                     <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
                       <div class="flex flex-wrap items-center gap-1.5">
-                        <svg class="flag-svg" viewBox="0 0 18 12" aria-label="Inglaterra" role="img"><rect width="18" height="12" fill="#FFFFFF"/><rect x="7.6" y="0" width="2.8" height="12" fill="#CE1124"/><rect x="0" y="4.6" width="18" height="2.8" fill="#CE1124"/></svg>
                         <span class="font-bold pdf-title">Liverpool × Leeds United</span>
-                        <span class="text-[11px] pdf-subtle">12:00 BRT · Premier League (Inglaterra) · ESPN / Disney+</span>
+                        <span class="text-[11px] pdf-subtle inline-flex flex-wrap items-center gap-1">12:00 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Inglaterra" role="img"><rect width="18" height="12" fill="#FFFFFF"/><rect x="7.6" y="0" width="2.8" height="12" fill="#CE1124"/><rect x="0" y="4.6" width="18" height="2.8" fill="#CE1124"/></svg> Premier League</span> · ESPN / Disney+</span>
                         <a href="https://youtu.be/9d3tpudNHmo?t=369" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 06:09</a>
                       </div>
                       <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-alert">Favorito em Alerta</span>
@@ -1064,9 +1097,8 @@
                   <div class="pt-3 border-t pdf-divider">
                     <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
                       <div class="flex flex-wrap items-center gap-1.5">
-                        <svg class="flag-svg" viewBox="0 0 18 12" aria-label="Portugal" role="img"><rect width="7.2" height="12" x="0" fill="#006600"/><rect width="10.8" height="12" x="7.2" fill="#FF0000"/><circle cx="7.2" cy="6" r="2.2" fill="#FFCC00"/><circle cx="7.2" cy="6" r="1.3" fill="#DA291C"/></svg>
                         <span class="font-bold pdf-title">Gil Vicente × Sporting</span>
-                        <span class="text-[11px] pdf-subtle">17:30 BRT · Liga Portugal (Portugal) · ESPN 4 / Disney+</span>
+                        <span class="text-[11px] pdf-subtle inline-flex flex-wrap items-center gap-1">17:30 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Portugal" role="img"><rect width="7.2" height="12" x="0" fill="#006600"/><rect width="10.8" height="12" x="7.2" fill="#FF0000"/><circle cx="7.2" cy="6" r="2.2" fill="#FFCC00"/><circle cx="7.2" cy="6" r="1.3" fill="#DA291C"/></svg> Liga Portugal</span> · ESPN 4 / Disney+</span>
                         <a href="https://youtu.be/9d3tpudNHmo?t=1351" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 22:31</a>
                       </div>
                       <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-avoid">Complementar / Evitar</span>
@@ -1076,7 +1108,7 @@
 
                   <p class="text-[11px] pdf-subtle pt-2.5 border-t pdf-divider leading-relaxed">
                     <strong class="pdf-muted">Triagem rápida de abertura (01:23):</strong>
-                    Como × Bologna (<svg class="flag-svg" viewBox="0 0 18 12" aria-label="Itália" role="img"><rect width="6" height="12" x="0" fill="#009246"/><rect width="6" height="12" x="6" fill="#FFFFFF"/><rect width="6" height="12" x="12" fill="#CE2B37"/></svg> Serie A · Itália) e Al Nassr × Al Shabab (<svg class="flag-svg" viewBox="0 0 18 12" aria-label="Arábia Saudita" role="img"><rect width="18" height="12" fill="#006C35"/><rect x="4" y="4" width="10" height="1.4" rx="0.5" fill="#FFFFFF" opacity="0.9"/><rect x="4.5" y="7.2" width="9" height="1" rx="0.4" fill="#FFFFFF"/></svg> Saudi Pro League · Arábia Saudita) também ficaram fora do filtro principal.
+                    Como × Bologna (<span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Itália" role="img"><rect width="6" height="12" x="0" fill="#009246"/><rect width="6" height="12" x="6" fill="#FFFFFF"/><rect width="6" height="12" x="12" fill="#CE2B37"/></svg> Serie A</span>) e Al Nassr × Al Shabab (<span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Arábia Saudita" role="img"><rect width="18" height="12" fill="#006C35"/><rect x="4" y="4" width="10" height="1.4" rx="0.5" fill="#FFFFFF" opacity="0.9"/><rect x="4.5" y="7.2" width="9" height="1" rx="0.4" fill="#FFFFFF"/></svg> Saudi Pro League</span>) também ficaram fora do filtro principal.
                   </p>
                 </div>
               </div>
@@ -1088,7 +1120,7 @@
                   <span class="text-[11px] font-semibold pdf-sec-05-count">Execução</span>
                 </div>
 
-                <!-- Tabela Se... Então... -->
+                <!-- Tabela Se... Então... (sem poluição de bandeiras nos times) -->
                 <div class="overflow-x-auto rounded-xl border pdf-divider">
                   <table class="w-full text-left border-collapse text-xs">
                     <thead>
@@ -1100,17 +1132,17 @@
                     </thead>
                     <tbody class="divide-y pdf-divider pdf-muted">
                       <tr>
-                        <td class="p-2.5 font-semibold pdf-title whitespace-nowrap"><span class="inline-flex items-center gap-1.5">13:15 · <svg class="flag-svg" viewBox="0 0 18 12" aria-label="França" role="img"><rect width="6" height="12" x="0" fill="#002395"/><rect width="6" height="12" x="6" fill="#FFFFFF"/><rect width="6" height="12" x="12" fill="#ED2939"/></svg> PSG × Paris FC</span></td>
+                        <td class="p-2.5 font-semibold pdf-title whitespace-nowrap">13:15 · PSG × Paris FC</td>
                         <td class="p-2.5">Titulares confirmados às 12:15 + pressão crescente no 2ºT.</td>
                         <td class="p-2.5">Ficar de fora se poupar titulares visando a final do dia 16.</td>
                       </tr>
                       <tr class="pdf-table-row-alt">
-                        <td class="p-2.5 font-semibold pdf-title whitespace-nowrap"><span class="inline-flex items-center gap-1.5">14:00 · <svg class="flag-svg" viewBox="0 0 18 12" aria-label="Brasil" role="img"><rect width="18" height="12" fill="#009C3B"/><polygon points="9,1.5 16.2,6 9,10.5 1.8,6" fill="#FFDF00"/><circle cx="9" cy="6" r="2.4" fill="#002776"/><path d="M6.8,5.6 Q9,4.9 11.2,6.2" stroke="#FFFFFF" stroke-width="0.6" fill="none"/></svg> Palmeiras × Mamelodi</span></td>
+                        <td class="p-2.5 font-semibold pdf-title whitespace-nowrap">14:00 · Palmeiras × Mamelodi Sundowns</td>
                         <td class="p-2.5">Palmeiras abrir o placar ou margem explorando contra-ataque.</td>
                         <td class="p-2.5">Evitar se o 0x0 seguir travado e em ritmo lento.</td>
                       </tr>
                       <tr>
-                        <td class="p-2.5 font-semibold pdf-title whitespace-nowrap"><span class="inline-flex items-center gap-1.5">14:30 · <svg class="flag-svg" viewBox="0 0 18 12" aria-label="Inglaterra" role="img"><rect width="18" height="12" fill="#FFFFFF"/><rect x="7.6" y="0" width="2.8" height="12" fill="#CE1124"/><rect x="0" y="4.6" width="18" height="2.8" fill="#CE1124"/></svg> Man. City × Chelsea</span></td>
+                        <td class="p-2.5 font-semibold pdf-title whitespace-nowrap">14:30 · Manchester City × Chelsea</td>
                         <td class="p-2.5">Checar escalação (13:30) e aguardar 1º gol abrir o ritmo.</td>
                         <td class="p-2.5">Não forçar entrada pelo peso da camisa no 0x0 truncado.</td>
                       </tr>
@@ -1125,15 +1157,15 @@
                     <a href="https://theoborges.com" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold underline pdf-eyebrow">Abrir calendário em theoborges.com ↗</a>
                   </div>
                   <label class="flex items-start gap-2.5 cursor-pointer text-xs pdf-muted select-none">
-                    <input type="checkbox" class="mt-0.5 rounded border-slate-400 text-[#16A34A] focus:ring-[#16A34A]" />
+                    <input type="checkbox" class="mt-0.5 rounded border-slate-400 text-[#35746E] focus:ring-[#35746E]" />
                     <span>Confirmar escalações 1h antes: PSG × Paris FC (12:15) e Barcelona / Man. City × Chelsea (13:30).</span>
                   </label>
                   <label class="flex items-start gap-2.5 cursor-pointer text-xs pdf-muted select-none">
-                    <input type="checkbox" class="mt-0.5 rounded border-slate-400 text-[#16A34A] focus:ring-[#16A34A]" />
+                    <input type="checkbox" class="mt-0.5 rounded border-slate-400 text-[#35746E] focus:ring-[#35746E]" />
                     <span>Marcar favoritos e tags no calendário do Clube (theoborges.com) e priorizar telas na janela das 14:00–14:30.</span>
                   </label>
                   <label class="flex items-start gap-2.5 cursor-pointer text-xs pdf-muted select-none">
-                    <input type="checkbox" class="mt-0.5 rounded border-slate-400 text-[#16A34A] focus:ring-[#16A34A]" />
+                    <input type="checkbox" class="mt-0.5 rounded border-slate-400 text-[#35746E] focus:ring-[#35746E]" />
                     <span>Manter disciplina: ficar fora da vitória seca em Liverpool e Sporting e não operar no 0x0 travado dos condicionais.</span>
                   </label>
                 </div>
@@ -1154,18 +1186,18 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- SLIDE 6 — REVISÃO PÓS-JOGO ANALÍTICA (2 PÁGINAS + PDF REAL) -->
+        <!-- SLIDE 6 — REVISÃO PÓS-JOGO ANALÍTICA (FIEL AO PDF ORIGINAL) -->
         <!-- ========================================================= -->
         <section class="slide-panel" data-title="6. Pós-Jogo Analítico (2 Páginas)">
           <div class="max-w-4xl mx-auto">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-3">
               <div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-[#15803D] mb-1">05 • Fechamento do Ciclo (PDF Real de 2 Páginas)</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-[#35746E] mb-1">05 • Fechamento do Ciclo (PDF Real de 2 Páginas)</p>
                 <h2 class="text-xl sm:text-2xl font-bold text-[#0F172A]">
                   Revisão Pós-Jogo BDM — Auditoria de Cenários (12/12)
                 </h2>
                 <p class="text-xs sm:text-sm text-[#475569] mt-0.5">
-                  Valida o comportamento real em campo e retroalimenta a calibração — com opção de abrir ou baixar o PDF original.
+                  Fiel ao PDF real de Pós-Jogo (com o Balanço do Termômetro em 4 blocos horizontais, gatilhos exigidos e opção de abrir o PDF original).
                 </p>
               </div>
               <!-- Switcher Página 1 / Página 2 / PDF Real -->
@@ -1200,7 +1232,7 @@
                 href="https://drive.google.com/uc?export=download&id=1wdv25cUkpEs99ChW--LTOHxLUzqyaJ2S"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="pos-download-link px-3 py-1.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5 shrink-0"
+                class="pos-download-link px-3 py-1.5 rounded-lg bg-[#35746E] hover:bg-[#285C57] text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5 shrink-0"
               >
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
                 <span class="pos-download-label">Baixar Pós-Jogo Claro</span>
@@ -1211,12 +1243,12 @@
             <div id="posRealPdfWrap" class="hidden rounded-2xl border border-[#CBD5E1] bg-slate-100 overflow-hidden">
               <div class="px-4 py-2.5 bg-white border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span class="font-semibold text-[#0F172A]" id="posRealPdfTitle">Visualizando PDF Original: Pos_Jogo_BDM_Tema_Clube_Claro_12-12-2026.pdf</span>
-                <a id="posRealPdfOpenTab" href="https://drive.google.com/file/d/1wdv25cUkpEs99ChW--LTOHxLUzqyaJ2S/view" target="_blank" rel="noopener noreferrer" class="text-[#15803D] font-semibold hover:underline">Abrir em nova aba ↗</a>
+                <a id="posRealPdfOpenTab" href="https://drive.google.com/file/d/1wdv25cUkpEs99ChW--LTOHxLUzqyaJ2S/view" target="_blank" rel="noopener noreferrer" class="text-[#35746E] font-semibold hover:underline">Abrir em nova aba ↗</a>
               </div>
               <iframe id="posRealPdfFrame" src="" class="w-full h-[640px] border-0 bg-white" title="PDF Original Pós-Jogo BDM 12/12"></iframe>
             </div>
 
-            <!-- PÁGINA 1 DO PÓS-JOGO -->
+            <!-- PÁGINA 1 DO PÓS-JOGO (FIEL AO PDF REAL) -->
             <div id="posPage1" class="pdf-sheet p-4 sm:p-6 space-y-4 text-xs sm:text-[13px]">
               <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b pdf-divider">
                 <div>
@@ -1235,30 +1267,29 @@
                 </a>
               </div>
 
-              <!-- Balanço do Termômetro -->
-              <div class="p-3.5 rounded-xl border pdf-card space-y-2.5">
+              <!-- BALANÇO DO TERMÔMETRO & PLACAR ANALÍTICO (100% FIEL AO PRINT DO PDF REAL) -->
+              <div class="p-4 rounded-xl border pdf-card space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-[11px] font-bold uppercase tracking-wider pdf-muted">Balanço do Termômetro &amp; Placar Analítico</span>
-                  <span class="text-xs font-bold pdf-thermo-text-on">Grade Sólida (4/5) Confirmada em Campo</span>
+                  <span class="text-xs font-extrabold uppercase tracking-wide pdf-title">Balanço do Termômetro &amp; Placar Analítico</span>
+                  <span class="text-xs sm:text-[13px] font-bold pdf-thermo-text-on">Grade Sólida (4/5) Confirmada em Campo</span>
                 </div>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  <div class="p-2 rounded-lg border text-center pdf-stat-box">
-                    <div class="text-base font-extrabold">5</div>
-                    <div class="text-[10px] font-bold uppercase">Confirmados</div>
+
+                <!-- 4 pílulas iguais preenchendo toda a largura, cores exatas do PDF -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                  <div class="px-2.5 py-2 rounded-lg border text-center text-[11px] font-bold tracking-wide uppercase pdf-pill-ok">
+                    CONFIRMADOS: 5
                   </div>
-                  <div class="p-2 rounded-lg border text-center pdf-stat-neutral">
-                    <div class="text-base font-extrabold">1</div>
-                    <div class="text-[10px] font-bold uppercase">Sem Gatilho (Proteção)</div>
+                  <div class="px-2.5 py-2 rounded-lg border text-center text-[11px] font-bold tracking-wide uppercase pdf-pill-protect">
+                    SEM GATILHO (PROTEÇÃO): 1
                   </div>
-                  <div class="p-2 rounded-lg border text-center pdf-stat-box">
-                    <div class="text-base font-extrabold">2</div>
-                    <div class="text-[10px] font-bold uppercase">Filtros Certeiros</div>
+                  <div class="px-2.5 py-2 rounded-lg border text-center text-[11px] font-bold tracking-wide uppercase pdf-pill-filter">
+                    FILTROS CERTEIROS: 2
                   </div>
-                  <div class="p-2 rounded-lg border text-center pdf-stat-neutral">
-                    <div class="text-base font-extrabold">0</div>
-                    <div class="text-[10px] font-bold uppercase">Desvios / Variância</div>
+                  <div class="px-2.5 py-2 rounded-lg border text-center text-[11px] font-bold tracking-wide uppercase pdf-pill-desvio">
+                    DESVIOS / VARIÂNCIA: 0
                   </div>
                 </div>
+
                 <p class="text-xs pdf-muted leading-relaxed">
                   A rodada validou integralmente o planejamento: superioridades claras resolvidas desde o 1ºT (Galatasaray e Barcelona), gatilhos ao vivo destravados no tempo certo (Palmeiras e City) e capital protegido na rotação do PSG e nos tropeços de Liverpool e Sporting.
                 </p>
@@ -1274,10 +1305,9 @@
                 <div class="p-3 rounded-xl border pdf-card space-y-1">
                   <div class="flex flex-wrap items-center justify-between gap-1.5">
                     <div class="flex flex-wrap items-center gap-1.5">
-                      <svg class="flag-svg" viewBox="0 0 18 12" aria-label="Alemanha" role="img"><rect width="18" height="4" y="0" fill="#111111"/><rect width="18" height="4" y="4" fill="#DD0000"/><rect width="18" height="4" y="8" fill="#FFCE00"/></svg>
                       <span class="font-bold pdf-title">Borussia Dortmund × Augsburg</span>
                       <span class="text-[11px] font-semibold pdf-accent-label">Placar: 3 × 1 (1 × 1 no 1ºT)</span>
-                      <span class="text-[11px] pdf-subtle">Bundesliga (Alemanha)</span>
+                      <span class="text-[11px] pdf-subtle inline-flex items-center gap-1">· <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Alemanha" role="img"><rect width="18" height="4" y="0" fill="#111111"/><rect width="18" height="4" y="4" fill="#DD0000"/><rect width="18" height="4" y="8" fill="#FFCE00"/></svg> Bundesliga</span></span>
                       <a href="https://youtu.be/9d3tpudNHmo?t=104" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 01:44</a>
                     </div>
                     <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Cenário Confirmado</span>
@@ -1289,10 +1319,9 @@
                 <div class="p-3 rounded-xl border pdf-card space-y-1">
                   <div class="flex flex-wrap items-center justify-between gap-1.5">
                     <div class="flex flex-wrap items-center gap-1.5">
-                      <svg class="flag-svg" viewBox="0 0 18 12" aria-label="Turquia" role="img"><rect width="18" height="12" fill="#E30A17"/><circle cx="7.2" cy="6" r="3" fill="#FFFFFF"/><circle cx="8.1" cy="6" r="2.4" fill="#E30A17"/><polygon points="11.2,4.6 11.6,5.7 12.7,5.7 11.8,6.3 12.1,7.4 11.2,6.7 10.3,7.4 10.6,6.3 9.7,5.7 10.8,5.7" fill="#FFFFFF"/></svg>
                       <span class="font-bold pdf-title">Eyüpspor × Galatasaray</span>
                       <span class="text-[11px] font-semibold pdf-accent-label">Placar: 0 × 2 (0 × 1 no 1ºT)</span>
-                      <span class="text-[11px] pdf-subtle">Süper Lig (Turquia)</span>
+                      <span class="text-[11px] pdf-subtle inline-flex items-center gap-1">· <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Turquia" role="img"><rect width="18" height="12" fill="#E30A17"/><circle cx="7.2" cy="6" r="3" fill="#FFFFFF"/><circle cx="8.1" cy="6" r="2.4" fill="#E30A17"/><polygon points="11.2,4.6 11.6,5.7 12.7,5.7 11.8,6.3 12.1,7.4 11.2,6.7 10.3,7.4 10.6,6.3 9.7,5.7 10.8,5.7" fill="#FFFFFF"/></svg> Süper Lig</span></span>
                       <a href="https://youtu.be/9d3tpudNHmo?t=658" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 10:58</a>
                     </div>
                     <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Cenário Confirmado</span>
@@ -1304,10 +1333,9 @@
                 <div class="p-3 rounded-xl border pdf-card space-y-1">
                   <div class="flex flex-wrap items-center justify-between gap-1.5">
                     <div class="flex flex-wrap items-center gap-1.5">
-                      <svg class="flag-svg" viewBox="0 0 18 12" aria-label="Espanha" role="img"><rect width="18" height="3" y="0" fill="#AA151B"/><rect width="18" height="6" y="3" fill="#F1BF00"/><rect width="18" height="3" y="9" fill="#AA151B"/><rect x="4" y="4.5" width="2.2" height="3" rx="0.4" fill="#AA151B" opacity="0.85"/></svg>
                       <span class="font-bold pdf-title">Málaga × Barcelona</span>
                       <span class="text-[11px] font-semibold pdf-accent-label">Placar: 1 × 3 (0 × 2 no 1ºT)</span>
-                      <span class="text-[11px] pdf-subtle">La Liga (Espanha)</span>
+                      <span class="text-[11px] pdf-subtle inline-flex items-center gap-1">· <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Espanha" role="img"><rect width="18" height="3" y="0" fill="#AA151B"/><rect width="18" height="6" y="3" fill="#F1BF00"/><rect width="18" height="3" y="9" fill="#AA151B"/><rect x="4" y="4.5" width="2.2" height="3" rx="0.4" fill="#AA151B" opacity="0.85"/></svg> La Liga</span></span>
                       <a href="https://youtu.be/9d3tpudNHmo?t=1213" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 20:13</a>
                     </div>
                     <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Cenário Confirmado</span>
@@ -1317,7 +1345,7 @@
                 </div>
               </div>
 
-              <!-- 02. Auditoria Condicionais ao Vivo -->
+              <!-- 02. Auditoria Condicionais ao Vivo (COM "GATILHO EXIGIDO" + "DESFECHO AO VIVO", FIEL AO PDF) -->
               <div class="space-y-2">
                 <div class="flex items-center justify-between px-3 py-1.5 rounded-lg border-l-4 pdf-sec-02">
                   <span class="text-xs font-extrabold uppercase tracking-wide">02 • Auditoria: Condicionais Ao Vivo</span>
@@ -1327,68 +1355,75 @@
                 <div class="p-3 rounded-xl border pdf-card space-y-1">
                   <div class="flex flex-wrap items-center justify-between gap-1.5">
                     <div class="flex flex-wrap items-center gap-1.5">
-                      <svg class="flag-svg" viewBox="0 0 18 12" aria-label="França" role="img"><rect width="6" height="12" x="0" fill="#002395"/><rect width="6" height="12" x="6" fill="#FFFFFF"/><rect width="6" height="12" x="12" fill="#ED2939"/></svg>
                       <span class="font-bold pdf-title">PSG × Paris FC</span>
                       <span class="text-[11px] font-semibold pdf-live-label">Placar: 1 × 1 (XI Misto)</span>
-                      <span class="text-[11px] pdf-subtle">Ligue 1 (França)</span>
+                      <span class="text-[11px] pdf-subtle inline-flex items-center gap-1">· <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="França" role="img"><rect width="6" height="12" x="0" fill="#002395"/><rect width="6" height="12" x="6" fill="#FFFFFF"/><rect width="6" height="12" x="12" fill="#ED2939"/></svg> Ligue 1</span></span>
                       <a href="https://youtu.be/9d3tpudNHmo?t=792" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 13:12</a>
                     </div>
                     <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-avoid">Gatilho Não Abriu</span>
                   </div>
-                  <p class="text-xs pdf-muted"><strong class="pdf-live-label">Desfecho ao vivo:</strong> PSG preservou peças principais visando o dia 16/12 e empatou sem intensidade; o filtro de XI das 12:15 protegeu o capital fora do jogo.</p>
+                  <p class="text-xs pdf-subtle"><strong class="pdf-muted">Gatilho exigido:</strong> Escalação titular confirmada às 12:15 para validar superioridade física e técnica no 2º tempo.</p>
+                  <p class="text-xs pdf-muted"><strong class="pdf-live-label">Desfecho ao vivo:</strong> PSG preservou peças principais visando o dia 16/12 e empatou sem intensidade; o filtro de XI protegeu o capital fora do jogo.</p>
                 </div>
 
                 <div class="p-3 rounded-xl border pdf-card space-y-1">
                   <div class="flex flex-wrap items-center justify-between gap-1.5">
                     <div class="flex flex-wrap items-center gap-1.5">
-                      <svg class="flag-svg" viewBox="0 0 18 12" aria-label="Brasil" role="img"><rect width="18" height="12" fill="#009C3B"/><polygon points="9,1.5 16.2,6 9,10.5 1.8,6" fill="#FFDF00"/><circle cx="9" cy="6" r="2.4" fill="#002776"/><path d="M6.8,5.6 Q9,4.9 11.2,6.2" stroke="#FFFFFF" stroke-width="0.6" fill="none"/></svg>
                       <span class="font-bold pdf-title">Palmeiras × Mamelodi Sundowns</span>
-                      <svg class="flag-svg" viewBox="0 0 18 12" aria-label="África do Sul" role="img"><rect width="18" height="6" y="0" fill="#E03C31"/><rect width="18" height="6" y="6" fill="#001489"/><polygon points="0,0 7.5,6 0,12" fill="#000000"/><path d="M0,0 L7.8,6 L0,12 M7.5,6 L18,6" stroke="#FFFFFF" stroke-width="3" fill="none"/><path d="M0,0 L7.8,6 L0,12 M7.5,6 L18,6" stroke="#007749" stroke-width="1.9" fill="none"/><polygon points="0,1.6 5.2,6 0,10.4" fill="#000000" stroke="#FFB81C" stroke-width="0.9"/></svg>
                       <span class="text-[11px] font-semibold pdf-accent-label">Placar: 2 × 0 (0 × 0 no 1ºT)</span>
-                      <span class="text-[11px] pdf-subtle">Intercontinental</span>
+                      <span class="text-[11px] pdf-subtle inline-flex items-center gap-1">· <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Copa Intercontinental" role="img"><rect width="18" height="12" fill="#0F172A"/><circle cx="9" cy="6" r="4.3" fill="none" stroke="#52B0A6" stroke-width="1"/><ellipse cx="9" cy="6" rx="2.1" ry="4.3" fill="none" stroke="#52B0A6" stroke-width="0.8"/><line x1="4.7" y1="6" x2="13.3" y2="6" stroke="#52B0A6" stroke-width="0.8"/></svg> Intercontinental</span></span>
                       <a href="https://youtu.be/9d3tpudNHmo?t=1420" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 23:40</a>
                     </div>
                     <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Cenário Confirmado</span>
                   </div>
+                  <p class="text-xs pdf-subtle"><strong class="pdf-muted">Gatilho exigido:</strong> Não entrar no início estudado; aguardar quebra do 0x0 forçar exposição da linha alta sul-africana.</p>
                   <p class="text-xs pdf-muted"><strong class="pdf-accent-label">Desfecho ao vivo:</strong> 1ºT amarrado conforme previsto; após o 1x0 do Palmeiras no 2ºT, o Mamelodi se expôs e cedeu o contra-ataque do 2x0.</p>
                 </div>
 
                 <div class="p-3 rounded-xl border pdf-card space-y-1">
                   <div class="flex flex-wrap items-center justify-between gap-1.5">
                     <div class="flex flex-wrap items-center gap-1.5">
-                      <svg class="flag-svg" viewBox="0 0 18 12" aria-label="Inglaterra" role="img"><rect width="18" height="12" fill="#FFFFFF"/><rect x="7.6" y="0" width="2.8" height="12" fill="#CE1124"/><rect x="0" y="4.6" width="18" height="2.8" fill="#CE1124"/></svg>
                       <span class="font-bold pdf-title">Manchester City × Chelsea</span>
                       <span class="text-[11px] font-semibold pdf-accent-label">Placar: 2 × 1 (1 × 0 no 1ºT)</span>
-                      <span class="text-[11px] pdf-subtle">Premier League (Inglaterra)</span>
+                      <span class="text-[11px] pdf-subtle inline-flex items-center gap-1">· <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Inglaterra" role="img"><rect width="18" height="12" fill="#FFFFFF"/><rect x="7.6" y="0" width="2.8" height="12" fill="#CE1124"/><rect x="0" y="4.6" width="18" height="2.8" fill="#CE1124"/></svg> Premier League</span></span>
                       <a href="https://youtu.be/9d3tpudNHmo?t=977" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 16:17</a>
                     </div>
                     <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Cenário Confirmado</span>
                   </div>
+                  <p class="text-xs pdf-subtle"><strong class="pdf-muted">Gatilho exigido:</strong> Aguardar o 1º gol destravar o clássico tenso antes de buscar o cenário de gols.</p>
                   <p class="text-xs pdf-muted"><strong class="pdf-accent-label">Desfecho ao vivo:</strong> Primeiros 25 minutos truncados; após a abertura do placar, as defesas cederam transições francas confirmando a leitura.</p>
                 </div>
               </div>
 
-              <!-- 03. Auditoria Radar -->
+              <!-- 03. Auditoria Radar (EMPILHADO EM LARGURA TOTAL, FIEL AO PDF REAL) -->
               <div class="space-y-2">
                 <div class="flex items-center justify-between px-3 py-1.5 rounded-lg border-l-4 pdf-sec-03">
                   <span class="text-xs font-extrabold uppercase tracking-wide">03 • Auditoria: Radar Tático &amp; Bolas Paradas</span>
                   <span class="text-[11px] font-semibold pdf-sec-03-count">2 destaques</span>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-                  <div class="p-3 rounded-xl border pdf-card space-y-1">
-                    <div class="flex flex-wrap items-center justify-between gap-1">
-                      <span class="font-bold pdf-title inline-flex items-center gap-1.5"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Espanha" role="img"><rect width="18" height="3" y="0" fill="#AA151B"/><rect width="18" height="6" y="3" fill="#F1BF00"/><rect width="18" height="3" y="9" fill="#AA151B"/><rect x="4" y="4.5" width="2.2" height="3" rx="0.4" fill="#AA151B" opacity="0.85"/></svg> Málaga × Barcelona <a href="https://youtu.be/9d3tpudNHmo?t=1250" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[10px] font-semibold pdf-ts">▶ 20:50</a></span>
-                      <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Confirmado</span>
+
+                <div class="p-3 rounded-xl border pdf-card space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold pdf-title">Málaga × Barcelona</span>
+                      <span class="text-[11px] pdf-subtle inline-flex items-center gap-1">14:30 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Espanha" role="img"><rect width="18" height="3" y="0" fill="#AA151B"/><rect width="18" height="6" y="3" fill="#F1BF00"/><rect width="18" height="3" y="9" fill="#AA151B"/><rect x="4" y="4.5" width="2.2" height="3" rx="0.4" fill="#AA151B" opacity="0.85"/></svg> La Liga</span></span>
+                      <a href="https://youtu.be/9d3tpudNHmo?t=1250" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 20:50</a>
                     </div>
-                    <p class="text-xs pdf-muted"><strong class="pdf-radar-label">Raphinha:</strong> Titular confirmado; liderou as finalizações do Barça (4 chutes, 2 no alvo) e cobrou os escanteios ofensivos.</p>
+                    <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Cenário Confirmado</span>
                   </div>
-                  <div class="p-3 rounded-xl border pdf-card space-y-1">
-                    <div class="flex flex-wrap items-center justify-between gap-1">
-                      <span class="font-bold pdf-title inline-flex items-center gap-1.5"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Inglaterra" role="img"><rect width="18" height="12" fill="#FFFFFF"/><rect x="7.6" y="0" width="2.8" height="12" fill="#CE1124"/><rect x="0" y="4.6" width="18" height="2.8" fill="#CE1124"/></svg> Man. City × Chelsea <a href="https://youtu.be/9d3tpudNHmo?t=1154" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[10px] font-semibold pdf-ts">▶ 19:14</a></span>
-                      <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Confirmado</span>
+                  <p class="text-xs pdf-muted"><strong class="pdf-radar-label">Raphinha (Bolas paradas &amp; finalizações):</strong> Titular confirmado: liderou as finalizações do Barça (4 chutes, 2 no alvo) e cobrou os escanteios ofensivos.</p>
+                </div>
+
+                <div class="p-3 rounded-xl border pdf-card space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold pdf-title">Manchester City × Chelsea</span>
+                      <span class="text-[11px] pdf-subtle inline-flex items-center gap-1">14:30 BRT · <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Inglaterra" role="img"><rect width="18" height="12" fill="#FFFFFF"/><rect x="7.6" y="0" width="2.8" height="12" fill="#CE1124"/><rect x="0" y="4.6" width="18" height="2.8" fill="#CE1124"/></svg> Premier League</span></span>
+                      <a href="https://youtu.be/9d3tpudNHmo?t=1154" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 19:14</a>
                     </div>
-                    <p class="text-xs pdf-muted"><strong class="pdf-radar-label">Haaland &amp; Estêvão:</strong> Haaland manteve média alta (2 finalizações certas e participação direta); Estêvão acionado nas transições rápidas.</p>
+                    <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Cenário Confirmado</span>
                   </div>
+                  <p class="text-xs pdf-muted"><strong class="pdf-radar-label">Haaland (1,73 chutes no alvo/jogo) &amp; Estêvão:</strong> Haaland manteve média alta (2 finalizações certas e participação direta); Estêvão acionado nas transições rápidas.</p>
                 </div>
               </div>
 
@@ -1401,7 +1436,7 @@
             <!-- PÁGINA 2 DO PÓS-JOGO -->
             <div id="posPage2" class="hidden pdf-sheet p-4 sm:p-6 space-y-5 text-xs sm:text-[13px]">
               <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b pdf-divider text-[11px]">
-                <span class="font-bold pdf-title">Revisão Pós-Jogo BDM • Sábado, 12/12/2026</span>
+                <span class="font-bold pdf-title">Guia de Apoio BDM • Sábado, 12/12/2026</span>
                 <span class="font-semibold pdf-eyebrow">Clube de Membros • theoborges.com</span>
               </div>
 
@@ -1416,10 +1451,9 @@
                   <div>
                     <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
                       <div class="flex flex-wrap items-center gap-1.5">
-                        <svg class="flag-svg" viewBox="0 0 18 12" aria-label="Inglaterra" role="img"><rect width="18" height="12" fill="#FFFFFF"/><rect x="7.6" y="0" width="2.8" height="12" fill="#CE1124"/><rect x="0" y="4.6" width="18" height="2.8" fill="#CE1124"/></svg>
                         <span class="font-bold pdf-title">Liverpool × Leeds United</span>
                         <span class="text-[11px] font-semibold pdf-accent-label">Placar: 1 × 1</span>
-                        <span class="text-[11px] pdf-subtle">Premier League (Inglaterra)</span>
+                        <span class="text-[11px] pdf-subtle inline-flex items-center gap-1">· <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Inglaterra" role="img"><rect width="18" height="12" fill="#FFFFFF"/><rect x="7.6" y="0" width="2.8" height="12" fill="#CE1124"/><rect x="0" y="4.6" width="18" height="2.8" fill="#CE1124"/></svg> Premier League</span></span>
                         <a href="https://youtu.be/9d3tpudNHmo?t=369" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 06:09</a>
                       </div>
                       <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Filtro Certeiro</span>
@@ -1430,10 +1464,9 @@
                   <div class="pt-3 border-t pdf-divider">
                     <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
                       <div class="flex flex-wrap items-center gap-1.5">
-                        <svg class="flag-svg" viewBox="0 0 18 12" aria-label="Portugal" role="img"><rect width="7.2" height="12" x="0" fill="#006600"/><rect width="10.8" height="12" x="7.2" fill="#FF0000"/><circle cx="7.2" cy="6" r="2.2" fill="#FFCC00"/><circle cx="7.2" cy="6" r="1.3" fill="#DA291C"/></svg>
                         <span class="font-bold pdf-title">Gil Vicente × Sporting</span>
                         <span class="text-[11px] font-semibold pdf-accent-label">Placar: 0 × 0</span>
-                        <span class="text-[11px] pdf-subtle">Liga Portugal (Portugal)</span>
+                        <span class="text-[11px] pdf-subtle inline-flex items-center gap-1">· <span class="league-chip"><svg class="flag-svg" viewBox="0 0 18 12" aria-label="Portugal" role="img"><rect width="7.2" height="12" x="0" fill="#006600"/><rect width="10.8" height="12" x="7.2" fill="#FF0000"/><circle cx="7.2" cy="6" r="2.2" fill="#FFCC00"/><circle cx="7.2" cy="6" r="1.3" fill="#DA291C"/></svg> Liga Portugal</span></span>
                         <a href="https://youtu.be/9d3tpudNHmo?t=1351" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded border text-[11px] font-semibold pdf-ts">▶ 22:31</a>
                       </div>
                       <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase pdf-tag-sup">Filtro Certeiro</span>
@@ -1483,33 +1516,33 @@
         <!-- ========================================================= -->
         <section class="slide-panel" data-title="7. Identidade Visual do Site">
           <div class="max-w-4xl mx-auto">
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#15803D] mb-2">06 • Identidade Visual</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#35746E] mb-2">06 • Identidade Visual</p>
             <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] mb-2">
               Visual 100% conectado ao theoborges.com (e opções flexíveis)
             </h2>
             <p class="text-sm text-[#475569] mb-6">
-              A proposta principal adota a <strong class="text-[#0F172A]">paleta nativa do site</strong> — para o PDF parecer uma extensão oficial da plataforma — com alternativa opcional de cores por dia caso prefira diferenciar as edições.
+              A proposta principal adota a <strong class="text-[#0F172A]">paleta nativa do site (Verde Clube + Slate-Navy/Branco)</strong> — para o PDF parecer uma extensão oficial da plataforma — com alternativa opcional de cores por dia caso prefira diferenciar as edições.
             </p>
 
             <!-- Comparativo Principal: Claro vs Escuro Nativo do Site -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
               <!-- Card Nativo Claro -->
-              <div class="rounded-2xl border-2 border-[#16A34A] bg-white p-5 space-y-3 shadow-sm">
+              <div class="rounded-2xl border-2 border-[#35746E] bg-white p-5 space-y-3 shadow-sm">
                 <div class="flex items-center justify-between">
-                  <span class="px-2.5 py-0.5 rounded-full bg-[#F0FDF4] text-[#15803D] border border-green-200 text-[11px] font-bold">PRINCIPAL • MODO CLARO</span>
-                  <span class="text-xs font-semibold text-[#475569]">Branco &amp; Verde</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#F2FDFA] text-[#35746E] border border-[#AEF3E4] text-[11px] font-bold">PRINCIPAL • MODO CLARO</span>
+                  <span class="text-xs font-semibold text-[#475569]">Branco &amp; Verde Clube</span>
                 </div>
                 <h3 class="text-base font-bold text-[#0F172A]">Tema Nativo Site — Claro</h3>
                 <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                  Fundo branco limpo, títulos em grafite escuro e destaques no verde do Clube. Ideal para leitura diurna rápida, impressão ou consulta paralela às tabelas do site.
+                  Fundo branco limpo, títulos em grafite escuro e destaques no verde esmeralda do Clube. Ideal para leitura diurna rápida, impressão ou consulta paralela às tabelas do site.
                 </p>
                 <div class="flex flex-wrap items-center gap-2 pt-1">
                   <span class="w-4 h-4 rounded-full bg-white border border-slate-300"></span>
-                  <span class="w-4 h-4 rounded-full bg-[#16A34A]"></span>
+                  <span class="w-4 h-4 rounded-full bg-[#35746E]"></span>
                   <span class="w-4 h-4 rounded-full bg-[#0F172A]"></span>
                   <div class="ml-auto flex items-center gap-3">
-                    <button type="button" onclick="setPdfTheme('light'); goToSlide(3)" class="text-xs font-semibold text-[#15803D] hover:underline">Prévia</button>
-                    <a href="https://drive.google.com/uc?export=download&id=1G_VS8A1OZhBboXAMLVN4nKvjuas0sDjY" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold">⬇ PDF Claro</a>
+                    <button type="button" onclick="setPdfTheme('light'); goToSlide(3)" class="text-xs font-semibold text-[#35746E] hover:underline">Prévia</button>
+                    <a href="https://drive.google.com/uc?export=download&id=1G_VS8A1OZhBboXAMLVN4nKvjuas0sDjY" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-[#35746E] hover:bg-[#285C57] text-white text-xs font-semibold">⬇ PDF Claro</a>
                   </div>
                 </div>
               </div>
@@ -1517,20 +1550,20 @@
               <!-- Card Nativo Escuro -->
               <div class="rounded-2xl border border-[#334155] bg-[#0F172A] text-white p-5 space-y-3 shadow-sm">
                 <div class="flex items-center justify-between">
-                  <span class="px-2.5 py-0.5 rounded-full bg-[#122922] text-[#4ADE80] border border-[#22C55E]/40 text-[11px] font-bold">PRINCIPAL • MODO ESCURO</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#112B2C] text-[#52B0A6] border border-[#4EA39A]/40 text-[11px] font-bold">PRINCIPAL • MODO ESCURO</span>
                   <span class="text-xs font-semibold text-slate-400">Slate-Navy &amp; Verde Clube</span>
                 </div>
                 <h3 class="text-base font-bold text-white">Tema Nativo Site — Escuro</h3>
                 <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Fundo Slate-Navy confortável para telas e segunda tela de trade ao vivo, mantendo o mesmo verde institucional do Clube sem cansar a vista durante os jogos.
+                  Fundo Slate-Navy confortável para telas e segunda tela de trade ao vivo, mantendo o mesmo verde esmeralda institucional do Clube sem cansar a vista durante os jogos.
                 </p>
                 <div class="flex flex-wrap items-center gap-2 pt-1">
                   <span class="w-4 h-4 rounded-full bg-[#0F172A] border border-slate-600"></span>
-                  <span class="w-4 h-4 rounded-full bg-[#22C55E]"></span>
+                  <span class="w-4 h-4 rounded-full bg-[#4EA39A]"></span>
                   <span class="w-4 h-4 rounded-full bg-[#F59E0B]"></span>
                   <div class="ml-auto flex items-center gap-3">
-                    <button type="button" onclick="setPdfTheme('dark'); goToSlide(3)" class="text-xs font-semibold text-[#4ADE80] hover:underline">Prévia</button>
-                    <a href="https://drive.google.com/uc?export=download&id=1AzmXyDAas2RPqu4dMvQ-imrBHfglPHFC" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-[#22C55E] hover:bg-green-500 text-slate-950 text-xs font-bold">⬇ PDF Escuro</a>
+                    <button type="button" onclick="setPdfTheme('dark'); goToSlide(3)" class="text-xs font-semibold text-[#52B0A6] hover:underline">Prévia</button>
+                    <a href="https://drive.google.com/uc?export=download&id=1AzmXyDAas2RPqu4dMvQ-imrBHfglPHFC" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-[#4EA39A] hover:bg-[#35746E] text-slate-950 text-xs font-bold">⬇ PDF Escuro</a>
                   </div>
                 </div>
               </div>
@@ -1543,7 +1576,7 @@
                   <span class="text-[11px] font-bold uppercase tracking-wider text-[#475569]">Alternativa Opcional (também pronta)</span>
                   <h3 class="text-sm font-bold text-[#0F172A]">Rotação sutil de cores por dia da semana (Seg a Dom + Especial 5/5)</h3>
                 </div>
-                <a href="https://drive.google.com/uc?export=download&id=1ueFjh3BVShBAMBj6JfteCzV-QCqWwOmM" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#15803D] hover:underline">
+                <a href="https://drive.google.com/uc?export=download&id=1ueFjh3BVShBAMBj6JfteCzV-QCqWwOmM" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#35746E] hover:underline">
                   ⬇ Baixar catálogo das 8 variantes (PDF)
                 </a>
               </div>
@@ -1574,7 +1607,7 @@
         <!-- ========================================================= -->
         <section class="slide-panel" data-title="8. Bastidores e Compliance">
           <div class="max-w-4xl mx-auto">
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#15803D] mb-2">07 • Transparência &amp; Compliance</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#35746E] mb-2">07 • Transparência &amp; Compliance</p>
             <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] mb-2">
               Evolução editorial — 100% adaptado ao Trade e ao theoborges.com
             </h2>
@@ -1588,34 +1621,34 @@
                   <tr class="bg-[#F8FAFC] border-b border-[#E2E8F0]">
                     <th class="p-3 font-bold text-[#0F172A]">Dimensão</th>
                     <th class="p-3 font-semibold text-[#475569]">Versão Inicial — Uso Pessoal</th>
-                    <th class="p-3 font-bold text-[#15803D] bg-[#F0FDF4]">Versão Final — Clube Theo Borges</th>
+                    <th class="p-3 font-bold text-[#35746E] bg-[#F2FDFA]">Versão Final — Clube Theo Borges</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-[#E2E8F0]">
                   <tr>
                     <td class="p-3 font-semibold text-[#0F172A]">Formato das leituras</td>
                     <td class="p-3 text-[#475569]">Combinadas prontas e linhas cravadas (HA -1,5 / Over 2,5)</td>
-                    <td class="p-3 text-[#0F172A] bg-[#F0FDF4]/60 font-medium">Cenários individuais por Tag Nativa + ângulo tático (1ºT, 2ºT, margem)</td>
+                    <td class="p-3 text-[#0F172A] bg-[#F2FDFA]/60 font-medium">Cenários individuais por Tag Nativa + ângulo tático (1ºT, 2ºT, margem)</td>
                   </tr>
                   <tr>
                     <td class="p-3 font-semibold text-[#0F172A]">Cotações (Odds)</td>
                     <td class="p-3 text-[#475569]">Odds estimadas de mercado (ODD 1,55*)</td>
-                    <td class="p-3 text-[#0F172A] bg-[#F0FDF4]/60 font-medium">Zero odd inventada (só cita ressalva se falada no vídeo)</td>
+                    <td class="p-3 text-[#0F172A] bg-[#F2FDFA]/60 font-medium">Zero odd inventada (só cita ressalva se falada no vídeo)</td>
                   </tr>
                   <tr>
                     <td class="p-3 font-semibold text-[#0F172A]">Valores financeiros</td>
                     <td class="p-3 text-[#475569]">Aposta Base (R$ 10) e Retorno Potencial (R$ 37,20)</td>
-                    <td class="p-3 text-[#0F172A] bg-[#F0FDF4]/60 font-medium">Zero valores em R$ — foco em gestão de risco e proteção de capital</td>
+                    <td class="p-3 text-[#0F172A] bg-[#F2FDFA]/60 font-medium">Zero valores em R$ — foco em gestão de risco e proteção de capital</td>
                   </tr>
                   <tr>
                     <td class="p-3 font-semibold text-[#0F172A]">Tom e auditoria</td>
                     <td class="p-3 text-[#475569]">Selo "Muita Chance" e resultado Green / Red</td>
-                    <td class="p-3 text-[#0F172A] bg-[#F0FDF4]/60 font-medium">Matriz "Quando Agir vs. Ficar de Fora" e auditoria de "Cenário Confirmado"</td>
+                    <td class="p-3 text-[#0F172A] bg-[#F2FDFA]/60 font-medium">Matriz "Quando Agir vs. Ficar de Fora" e auditoria de "Cenário Confirmado"</td>
                   </tr>
                   <tr>
                     <td class="p-3 font-semibold text-[#0F172A]">Identidade visual</td>
                     <td class="p-3 text-[#475569]">Layout próprio de bilhete pessoal</td>
-                    <td class="p-3 text-[#0F172A] bg-[#F0FDF4]/60 font-medium">Tema Nativo do site (Claro Branco &amp; Verde + Escuro Slate-Navy &amp; Verde)</td>
+                    <td class="p-3 text-[#0F172A] bg-[#F2FDFA]/60 font-medium">Tema Nativo do site (Claro Branco &amp; Verde Clube + Escuro Slate-Navy &amp; Verde Clube)</td>
                   </tr>
                 </tbody>
               </table>
@@ -1632,7 +1665,7 @@
         <!-- ========================================================= -->
         <section class="slide-panel" data-title="9. Próximo Passo e Downloads">
           <div class="max-w-4xl mx-auto">
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#15803D] mb-2">08 • Próximo Passo &amp; Arquivos Teste</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#35746E] mb-2">08 • Próximo Passo &amp; Arquivos Teste</p>
             <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] mb-2">
               Como validar na prática com zero trabalho para você
             </h2>
@@ -1641,25 +1674,25 @@
             </p>
 
             <!-- Central de Downloads dos Modelos Teste (12/12) -->
-            <div class="rounded-2xl border border-green-200 bg-[#F0FDF4] p-4 sm:p-5 mb-6">
+            <div class="rounded-2xl border border-[#AEF3E4] bg-[#F2FDFA] p-4 sm:p-5 mb-6">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div>
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-[#15803D]">Anexos Reais • Edição Teste Sábado (12/12/2026)</p>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-[#35746E]">Anexos Reais • Edição Teste Sábado (12/12/2026)</p>
                   <h3 class="text-base font-bold text-[#0F172A]">Baixe os modelos em PDF para avaliar</h3>
                 </div>
-                <span class="text-[11px] font-medium text-[#15803D] bg-white px-2.5 py-1 rounded-full border border-green-200">PDF Vetorial • 2 páginas</span>
+                <span class="text-[11px] font-medium text-[#35746E] bg-white px-2.5 py-1 rounded-full border border-[#AEF3E4]">PDF Vetorial • 2 páginas</span>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <a href="https://drive.google.com/uc?export=download&id=1G_VS8A1OZhBboXAMLVN4nKvjuas0sDjY" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white hover:bg-green-50/70 border border-green-200 flex items-center justify-between gap-2 transition-colors">
+                <a href="https://drive.google.com/uc?export=download&id=1G_VS8A1OZhBboXAMLVN4nKvjuas0sDjY" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white hover:bg-[#F2FDFA] border border-[#AEF3E4] flex items-center justify-between gap-2 transition-colors">
                   <div>
                     <div class="text-xs font-bold text-[#0F172A]">☀ Guia BDM 12/12 — Nativo Claro</div>
                     <div class="text-[11px] text-[#475569]">Branco &amp; Verde Clube • Pré-Jogo</div>
                   </div>
-                  <span class="px-2.5 py-1 rounded-lg bg-[#16A34A] text-white text-[11px] font-bold shrink-0">⬇ Baixar</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-[#35746E] text-white text-[11px] font-bold shrink-0">⬇ Baixar</span>
                 </a>
 
-                <a href="https://drive.google.com/uc?export=download&id=1AzmXyDAas2RPqu4dMvQ-imrBHfglPHFC" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white hover:bg-green-50/70 border border-green-200 flex items-center justify-between gap-2 transition-colors">
+                <a href="https://drive.google.com/uc?export=download&id=1AzmXyDAas2RPqu4dMvQ-imrBHfglPHFC" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white hover:bg-[#F2FDFA] border border-[#AEF3E4] flex items-center justify-between gap-2 transition-colors">
                   <div>
                     <div class="text-xs font-bold text-[#0F172A]">🌙 Guia BDM 12/12 — Nativo Escuro</div>
                     <div class="text-[11px] text-[#475569]">Slate-Navy &amp; Verde Clube • Pré-Jogo</div>
@@ -1667,15 +1700,15 @@
                   <span class="px-2.5 py-1 rounded-lg bg-[#0F172A] text-white text-[11px] font-bold shrink-0">⬇ Baixar</span>
                 </a>
 
-                <a href="https://drive.google.com/uc?export=download&id=1wdv25cUkpEs99ChW--LTOHxLUzqyaJ2S" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white hover:bg-green-50/70 border border-green-200 flex items-center justify-between gap-2 transition-colors">
+                <a href="https://drive.google.com/uc?export=download&id=1wdv25cUkpEs99ChW--LTOHxLUzqyaJ2S" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white hover:bg-[#F2FDFA] border border-[#AEF3E4] flex items-center justify-between gap-2 transition-colors">
                   <div>
                     <div class="text-xs font-bold text-[#0F172A]">☀ Pós-Jogo 12/12 — Nativo Claro</div>
                     <div class="text-[11px] text-[#475569]">Auditoria de Cenários &amp; Calibração</div>
                   </div>
-                  <span class="px-2.5 py-1 rounded-lg bg-[#16A34A] text-white text-[11px] font-bold shrink-0">⬇ Baixar</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-[#35746E] text-white text-[11px] font-bold shrink-0">⬇ Baixar</span>
                 </a>
 
-                <a href="https://drive.google.com/uc?export=download&id=1bxkzPH6FaxIGVWledQtziqGHNYT87KLs" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white hover:bg-green-50/70 border border-green-200 flex items-center justify-between gap-2 transition-colors">
+                <a href="https://drive.google.com/uc?export=download&id=1bxkzPH6FaxIGVWledQtziqGHNYT87KLs" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white hover:bg-[#F2FDFA] border border-[#AEF3E4] flex items-center justify-between gap-2 transition-colors">
                   <div>
                     <div class="text-xs font-bold text-[#0F172A]">🌙 Pós-Jogo 12/12 — Nativo Escuro</div>
                     <div class="text-[11px] text-[#475569]">Auditoria de Cenários &amp; Calibração</div>
@@ -1684,32 +1717,32 @@
                 </a>
               </div>
 
-              <div class="mt-2.5 pt-2.5 border-t border-green-200/70 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#475569]">
+              <div class="mt-2.5 pt-2.5 border-t border-[#AEF3E4]/80 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#475569]">
                 <span class="font-semibold text-[#0F172A]">Temas alternativos:</span>
-                <a href="https://drive.google.com/uc?export=download&id=1bR0QW5e4odGvzYQLsM3cdTCfir-LXTT1" target="_blank" rel="noopener noreferrer" class="text-[#15803D] font-semibold hover:underline">⬇ Guia Cores por Dia (Sábado)</a>
-                <a href="https://drive.google.com/uc?export=download&id=1_I5WqVXv3Z_ecNIfJjYyabs-2y-oGoeZ" target="_blank" rel="noopener noreferrer" class="text-[#15803D] font-semibold hover:underline">⬇ Pós-Jogo Cores por Dia</a>
-                <a href="https://drive.google.com/uc?export=download&id=1ueFjh3BVShBAMBj6JfteCzV-QCqWwOmM" target="_blank" rel="noopener noreferrer" class="text-[#15803D] font-semibold hover:underline">⬇ Variantes Seg–Dom (8 págs)</a>
+                <a href="https://drive.google.com/uc?export=download&id=1bR0QW5e4odGvzYQLsM3cdTCfir-LXTT1" target="_blank" rel="noopener noreferrer" class="text-[#35746E] font-semibold hover:underline">⬇ Guia Cores por Dia (Sábado)</a>
+                <a href="https://drive.google.com/uc?export=download&id=1_I5WqVXv3Z_ecNIfJjYyabs-2y-oGoeZ" target="_blank" rel="noopener noreferrer" class="text-[#35746E] font-semibold hover:underline">⬇ Pós-Jogo Cores por Dia</a>
+                <a href="https://drive.google.com/uc?export=download&id=1ueFjh3BVShBAMBj6JfteCzV-QCqWwOmM" target="_blank" rel="noopener noreferrer" class="text-[#35746E] font-semibold hover:underline">⬇ Variantes Seg–Dom (8 págs)</a>
               </div>
             </div>
 
             <!-- 3 Passos do Piloto -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
               <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
-                <div class="w-7 h-7 rounded-lg bg-[#16A34A] text-white text-xs font-bold flex items-center justify-center mb-2">1</div>
+                <div class="w-7 h-7 rounded-lg bg-[#35746E] text-white text-xs font-bold flex items-center justify-center mb-2">1</div>
                 <h3 class="text-sm font-bold text-[#0F172A] mb-1">Piloto em 3 a 5 BDMs</h3>
                 <p class="text-xs text-[#475569] leading-relaxed">
                   Gero e te envio o PDF pronto em minutos após o vídeo ir ao ar para você validar a fidelidade.
                 </p>
               </div>
               <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
-                <div class="w-7 h-7 rounded-lg bg-[#16A34A] text-white text-xs font-bold flex items-center justify-center mb-2">2</div>
+                <div class="w-7 h-7 rounded-lg bg-[#35746E] text-white text-xs font-bold flex items-center justify-center mb-2">2</div>
                 <h3 class="text-sm font-bold text-[#0F172A] mb-1">Teste no Clube de Membros</h3>
                 <p class="text-xs text-[#475569] leading-relaxed">
                   Você disponibiliza o Guia junto aos jogos do dia no site e mede o retorno real dos membros.
                 </p>
               </div>
               <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
-                <div class="w-7 h-7 rounded-lg bg-[#16A34A] text-white text-xs font-bold flex items-center justify-center mb-2">3</div>
+                <div class="w-7 h-7 rounded-lg bg-[#35746E] text-white text-xs font-bold flex items-center justify-center mb-2">3</div>
                 <h3 class="text-sm font-bold text-[#0F172A] mb-1">Evolução no Projeto</h3>
                 <p class="text-xs text-[#475569] leading-relaxed">
                   Confirmando o valor pra comunidade, alinhamos a rotina diária (Pré-Jogo + Pós-Jogo).
@@ -1720,7 +1753,7 @@
             <!-- Cartão de Contato -->
             <div class="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-[#15803D]">Contato</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-[#35746E]">Contato</p>
                 <p class="text-base font-bold text-[#0F172A] mt-0.5">Desenvolvido por Miguel Mexas</p>
                 <p class="text-sm text-[#475569] mt-0.5">miguelmexas@gmail.com</p>
               </div>
@@ -1729,7 +1762,7 @@
                   id="copyEmailBtn"
                   type="button"
                   onclick="copyEmail()"
-                  class="px-4 py-2 bg-[#16A34A] hover:bg-[#15803D] text-white text-xs sm:text-sm font-semibold rounded-xl transition-colors"
+                  class="px-4 py-2 bg-[#35746E] hover:bg-[#285C57] text-white text-xs sm:text-sm font-semibold rounded-xl transition-colors"
                 >
                   Copiar e-mail
                 </button>
@@ -1767,7 +1800,7 @@
         id="nextBtn"
         type="button"
         onclick="changeSlide(1)"
-        class="px-4 py-2 text-sm font-semibold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+        class="px-4 py-2 text-sm font-semibold text-white bg-[#35746E] hover:bg-[#285C57] rounded-xl disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
       >
         Próximo →
       </button>
@@ -1779,7 +1812,7 @@
     <div class="bg-white border border-[#E2E8F0] rounded-2xl shadow-xl max-w-lg w-full p-5 sm:p-6 space-y-4" onclick="event.stopPropagation()">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <p class="text-[11px] font-bold uppercase tracking-wider text-[#15803D]">Modelos Reais • Sábado 12/12/2026</p>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#35746E]">Modelos Reais • Sábado 12/12/2026</p>
           <h3 class="text-lg font-bold text-[#0F172A]">Baixar PDFs do Guia BDM</h3>
         </div>
         <button type="button" onclick="closeDownloadModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors" aria-label="Fechar">
@@ -1793,11 +1826,11 @@
         <div class="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between gap-3">
           <div>
             <div class="text-xs font-bold text-[#0F172A]">☀ Guia BDM 12/12 — Modo Claro</div>
-            <div class="text-[11px] text-[#475569]">Branco &amp; Verde • 2 páginas</div>
+            <div class="text-[11px] text-[#475569]">Branco &amp; Verde Clube • 2 páginas</div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <a href="https://drive.google.com/file/d/1G_VS8A1OZhBboXAMLVN4nKvjuas0sDjY/view" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-[#E2E8F0] text-[11px] font-semibold text-[#0F172A]">Abrir</a>
-            <a href="https://drive.google.com/uc?export=download&id=1G_VS8A1OZhBboXAMLVN4nKvjuas0sDjY" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-[11px] font-bold">⬇ Baixar</a>
+            <a href="https://drive.google.com/uc?export=download&id=1G_VS8A1OZhBboXAMLVN4nKvjuas0sDjY" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-[#35746E] hover:bg-[#285C57] text-white text-[11px] font-bold">⬇ Baixar</a>
           </div>
         </div>
 
@@ -1819,7 +1852,7 @@
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <a href="https://drive.google.com/file/d/1wdv25cUkpEs99ChW--LTOHxLUzqyaJ2S/view" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-[#E2E8F0] text-[11px] font-semibold text-[#0F172A]">Abrir</a>
-            <a href="https://drive.google.com/uc?export=download&id=1wdv25cUkpEs99ChW--LTOHxLUzqyaJ2S" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-[11px] font-bold">⬇ Baixar</a>
+            <a href="https://drive.google.com/uc?export=download&id=1wdv25cUkpEs99ChW--LTOHxLUzqyaJ2S" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-[#35746E] hover:bg-[#285C57] text-white text-[11px] font-bold">⬇ Baixar</a>
           </div>
         </div>
 
@@ -1854,7 +1887,7 @@
     let currentGuiaMode = 'clean';
     let currentPosMode = 1;
 
-    // Mapeamento dos PDFs reais de 12/12/2026 (compartilhados para download/visualização)
+    // Mapeamento dos PDFs reais de 12/12/2026
     const PDF_FILES = {
       guia: {
         light: {
@@ -1937,15 +1970,15 @@
 
       Array.from(dotNav.children).forEach((dot, i) => {
         dot.className = i === currentSlide
-          ? 'w-5 h-2 rounded-full bg-[#16A34A] transition-all'
+          ? 'w-5 h-2 rounded-full bg-[#35746E] transition-all'
           : 'w-2 h-2 rounded-full bg-slate-300 hover:bg-slate-400 transition-all';
       });
 
       Array.from(indexList.children).forEach((btn, i) => {
         if (i === currentSlide) {
-          btn.classList.add('bg-[#F0FDF4]', 'text-[#15803D]', 'font-semibold');
+          btn.classList.add('bg-[#F2FDFA]', 'text-[#35746E]', 'font-semibold');
         } else {
-          btn.classList.remove('bg-[#F0FDF4]', 'text-[#15803D]', 'font-semibold');
+          btn.classList.remove('bg-[#F2FDFA]', 'text-[#35746E]', 'font-semibold');
         }
       });
 
@@ -1996,7 +2029,6 @@
       if (e.key === 'ArrowLeft') changeSlide(-1);
     });
 
-    // Modal de Downloads
     function openDownloadModal() {
       document.getElementById('downloadModal').classList.remove('hidden');
     }
@@ -2004,7 +2036,6 @@
       document.getElementById('downloadModal').classList.add('hidden');
     }
 
-    // Sincronização dos 3 temas + botões de download + iframes de PDF original
     const footerLabels = {
       light: 'Guia de Apoio BDM · Clube de Membros (theoborges.com) · Sábado, 12/12/2026 · Tema Nativo Site (Claro · Branco & Verde)',
       dark: 'Guia de Apoio BDM · Clube de Membros (theoborges.com) · Sábado, 12/12/2026 · Tema Nativo Site (Escuro · Slate-Navy & Verde Clube)',
@@ -2029,7 +2060,6 @@
         span.textContent = p.btnLabel;
       });
 
-      // Atualiza visualizador real caso esteja ativo
       const gTitle = document.getElementById('guiaRealPdfTitle');
       const gOpen = document.getElementById('guiaRealPdfOpenTab');
       const gFrame = document.getElementById('guiaRealPdfFrame');
@@ -2057,7 +2087,7 @@
       document.querySelectorAll('.theme-switch-btn').forEach((btn) => {
         const isCurrent = btn.getAttribute('data-theme-btn') === theme;
         btn.className = isCurrent
-          ? 'theme-switch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#16A34A] text-white shadow-sm transition-colors'
+          ? 'theme-switch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#35746E] text-white shadow-sm transition-colors'
           : 'theme-switch-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-100 text-[#475569] border border-[#E2E8F0] transition-colors';
       });
       document.querySelectorAll('.pdf-footer-label').forEach((el) => {
@@ -2066,7 +2096,6 @@
       syncDownloadAndRealPdf();
     }
 
-    // Slide 4: Toggle Interativo / Notas / PDF Real
     function setGuiaViewMode(mode) {
       currentGuiaMode = mode;
       const legend = document.getElementById('anatomyLegend');
@@ -2100,7 +2129,6 @@
       }
     }
 
-    // Slide 6: Switcher Pág 1 / Pág 2 / PDF Real Pós-Jogo
     function setPosView(mode) {
       currentPosMode = mode;
       const p1 = document.getElementById('posPage1');
@@ -2126,13 +2154,12 @@
       if (mode === 'realpdf') syncDownloadAndRealPdf();
     }
 
-    // Slide 7: Alternativa Opcional — Cores por Dia da Semana
     const dayThemes = [
       { key: 'Seg', label: 'SEGUNDA • BDM 07/12/2026', name: 'Roxo Ametista & Índigo', primary: '#8B5CF6', secondary: '#818CF8', score: 'Grade Equilibrada • 3/5', level: 3 },
       { key: 'Ter', label: 'TERÇA • BDM 08/12/2026', name: 'Azul Cobalto & Ciano', primary: '#3B82F6', secondary: '#22D3EE', score: 'Grade Sólida • 4/5', level: 4 },
       { key: 'Qua', label: 'QUARTA • BDM 09/12/2026', name: 'Vermelho Carmesim & Rubi', primary: '#E11D48', secondary: '#FB7185', score: 'Grade Sólida • 4/5', level: 4 },
       { key: 'Qui', label: 'QUINTA • BDM 10/12/2026', name: 'Dourado Âmbar & Grafite', primary: '#D97706', secondary: '#94A3B8', score: 'Grade Equilibrada • 3/5', level: 3 },
-      { key: 'Sex', label: 'SEXTA • BDM 11/12/2026', name: 'Verde Esmeralda & Petróleo', primary: '#10B981', secondary: '#2DD4BF', score: 'Grade Sólida • 4/5', level: 4 },
+      { key: 'Sex', label: 'SEXTA • BDM 11/12/2026', name: 'Verde Clube & Petróleo', primary: '#4EA39A', secondary: '#2DD4BF', score: 'Grade Sólida • 4/5', level: 4 },
       { key: 'Sáb', label: 'SÁBADO • BDM 12/12/2026', name: 'Laranja Terracota & Turquesa', primary: '#D97742', secondary: '#2AA198', score: 'Grade Sólida • 4/5', level: 4 },
       { key: 'Dom', label: 'DOMINGO • BDM 13/12/2026', name: 'Vinho Borgonha & Prata-Aço', primary: '#BE123C', secondary: '#94A3B8', score: 'Grade Sólida • 4/5', level: 4 },
       { key: 'Especial 5/5', label: 'EDIÇÃO ESPECIAL 5/5 • BDM', name: 'Ouro Metálico & Ônix', primary: '#D4AF37', secondary: '#F5D061', score: 'Grade Destaque • 5/5', level: 5 },
